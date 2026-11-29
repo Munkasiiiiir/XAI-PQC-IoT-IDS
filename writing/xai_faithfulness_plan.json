@@ -1,0 +1,17 @@
+{
+  "added_after_frozen_plan": true,
+  "alerts": 200,
+  "created_utc": "2026-11-29T07:52:45Z",
+  "frozen_plan": "writing/preanalysis.json",
+  "interpretation": "Descriptive. Lower Spearman after randomisation and larger occlusion drops indicate more model/data-dependent explanations. No arbitrary pass threshold is imposed.",
+  "k_occlusion": 5,
+  "models": "saved LightGBM binaries per dataset/seed/task",
+  "plan_sha256": "fd87d7e233b307432e4b5cebfcb8401273b7b8afe5c571b381ccfd590a4176cc",
+  "reason": "Authoritative critiques of Shapley feature importance and saliency checks require faithfulness evidence.",
+  "selective_reporting": "none; all datasets, seeds and tasks are reported",
+  "tests": [
+    "model_parameter_randomisation",
+    "data_label_randomisation",
+    "top5_feature_occlusion"
+  ]
+}

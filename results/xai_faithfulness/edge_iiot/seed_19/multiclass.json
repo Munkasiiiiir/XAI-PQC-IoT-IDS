@@ -1,0 +1,18 @@
+{
+  "dataset": "edge_iiot",
+  "seed": 19,
+  "task": "multiclass",
+  "n_alerts": 200,
+  "spearman_model_randomisation": 0.9962,
+  "spearman_data_randomisation": 0.9688,
+  "occlusion_top_k": 5,
+  "occlusion_top_features": [
+    "tcp.ack",
+    "tcp.checksum",
+    "tcp.ack_raw",
+    "tcp.seq",
+    "tcp.flags"
+  ],
+  "occlusion_mean_probability_drop": 0.50117,
+  "occlusion_flip_rate": 0.59
+}

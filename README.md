@@ -40,14 +40,21 @@ Source project: https://research.unsw.edu.au/projects/toniot-datasets
 
 Please cite the ToN_IoT authors (Alsaedi et al., 2020; Booij et al., 2022; Moustafa et al.) for academic use.
 
-## Key results (included)
+## Key results (included, 8 seeds)
 
-- Binary LightGBM F1 ≈ 0.998
-- Multi-class LightGBM macro-F1 ≈ 0.954
-- TreeSHAP ≈ 2.0 ms/alert (binary), ≈ 15.3 ms/alert (multi-class)
-- ML-KEM-512 ops < 0.1 ms; ML-DSA-44 sign ≈ 6.9 ms (software-only)
+Mean +/- SD over seeds 42, 123, 2024, 7, 13, 19, 2025 and 2026. Full ledger: `results/runs.csv`.
 
-See `results/joint_results_snapshot.txt` and `docs/Paper_Outline_Ahasan_Sir.docx`.
+| Dataset | Binary F1 (LGBM) | Multi macro-F1 (LGBM) | LGBM size | TreeSHAP binary | TreeSHAP multi |
+|---|---|---|---|---|---|
+| ToN-IoT | 0.9987 +/- 0.0001 | 0.9543 +/- 0.0016 | 25.5 MB | 3.50 ms/alert | 30.34 ms/alert |
+| UNSW-NB15 | 0.9577 +/- 0.0008 | 0.5927 +/- 0.0077 | 26.4 MB | 4.40 ms/alert | 44.45 ms/alert |
+| Edge-IIoTset | 0.9695 +/- 0.0008 | 0.8312 +/- 0.0015 | 35.9 MB | 2.59 ms/alert | 30.27 ms/alert |
+
+- Cryptography (host-PC software only): ML-KEM-512 operations < 0.1 ms; ML-DSA-44 sign ~6.9 ms. See `results/pqc_benchmarks.csv`.
+- Random Forest binaries are not committed; their sizes and every metric are in `results/runs.csv`.
+- TreeSHAP faithfulness results are in `results/xai_faithfulness/`.
+
+See `results/MULTISEED_SUMMARY.md` and `results/findings_all.json`.
 
 ## Notes
 
