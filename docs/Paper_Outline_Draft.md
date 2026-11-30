@@ -2,7 +2,7 @@
 
 **Working title:** Resource-Aware Explainable Machine Learning for Post-Quantum-Secured IoT Intrusion Detection
 
-**Status:** Multi-seed cross-dataset IDS/XAI benchmark completed (3 datasets × 3 seeds = 9 runs). PQC host-PC microbenchmarks completed earlier (not re-run). Hardware integration excluded per supervisor guidance.
+**Status:** Multi-seed cross-dataset IDS/XAI benchmark completed (3 datasets × 8 seeds = 24 runs / 96 model rows). TreeSHAP faithfulness checks completed. PQC host-PC microbenchmarks completed earlier (not re-run). Hardware integration excluded per supervisor guidance.
 
 **Base paper:** Sharma & Rani (2025), IEEE TCE. DOI: 10.1109/TCE.2025.3569904  
 **Closest related work:** Li et al. (2026), Scientific Reports. DOI: 10.1038/s41598-026-76310-5
@@ -14,9 +14,10 @@
 - Quantum threats motivate PQC for IoT communication.
 - Sharma & Rani combine PQC with deep IDS (CNN+VAE), but lack explainability and use a heavy detector.
 - We propose a **three-plane software framework**: LightGBM/RF detection, alert-level TreeSHAP, and ML-KEM/ML-DSA software evaluation.
-- Multi-seed evaluation (seeds `{42,123,2024}`) on **ToN-IoT, UNSW-NB15, and Edge-IIoTset**.
-- Primary (ToN-IoT): multi-class LightGBM macro-F1 **0.9546±0.0018**; TreeSHAP **28.69±3.29** ms/alert (multi), **3.35±0.44** ms/alert (binary); ML-KEM-512 ops < 0.1 ms; ML-DSA-44 sign ≈ 6.9 ms (host PC).
-- Cross-eval: Edge multi-class macro-F1 **0.8314±0.0022**; UNSW multi-class macro-F1 **0.5912±0.0114** (rare-class sensitive).
+- Multi-seed evaluation (8 seeds) on **ToN-IoT, UNSW-NB15, and Edge-IIoTset**.
+- Primary (ToN-IoT): multi-class LightGBM macro-F1 **0.9543±0.0016**; TreeSHAP **30.34** ms/alert (multi), **3.50** ms/alert (binary); ML-KEM-512 ops < 0.1 ms; ML-DSA-44 sign ≈ 6.9 ms (host PC).
+- Cross-eval: Edge multi-class macro-F1 **0.8312±0.0015**; UNSW multi-class macro-F1 **0.5927±0.0077** (rare-class sensitive).
+- TreeSHAP faithfulness sanity checks reported honestly (model/data randomisation + occlusion).
 - Contribution is a joint trade-off analysis, **not** a claim of first PQC+XAI+IDS system.
 
 ---
@@ -33,7 +34,7 @@ Can a lightweight classical ML IDS, with quantified TreeSHAP explanations and NI
 
 ### Contributions (proposed, evidence-backed)
 1. Leakage-aware classical ML IDS on ToN-IoT, with multi-seed cross-evaluation on UNSW-NB15 and Edge-IIoTset, as an alternative to Sharma & Rani’s CNN/VAE detector.
-2. Alert-level TreeSHAP with measured explanation latency (mean ± sd over seeds).
+2. Alert-level TreeSHAP with measured explanation latency (mean ± sd over seeds) plus faithfulness sanity checks.
 3. Software microbenchmarks of ML-KEM and ML-DSA vs classical ECDH/ECDSA.
 4. Joint comparison of detection quality, explanation cost, model size, and crypto cost.
 
@@ -41,7 +42,8 @@ Can a lightweight classical ML IDS, with quantified TreeSHAP explanations and NI
 - Not the first PQC+XAI+IDS paper (see Li et al., 2026).
 - XAI does not replace detection models.
 - No Raspberry Pi/ESP32 validation in this version.
-- Cross-dataset scores are descriptive (n=3 seeds; no p-values).
+- Cross-dataset scores are descriptive (n=8 seeds; no p-values).
+- Faithfulness checks do not “validate” global SHAP rankings as causal feature truth.
 
 ---
 
@@ -86,14 +88,15 @@ Can a lightweight classical ML IDS, with quantified TreeSHAP explanations and NI
 
 ### 4.2 Models
 - Binary + multi-class; class-weighted RF and LightGBM
-- Frozen hyperparameters (`writing/preanalysis.json`); no tuning
+- Frozen hyperparameters (`writing/preanalysis.json`); extension seeds in `writing/preanalysis_extension.json`
 - Metrics: Accuracy, Precision, Recall, F1, **macro-F1**, per-class report, inference time, model size
-- Report mean ± sd over seeds `{42, 123, 2024}`
+- Report mean ± sd over seeds `{42, 123, 2024, 7, 13, 19, 2025, 2026}`
 
 ### 4.3 XAI
 - TreeSHAP (`tree_path_dependent`) on LightGBM only
 - 200 alert samples; timed after warmup
 - Global mean(|SHAP|) + overhead (ms/alert)
+- Faithfulness: model randomisation, data randomisation, top-5 occlusion (`writing/xai_faithfulness_plan.json`)
 
 ### 4.4 PQC
 - `pqcrypto`: ML-KEM-512/768/1024, ML-DSA-44/65/87
@@ -105,35 +108,37 @@ Can a lightweight classical ML IDS, with quantified TreeSHAP explanations and NI
 ## 5. Results
 
 ### 5.1 Detection
-Insert Table: `results/ids_metrics.csv` / `results/MULTISEED_SUMMARY.md`  
-Insert Fig: `figures/fig_ids_quality_vs_size.png` (refresh from multi-seed if needed)  
-Insert Fig: `figures/fig_cm_multiclass_lightgbm.png`
+Insert Table: `results/MULTISEED_SUMMARY.md`  
+Insert Fig: `figures/fig_ids_quality_vs_size_8seed.png`  
+Insert Fig: `figures/fig_cm_multiclass_lightgbm_8seed.png`
 
-**Key numbers (n=3 seeds, mean ± sd):**
+**Key numbers (n=8 seeds, mean ± sd):**
 
 | Dataset | Multi LGBM macro-F1 | Binary LGBM F1 | Multi LGBM size | Multi RF size |
 |---|---|---|---|---|
-| ToN-IoT | **0.9546±0.0018** | **0.9986±0.0001** | 25.5 MB | 162.8 MB |
-| UNSW-NB15 | **0.5912±0.0114** | **0.9580±0.0011** | 26.4 MB | 1110.0 MB |
-| Edge-IIoTset | **0.8314±0.0022** | **0.9699±0.0006** | 35.8 MB | 1039.4 MB |
-
-- LightGBM matches RF on multi-class macro-F1 within ~0.01 on all three datasets.
-- Binary: RF slightly ahead on Edge (macro-F1 0.9319 vs 0.9110) and marginally on UNSW.
+| ToN-IoT | **0.9543±0.0016** | **0.9987±0.0001** | 25.5 MB | 161.7 MB |
+| UNSW-NB15 | **0.5927±0.0077** | **0.9577±0.0008** | 26.4 MB | 1110.4 MB |
+| Edge-IIoTset | **0.8312±0.0015** | **0.9695±0.0008** | 35.9 MB | 1039.2 MB |
 
 ### 5.2 Explainability
-Insert Fig: `figures/fig_shap_top_features_multiclass.png`  
-Insert Fig: `figures/fig_detect_vs_explain_cost.png`  
-Insert Table: `results/xai_overhead.csv`
+Insert Fig: `figures/shap_global_multiclass_lightgbm_8seed.png`  
+Insert Fig: `figures/fig_detect_vs_explain_cost_8seed.png`
 
 | Dataset | Binary SHAP ms/alert | Multi SHAP ms/alert |
 |---|---|---|
-| ToN-IoT | **3.35±0.44** | **28.69±3.29** |
-| UNSW-NB15 | **4.16±0.15** | **41.66±0.59** |
-| Edge-IIoTset | **2.03±0.08** | **23.80±0.59** |
+| ToN-IoT | **3.50** | **30.34** |
+| UNSW-NB15 | **4.40** | **44.45** |
+| Edge-IIoTset | **2.59** | **30.27** |
 
-- Top ToN features (seed 42 multi): `src_ip_bytes`, `conn_state`, `duration`, `src_bytes`, `dst_ip_bytes`, …
+### 5.3 TreeSHAP faithfulness
+Insert Fig: `figures/fig_faithfulness_8seed.png`  
+Insert Table/appendix: `results/faithfulness_summary.md`
 
-### 5.3 PQC software overhead
+- Model-randomisation Spearman remains high (≈0.80–1.00) → global ranking not strongly model-leaf dependent.
+- Binary ToN occlusion barely moves decisions (drop ≈0.0075, flip ≈0).
+- Multiclass occlusion does move predictions (ToN flip ≈0.91); report as measured, not as validation.
+
+### 5.4 PQC software overhead
 Insert Fig: `figures/fig_pqc_latency.png`, `fig_pqc_sizes.png`  
 Insert Table: `results/pqc_benchmarks.csv`
 
@@ -141,7 +146,7 @@ Insert Table: `results/pqc_benchmarks.csv`
 - ML-DSA-44 sign ≈ 6.90 ms (dominant crypto cost)
 - Classical ECDSA sign ≈ 0.024 ms
 
-### 5.4 Joint trade-off
+### 5.5 Joint trade-off
 Insert Fig: `figures/fig_joint_cost_components.png`
 
 **Finding:** For alert handling on this host, **ML-DSA signing** and **multi-class TreeSHAP** dominate over IDS inference and ML-KEM. LightGBM preserves multi-class quality at a far smaller footprint than RF (~25–36 MB vs ~0.16–1.1 GB).
@@ -152,8 +157,8 @@ Insert Fig: `figures/fig_joint_cost_components.png`
 
 - LightGBM offers strong multi-class accuracy with a much smaller footprint than RF.
 - Alert-only explanation policy keeps XAI practical; cost is higher for multi-class than binary.
-- SHAP cost does not scale by class count alone (Edge 15 classes cheaper than UNSW 10).
-- UNSW multi-class macro-F1 is limited by rare classes (e.g. worms); report weighted/per-class metrics alongside macro-F1.
+- Faithfulness checks constrain how strongly we can market global SHAP rankings.
+- UNSW multi-class macro-F1 is limited by rare classes; report weighted/per-class metrics alongside macro-F1.
 - PQC is feasible in software; signature generation is the main latency driver.
 - Distinct from Sharma & Rani (no XAI; DL detector) and Li et al. (SDN/GNN/control-plane focus).
 
@@ -163,14 +168,14 @@ Insert Fig: `figures/fig_joint_cost_components.png`
 - ToN-IoT Network file is the common Train/Test subset (211k raw / 190k after dedupe), not the full 461k official release
 - UNSW/Edge raw files used validated public mirrors (hashes in registry)
 - No adversarial robustness / concept drift study yet
-- n=3 seeds → report mean ± sd only; no significance tests
+- n=8 seeds → report mean ± sd only; no significance tests
 
 ---
 
 ## 7. Conclusion and Future Work
 
-- Conclude three-plane software framework usefulness under multi-seed, multi-dataset evaluation.
-- Future: optional hardware revisit if supervisor approves, hybrid classical+PQC handshake study, explanation faithfulness tests, refresh manuscript figures from multi-seed outputs.
+- Conclude three-plane software framework usefulness under multi-seed, multi-dataset evaluation with honest XAI sanity checks.
+- Future: optional hardware revisit if supervisor approves, hybrid classical+PQC handshake study, stronger explanation faithfulness protocols.
 
 ---
 
@@ -191,23 +196,20 @@ Insert Fig: `figures/fig_joint_cost_components.png`
 
 ## Figure/Table checklist for manuscript
 
-- [x] Fig: IDS quality vs size *(refresh from multi-seed)*
-- [x] Fig: IDS inference latency *(refresh from multi-seed)*
-- [x] Fig: Multi-class confusion matrix
-- [x] Fig: Detect vs explain cost *(refresh SHAP timings)*
-- [x] Fig: SHAP top features
-- [x] Fig: PQC sizes
-- [x] Fig: PQC latency
-- [x] Fig: Joint cost components
-- [x] Table: IDS metrics (`results/ids_metrics.csv`)
-- [x] Table: XAI overhead (`results/xai_overhead.csv`)
+- [x] Fig: IDS quality vs size (`figures/fig_ids_quality_vs_size_8seed.png`)
+- [x] Fig: Detect vs explain cost (`figures/fig_detect_vs_explain_cost_8seed.png`)
+- [x] Fig: Multi-class confusion matrix (`figures/fig_cm_multiclass_lightgbm_8seed.png`)
+- [x] Fig: SHAP top features (`figures/shap_global_multiclass_lightgbm_8seed.png`)
+- [x] Fig: Faithfulness (`figures/fig_faithfulness_8seed.png`)
+- [x] Fig: PQC sizes / latency
+- [x] Table: multi-seed summary (`results/MULTISEED_SUMMARY.md`)
+- [x] Table: faithfulness summary (`results/faithfulness_summary.md`)
 - [x] Table: PQC benchmarks
-- [x] Table/appendix: multi-seed summary (`results/MULTISEED_SUMMARY.md`)
 
 ---
 
 ## Immediate writing next steps
 
 1. Expand Related Work into full paragraphs with citations.
-2. Write Results section around `results/MULTISEED_SUMMARY.md` and refreshed figures.
-3. Explicitly discuss UNSW rare-class macro-F1 and binary H1 soft miss on Edge.
+2. Write Results around eight-seed figures and `results/MULTISEED_SUMMARY.md`.
+3. Explicitly discuss UNSW rare-class macro-F1, binary H1 soft miss on Edge, and faithfulness caveats.

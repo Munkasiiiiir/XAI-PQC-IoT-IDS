@@ -1,0 +1,18 @@
+{
+  "dataset": "unsw_nb15",
+  "seed": 123,
+  "task": "multiclass",
+  "n_alerts": 200,
+  "spearman_model_randomisation": 0.9379,
+  "spearman_data_randomisation": 0.5281,
+  "occlusion_top_k": 5,
+  "occlusion_top_features": [
+    "service",
+    "smean",
+    "sbytes",
+    "sttl",
+    "proto"
+  ],
+  "occlusion_mean_probability_drop": 0.521289,
+  "occlusion_flip_rate": 0.705
+}

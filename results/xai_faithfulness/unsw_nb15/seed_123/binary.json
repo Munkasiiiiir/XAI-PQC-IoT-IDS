@@ -1,0 +1,18 @@
+{
+  "dataset": "unsw_nb15",
+  "seed": 123,
+  "task": "binary",
+  "n_alerts": 200,
+  "spearman_model_randomisation": 0.8511,
+  "spearman_data_randomisation": 0.1537,
+  "occlusion_top_k": 5,
+  "occlusion_top_features": [
+    "sttl",
+    "service",
+    "proto",
+    "ct_dst_sport_ltm",
+    "ct_state_ttl"
+  ],
+  "occlusion_mean_probability_drop": 0.109454,
+  "occlusion_flip_rate": 0.01
+}

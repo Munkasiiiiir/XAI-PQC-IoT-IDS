@@ -1,0 +1,214 @@
+{
+  "ton_iot": {
+    "binary": {
+      "n_seeds": 8,
+      "spearman_model_randomisation": {
+        "mean": 0.953125,
+        "sd": 0.012364,
+        "min": 0.9328,
+        "max": 0.9719
+      },
+      "spearman_data_randomisation": {
+        "mean": 0.832325,
+        "sd": 0.036536,
+        "min": 0.7602,
+        "max": 0.8768
+      },
+      "occlusion_mean_probability_drop": {
+        "mean": 0.007526,
+        "sd": 0.020659,
+        "min": -0.001709,
+        "max": 0.058509
+      },
+      "occlusion_flip_rate": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "top_features_frequency": {
+        "proto": 8,
+        "src_pkts": 8,
+        "conn_state": 8,
+        "duration": 8,
+        "src_ip_bytes": 1,
+        "dst_pkts": 7
+      }
+    },
+    "multiclass": {
+      "n_seeds": 8,
+      "spearman_model_randomisation": {
+        "mean": 0.988425,
+        "sd": 0.004054,
+        "min": 0.9804,
+        "max": 0.9929
+      },
+      "spearman_data_randomisation": {
+        "mean": 0.933462,
+        "sd": 0.016697,
+        "min": 0.9054,
+        "max": 0.9543
+      },
+      "occlusion_mean_probability_drop": {
+        "mean": 0.887969,
+        "sd": 0.030213,
+        "min": 0.846259,
+        "max": 0.920945
+      },
+      "occlusion_flip_rate": {
+        "mean": 0.913125,
+        "sd": 0.037411,
+        "min": 0.855,
+        "max": 0.965
+      },
+      "top_features_frequency": {
+        "src_ip_bytes": 8,
+        "conn_state": 8,
+        "duration": 8,
+        "src_bytes": 8,
+        "dst_ip_bytes": 8
+      }
+    }
+  },
+  "unsw_nb15": {
+    "binary": {
+      "n_seeds": 8,
+      "spearman_model_randomisation": {
+        "mean": 0.798687,
+        "sd": 0.028632,
+        "min": 0.766,
+        "max": 0.8511
+      },
+      "spearman_data_randomisation": {
+        "mean": 0.217925,
+        "sd": 0.057648,
+        "min": 0.1251,
+        "max": 0.2766
+      },
+      "occlusion_mean_probability_drop": {
+        "mean": 0.094713,
+        "sd": 0.03799,
+        "min": 0.031987,
+        "max": 0.125073
+      },
+      "occlusion_flip_rate": {
+        "mean": 0.0175,
+        "sd": 0.011019,
+        "min": 0.005,
+        "max": 0.035
+      },
+      "top_features_frequency": {
+        "sttl": 8,
+        "service": 8,
+        "proto": 8,
+        "ct_dst_sport_ltm": 8,
+        "ct_state_ttl": 6,
+        "ct_dst_src_ltm": 2
+      }
+    },
+    "multiclass": {
+      "n_seeds": 8,
+      "spearman_model_randomisation": {
+        "mean": 0.938612,
+        "sd": 0.012563,
+        "min": 0.9156,
+        "max": 0.9574
+      },
+      "spearman_data_randomisation": {
+        "mean": 0.531438,
+        "sd": 0.032899,
+        "min": 0.4623,
+        "max": 0.5701
+      },
+      "occlusion_mean_probability_drop": {
+        "mean": 0.525662,
+        "sd": 0.026476,
+        "min": 0.50543,
+        "max": 0.589492
+      },
+      "occlusion_flip_rate": {
+        "mean": 0.71,
+        "sd": 0.037225,
+        "min": 0.665,
+        "max": 0.77
+      },
+      "top_features_frequency": {
+        "service": 8,
+        "smean": 8,
+        "sbytes": 8,
+        "sttl": 8,
+        "proto": 8
+      }
+    }
+  },
+  "edge_iiot": {
+    "binary": {
+      "n_seeds": 8,
+      "spearman_model_randomisation": {
+        "mean": 0.981612,
+        "sd": 0.003643,
+        "min": 0.9759,
+        "max": 0.9873
+      },
+      "spearman_data_randomisation": {
+        "mean": 0.91765,
+        "sd": 0.021131,
+        "min": 0.873,
+        "max": 0.9472
+      },
+      "occlusion_mean_probability_drop": {
+        "mean": 0.329755,
+        "sd": 0.033284,
+        "min": 0.24965,
+        "max": 0.353578
+      },
+      "occlusion_flip_rate": {
+        "mean": 0.38,
+        "sd": 0.055356,
+        "min": 0.25,
+        "max": 0.425
+      },
+      "top_features_frequency": {
+        "tcp.ack": 8,
+        "tcp.seq": 8,
+        "tcp.flags": 8,
+        "tcp.len": 8,
+        "udp.stream": 8
+      }
+    },
+    "multiclass": {
+      "n_seeds": 8,
+      "spearman_model_randomisation": {
+        "mean": 0.995613,
+        "sd": 0.000979,
+        "min": 0.9938,
+        "max": 0.9969
+      },
+      "spearman_data_randomisation": {
+        "mean": 0.96235,
+        "sd": 0.004507,
+        "min": 0.9541,
+        "max": 0.9688
+      },
+      "occlusion_mean_probability_drop": {
+        "mean": 0.484647,
+        "sd": 0.030274,
+        "min": 0.446196,
+        "max": 0.546823
+      },
+      "occlusion_flip_rate": {
+        "mean": 0.58875,
+        "sd": 0.024749,
+        "min": 0.555,
+        "max": 0.62
+      },
+      "top_features_frequency": {
+        "tcp.ack": 8,
+        "tcp.checksum": 8,
+        "tcp.ack_raw": 8,
+        "tcp.flags": 8,
+        "tcp.seq": 8
+      }
+    }
+  }
+}

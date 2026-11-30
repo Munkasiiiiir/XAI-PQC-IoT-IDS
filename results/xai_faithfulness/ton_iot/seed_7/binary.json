@@ -1,0 +1,18 @@
+{
+  "dataset": "ton_iot",
+  "seed": 7,
+  "task": "binary",
+  "n_alerts": 200,
+  "spearman_model_randomisation": 0.9719,
+  "spearman_data_randomisation": 0.8768,
+  "occlusion_top_k": 5,
+  "occlusion_top_features": [
+    "proto",
+    "src_pkts",
+    "conn_state",
+    "duration",
+    "dst_pkts"
+  ],
+  "occlusion_mean_probability_drop": -0.001636,
+  "occlusion_flip_rate": 0.0
+}
