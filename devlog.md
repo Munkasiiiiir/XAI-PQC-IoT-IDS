@@ -29,3 +29,7 @@ Ran model-randomisation, data-randomisation and top-5 occlusion tests on all 48 
 Result to report honestly: global |SHAP| rankings are almost unchanged by leaf-value randomisation (Spearman 0.799-0.996 across settings), and data randomisation leaves ToN-IoT and Edge rankings high. Occlusion moves multiclass decisions substantially but binary ToN-IoT barely moves (drop 0.0075, flip 0). The XAI section must not present global importance as validated. See results/faithfulness_summary.md.
 
 README and four figures were regenerated from the eight-seed findings with new _8seed filenames; the originals were left in place.
+
+## 7 Dec 2026 - Manuscript revision
+
+Rebuilt the Neurocomputing draft as a clean Word file with real tables, nine embedded figures, completed references and corrected discussion. UNSW weak classes are now backdoor, analysis and dos; Edge fingerprinting is named. Random Forest latency advantage over LightGBM is stated explicitly. Affiliation, email and funding placeholders remain highlighted because those facts are not in the repository.
