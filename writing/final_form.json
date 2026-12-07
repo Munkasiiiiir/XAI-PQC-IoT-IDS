@@ -1,10 +1,10 @@
 {
-  "built_utc": "2026-12-07",
+  "built_utc": "2026-12-08",
   "pdf_file": "Neurocomputing_Manuscript_revised.pdf",
-  "pdf_sha256": "e3772d4c94a6a2735347c52af70e17f8e8cc69a52eccc4682704cd840e5acc65",
+  "pdf_sha256": "e8bfe85dbabae09a6ac0a7d124863e1507d4a38570c8e95d746b75301c22a3a6",
   "pdf_pages": 15,
   "source_docx": "Neurocomputing_Manuscript_revised.docx",
-  "source_docx_sha256": "187ff3eec62fe353baf7521449e920889b76879ab0e3642ae7be4b281fca8782",
+  "source_docx_sha256": "f69ac67157a075ed5850c33d789a34228efa265c033cd31e79a1b73c8326c104",
   "engine": "Microsoft Word export (PDF)",
   "venue": "IEEE Access (primary, per writing/venue_decision.json)",
   "template_applied": false,
