@@ -379,7 +379,12 @@ def main() -> None:
         if text.startswith("Table 1 summarises binary"):
             text = text.replace("Table 1 summarises", "Table 3 summarises")
             text += (" The numeric-feature leakage sentinel raised no warnings "
-                     "in the 24 dataset-seed runs.")
+                     "in the 24 dataset-seed runs. Binary operational analysis "
+                     "(eight-seed means) gives ROC AUC 0.9999 on ToN-IoT, 0.9923 "
+                     "on UNSW-NB15 and 0.9923 on Edge-IIoTset, with TPR at 1% FPR "
+                     "of 1.000, 0.905 and 0.890 respectively. ECE is 0.0010, "
+                     "0.0179 and 0.0405, so Edge-IIoTset probabilities are the "
+                     "least calibrated.")
         elif text.startswith("Fig. 2 (quality versus log model size) shows"):
             text = (
                 "Fig. 2 (quality versus log model size) shows LightGBM matching "
@@ -438,7 +443,11 @@ def main() -> None:
         elif text.startswith("On all 48 LightGBM models we apply:"):
             text += (
                 " A per-alert variant replaces each alert's own top-5 features "
-                "and is compared with global top-5 occlusion on the same alerts."
+                "and is compared with global top-5 occlusion on the same alerts. "
+                "Ordered deletion curves (local SHAP order versus random order) "
+                "and binary operational metrics (ROC and PR AUC, calibration, "
+                "TPR at fixed FPR) are reported as post-hoc extensions using "
+                "saved models only."
             )
         elif text.startswith("Alert-only TreeSHAP keeps average cost manageable"):
             text += (
@@ -455,7 +464,11 @@ def main() -> None:
                 "settings (for example, Edge-IIoTset multiclass drop 0.816 versus "
                 "0.625 and flip rate 0.941 versus 0.729; ToN-IoT binary remains "
                 "small at 0.039 versus 0.008). This supports local decision "
-                "relevance only; it does not repair the global-ranking limitation."
+                "relevance only; it does not repair the global-ranking limitation. "
+                "Ordered deletion curves confirm the local result against a "
+                "random-order baseline in five of six settings (AUC-drop gaps "
+                "+0.154 to +0.434); ToN-IoT binary is the exception (gap -0.007, "
+                "both curves near zero)."
             )
             inserted_figure = ("fig_faithfulness_8seed.png",
                                "Fig. 6. Faithfulness sanity checks (eight-seed means): ranking correlation after randomisation and decision change after top-5 occlusion.")
@@ -463,6 +476,11 @@ def main() -> None:
             text = text.replace("Table 4 and Figs. 7–8", "Table 6 and Figs. 7–8")
             inserted_figure = "__FIG78__"
         elif text.startswith("Fig. 9 combines planes."):
+            text += (
+                " Summed per alert, detect + explain + sign totals 9.50-11.31 ms "
+                "for binary tasks and 37.54-51.59 ms for multi-class tasks; "
+                "TreeSHAP carries 81-86% of the multi-class total."
+            )
             inserted_figure = ("fig_joint_cost_components_8seed.png",
                                "Fig. 9. Representative alert-path software costs on a log scale: ToN-IoT multi-class LightGBM inference and TreeSHAP means with host-PC ML-KEM-512 encapsulation and ML-DSA-44 signing.")
         elif text.startswith("The depressed multi-class macro-F1 reflects rare classes"):
@@ -474,9 +492,15 @@ def main() -> None:
                 "much stronger. Worms F1 is 0.652 ± 0.065 and is not the main driver. "
                 "The gap between macro-F1 (0.5927) and weighted F1 (0.811) shows why "
                 "macro and per-class reporting are essential under the UNSW class "
-                "distribution. A similar within-dataset pattern appears on "
-                "Edge-IIoTset, where fingerprinting F1 is only 0.209 ± 0.009 despite "
-                "high F1 for several DDoS classes."
+                "distribution. Seed-averaged confusions show that backdoor, "
+                "analysis and dos mutually confuse on UNSW-NB15 (recalls 0.181, "
+                "0.145 and 0.343; backdoor is predicted as dos 40.8% and as "
+                "analysis 36.2% of the time), which points to overlapping flow "
+                "profiles for these families rather than a single rare-class "
+                "effect. A similar within-dataset pattern appears on "
+                "Edge-IIoTset, where fingerprinting recall is 0.772 but F1 is "
+                "only 0.209 ± 0.009 because predictions for this small class are "
+                "swamped by larger classes."
             )
         elif text.startswith("Gradient boosting provides a favourable"):
             text += (

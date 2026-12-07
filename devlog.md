@@ -57,3 +57,7 @@ Rebuilt DOCX and exported a 15-page PDF. Cold read from PDF text/renders plus nu
 ## 7 Dec 2026 - Research strengthening R2-R4
 
 Post-hoc analyses on saved models/ledgers (src/14_research_strengthening.py; plan writing/research_strengthening_plan.json). Binary operational: ToN-IoT ROC AUC 0.9999, TPR@FPR1% 1.000, ECE 0.0010; UNSW-NB15 AUC 0.9923, TPR@FPR0.1% 0.822, ECE 0.0179; Edge-IIoTset AUC 0.9923, TPR@FPR0.1% 0.860, ECE 0.0405. Confusions: UNSW backdoor/analysis/dos form a mutual triangle (recalls 0.18/0.15/0.34); Edge fingerprinting recall 0.772 but F1 0.209 (precision swamped by larger classes). Alert-path totals (detect+explain+sign): multi-class 37.5-51.6 ms, SHAP share 81-86%.
+
+## 8 Dec 2026 - Deletion curves and manuscript research update
+
+Ordered deletion (local SHAP vs random) on all 48 LightGBM models: local AUC drop exceeds random in five of six settings (gaps +0.154 to +0.434); ToN-IoT binary exception (gap -0.007, both near zero). Manuscript updated with R2 operational metrics, R3 confusion triangle, R4 alert-path totals and deletion-curve sentence. No retraining; saved models only.

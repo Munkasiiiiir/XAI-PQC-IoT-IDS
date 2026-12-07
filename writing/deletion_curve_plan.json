@@ -1,0 +1,27 @@
+{
+  "added_after_frozen_plan": true,
+  "alerts_per_model": 200,
+  "created_utc": "2026-12-07T17:42:18Z",
+  "frozen_plan": "writing/preanalysis.json",
+  "interpretation": "Descriptive. Local-order AUC drop above random-order AUC indicates per-alert attributions rank decision-critical features first. Report as measured.",
+  "k_values": [
+    1,
+    3,
+    5,
+    10,
+    20,
+    30
+  ],
+  "plan_sha256": "db5742d0cdde1220dfc12048f481bbe2ba06c769d140b4f205de0814dee1ebfb",
+  "prior_extensions": [
+    "writing/xai_faithfulness_plan.json",
+    "writing/xai_local_faithfulness_plan.json",
+    "writing/research_strengthening_plan.json"
+  ],
+  "reason": "Single-step top-5 occlusion is weaker evidence than ordered deletion against a random-order baseline.",
+  "selective_reporting": "none; all datasets, seeds and tasks are reported",
+  "tests": [
+    "local_order_deletion_curve",
+    "random_order_deletion_curve"
+  ]
+}
