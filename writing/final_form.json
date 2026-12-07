@@ -1,0 +1,17 @@
+{
+  "built_utc": "2026-12-07",
+  "pdf_file": "Neurocomputing_Manuscript_revised.pdf",
+  "pdf_sha256": "e3772d4c94a6a2735347c52af70e17f8e8cc69a52eccc4682704cd840e5acc65",
+  "pdf_pages": 15,
+  "source_docx": "Neurocomputing_Manuscript_revised.docx",
+  "source_docx_sha256": "187ff3eec62fe353baf7521449e920889b76879ab0e3642ae7be4b281fca8782",
+  "engine": "Microsoft Word export (PDF)",
+  "venue": "IEEE Access (primary, per writing/venue_decision.json)",
+  "template_applied": false,
+  "template_note": "Current PDF is a single-column review layout. Convert to the IEEE Access template before submission.",
+  "cold_read_verdict": "FIX-THEN-SUBMIT",
+  "open_blockers": [
+    "T1 author metadata: affiliations a/b, corresponding email, funding statement (highlighted placeholders in the manuscript).",
+    "IEEE Access template conversion."
+  ]
+}
