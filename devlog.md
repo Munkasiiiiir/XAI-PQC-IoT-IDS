@@ -41,3 +41,7 @@ Computed paired LightGBM minus Random Forest differences from results/runs.csv (
 ## 7 Dec 2026 - T3 local-alert faithfulness
 
 Ran per-alert top-5 occlusion on all 48 LightGBM models (src/12_local_faithfulness.py; plan in writing/xai_local_faithfulness_plan.json). Local occlusion exceeds global occlusion in all six settings: Edge multiclass drop 0.816 vs 0.625, ToN multiclass 0.932 vs 0.888, ToN binary still small 0.039 vs 0.008. Manuscript now claims local decision relevance only; global-ranking limitation unchanged. Outputs: results/local_faithfulness_findings.json and summary.md. No new model training.
+
+## 7 Dec 2026 - T4 venue decision
+
+Chose IEEE Access as primary venue in writing/venue_decision.json/.md. Scope explicitly welcomes applied measurement studies including negative results; binary review; publisher-stated 4-6 weeks; APC ,160 plus taxes (re-verify at submission). Neurocomputing held as fallback only: no neural model in this study, and Elsevier guide pages returned 403/bot checks, so its metrics/limits stay null rather than guessed.
