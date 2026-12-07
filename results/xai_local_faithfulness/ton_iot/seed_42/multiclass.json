@@ -1,0 +1,38 @@
+{
+  "dataset": "ton_iot",
+  "seed": 42,
+  "task": "multiclass",
+  "n_alerts": 200,
+  "k_occlusion": 5,
+  "local": {
+    "mean_probability_drop": 0.91677,
+    "mean_absolute_change": 0.91677,
+    "median_probability_drop": 0.993863,
+    "flip_rate": 0.955
+  },
+  "global": {
+    "mean_probability_drop": 0.846259,
+    "mean_absolute_change": 0.846259,
+    "median_probability_drop": 0.991572,
+    "flip_rate": 0.9
+  },
+  "global_top_features": [
+    "src_ip_bytes",
+    "conn_state",
+    "duration",
+    "src_bytes",
+    "dst_ip_bytes"
+  ],
+  "local_top_feature_counts": {
+    "src_ip_bytes": 183,
+    "duration": 170,
+    "conn_state": 162,
+    "dst_ip_bytes": 142,
+    "src_bytes": 110,
+    "dst_bytes": 89,
+    "src_pkts": 60,
+    "dst_pkts": 53,
+    "proto": 11,
+    "dns_RA": 10
+  }
+}

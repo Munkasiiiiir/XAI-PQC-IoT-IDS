@@ -1,0 +1,18 @@
+{
+  "added_after_frozen_plan": true,
+  "alerts_per_model": 200,
+  "created_utc": "2026-12-07T16:05:00Z",
+  "frozen_plan": "writing/preanalysis.json",
+  "interpretation": "Descriptive. Larger local drop/flip than global occlusion indicates per-alert attributions carry decision-relevant signal. Report as measured either way.",
+  "k_occlusion": 5,
+  "models": "saved LightGBM binaries per dataset/seed/task",
+  "plan_sha256": "708f4c0ee4facdc6ea54bc1a733aee033b2b501817965bc5a8d4b0d54fb9d1bf",
+  "prior_extension": "writing/xai_faithfulness_plan.json",
+  "reason": "Global rankings were largely unchanged by leaf randomisation; test whether per-alert local attributions are decision-critical.",
+  "replacement": "training medians",
+  "selective_reporting": "none; all datasets, seeds and tasks are reported",
+  "tests": [
+    "per_alert_top5_occlusion",
+    "global_top5_occlusion_baseline"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "dataset": "unsw_nb15",
+  "seed": 7,
+  "task": "multiclass",
+  "n_alerts": 200,
+  "k_occlusion": 5,
+  "local": {
+    "mean_probability_drop": 0.545963,
+    "mean_absolute_change": 0.553106,
+    "median_probability_drop": 0.477864,
+    "flip_rate": 0.805
+  },
+  "global": {
+    "mean_probability_drop": 0.478508,
+    "mean_absolute_change": 0.506474,
+    "median_probability_drop": 0.3687,
+    "flip_rate": 0.675
+  },
+  "global_top_features": [
+    "service",
+    "sbytes",
+    "smean",
+    "sttl",
+    "ct_srv_dst"
+  ],
+  "local_top_feature_counts": {
+    "smean": 170,
+    "sbytes": 168,
+    "service": 132,
+    "ct_srv_dst": 83,
+    "sttl": 82,
+    "ct_dst_src_ltm": 69,
+    "proto": 58,
+    "sloss": 45,
+    "ct_dst_ltm": 28,
+    "dbytes": 28
+  }
+}

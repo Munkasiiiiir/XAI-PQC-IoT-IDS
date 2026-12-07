@@ -435,8 +435,28 @@ def main() -> None:
             )
             inserted_figure = ("shap_global_multiclass_lightgbm_8seed_v2.png",
                                "Fig. 5. Global mean |SHAP| importance for multi-class LightGBM (eight-seed means).")
+        elif text.startswith("On all 48 LightGBM models we apply:"):
+            text += (
+                " A per-alert variant replaces each alert's own top-5 features "
+                "and is compared with global top-5 occlusion on the same alerts."
+            )
+        elif text.startswith("Alert-only TreeSHAP keeps average cost manageable"):
+            text += (
+                " Per-alert local occlusion is stronger than global occlusion in "
+                "every setting, most clearly on Edge-IIoTset multiclass "
+                "(drop 0.816 versus 0.625), although binary ToN-IoT remains small "
+                "(0.039 versus 0.008). Local attributions are therefore more "
+                "decision-relevant per alert than one global top-5 set."
+            )
         elif text.startswith("Table 3 and Fig. 6 report"):
             text = text.replace("Table 3 and Fig. 6", "Table 5 and Fig. 6")
+            text += (
+                " Per-alert local occlusion exceeds global occlusion in all six "
+                "settings (for example, Edge-IIoTset multiclass drop 0.816 versus "
+                "0.625 and flip rate 0.941 versus 0.729; ToN-IoT binary remains "
+                "small at 0.039 versus 0.008). This supports local decision "
+                "relevance only; it does not repair the global-ranking limitation."
+            )
             inserted_figure = ("fig_faithfulness_8seed.png",
                                "Fig. 6. Faithfulness sanity checks (eight-seed means): ranking correlation after randomisation and decision change after top-5 occlusion.")
         elif text.startswith("Table 4 and Figs."):

@@ -37,3 +37,7 @@ Rebuilt the Neurocomputing draft as a clean Word file with real tables, nine emb
 ## 7 Dec 2026 - T2 paired seed analysis
 
 Computed paired LightGBM minus Random Forest differences from results/runs.csv (src/11_paired_differences.py). Multi-class macro-F1 diffs: UNSW-NB15 +0.0080 (95% CI +0.0028 to +0.0132, 8/8), Edge-IIoTset +0.0015 (+0.0004 to +0.0025, 7/8), ToN-IoT +0.0010 (-0.0007 to +0.0028, 4/8). Binary diffs favour Random Forest on Edge and UNSW. Manuscript wording updated to comparable multi-class quality, not broad superiority. Outputs: results/paired_differences.csv and .md. No new model runs.
+
+## 7 Dec 2026 - T3 local-alert faithfulness
+
+Ran per-alert top-5 occlusion on all 48 LightGBM models (src/12_local_faithfulness.py; plan in writing/xai_local_faithfulness_plan.json). Local occlusion exceeds global occlusion in all six settings: Edge multiclass drop 0.816 vs 0.625, ToN multiclass 0.932 vs 0.888, ToN binary still small 0.039 vs 0.008. Manuscript now claims local decision relevance only; global-ranking limitation unchanged. Outputs: results/local_faithfulness_findings.json and summary.md. No new model training.

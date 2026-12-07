@@ -1,0 +1,218 @@
+{
+  "ton_iot": {
+    "binary": {
+      "n_seeds": 8,
+      "local_mean_probability_drop": {
+        "mean": 0.039327,
+        "sd": 0.0222
+      },
+      "local_mean_absolute_change": {
+        "mean": 0.040777,
+        "sd": 0.022687
+      },
+      "local_median_probability_drop": {
+        "mean": 0.000784,
+        "sd": 0.000276
+      },
+      "local_flip_rate": {
+        "mean": 0.01625,
+        "sd": 0.035431
+      },
+      "global_mean_probability_drop": {
+        "mean": 0.007526,
+        "sd": 0.020659
+      },
+      "global_mean_absolute_change": {
+        "mean": 0.00934,
+        "sd": 0.020089
+      },
+      "global_median_probability_drop": {
+        "mean": 0.000453,
+        "sd": 0.000459
+      },
+      "global_flip_rate": {
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    "multiclass": {
+      "n_seeds": 8,
+      "local_mean_probability_drop": {
+        "mean": 0.932365,
+        "sd": 0.011845
+      },
+      "local_mean_absolute_change": {
+        "mean": 0.932365,
+        "sd": 0.011845
+      },
+      "local_median_probability_drop": {
+        "mean": 0.995089,
+        "sd": 0.001728
+      },
+      "local_flip_rate": {
+        "mean": 0.964375,
+        "sd": 0.020948
+      },
+      "global_mean_probability_drop": {
+        "mean": 0.887969,
+        "sd": 0.030213
+      },
+      "global_mean_absolute_change": {
+        "mean": 0.888633,
+        "sd": 0.030086
+      },
+      "global_median_probability_drop": {
+        "mean": 0.992053,
+        "sd": 0.003625
+      },
+      "global_flip_rate": {
+        "mean": 0.913125,
+        "sd": 0.037411
+      }
+    }
+  },
+  "unsw_nb15": {
+    "binary": {
+      "n_seeds": 8,
+      "local_mean_probability_drop": {
+        "mean": 0.102487,
+        "sd": 0.017817
+      },
+      "local_mean_absolute_change": {
+        "mean": 0.114778,
+        "sd": 0.018692
+      },
+      "local_median_probability_drop": {
+        "mean": 0.056172,
+        "sd": 0.019629
+      },
+      "local_flip_rate": {
+        "mean": 0.049375,
+        "sd": 0.015222
+      },
+      "global_mean_probability_drop": {
+        "mean": 0.094713,
+        "sd": 0.03799
+      },
+      "global_mean_absolute_change": {
+        "mean": 0.100486,
+        "sd": 0.033837
+      },
+      "global_median_probability_drop": {
+        "mean": 0.049479,
+        "sd": 0.023218
+      },
+      "global_flip_rate": {
+        "mean": 0.0175,
+        "sd": 0.011019
+      }
+    },
+    "multiclass": {
+      "n_seeds": 8,
+      "local_mean_probability_drop": {
+        "mean": 0.569388,
+        "sd": 0.025893
+      },
+      "local_mean_absolute_change": {
+        "mean": 0.575079,
+        "sd": 0.023739
+      },
+      "local_median_probability_drop": {
+        "mean": 0.522748,
+        "sd": 0.063097
+      },
+      "local_flip_rate": {
+        "mean": 0.77125,
+        "sd": 0.041982
+      },
+      "global_mean_probability_drop": {
+        "mean": 0.493598,
+        "sd": 0.035947
+      },
+      "global_mean_absolute_change": {
+        "mean": 0.513984,
+        "sd": 0.030691
+      },
+      "global_median_probability_drop": {
+        "mean": 0.389924,
+        "sd": 0.072611
+      },
+      "global_flip_rate": {
+        "mean": 0.646875,
+        "sd": 0.063072
+      }
+    }
+  },
+  "edge_iiot": {
+    "binary": {
+      "n_seeds": 8,
+      "local_mean_probability_drop": {
+        "mean": 0.46346,
+        "sd": 0.018842
+      },
+      "local_mean_absolute_change": {
+        "mean": 0.464697,
+        "sd": 0.018824
+      },
+      "local_median_probability_drop": {
+        "mean": 0.493204,
+        "sd": 0.043843
+      },
+      "local_flip_rate": {
+        "mean": 0.540625,
+        "sd": 0.086579
+      },
+      "global_mean_probability_drop": {
+        "mean": 0.329755,
+        "sd": 0.033284
+      },
+      "global_mean_absolute_change": {
+        "mean": 0.33205,
+        "sd": 0.032371
+      },
+      "global_median_probability_drop": {
+        "mean": 0.330638,
+        "sd": 0.076781
+      },
+      "global_flip_rate": {
+        "mean": 0.38,
+        "sd": 0.055356
+      }
+    },
+    "multiclass": {
+      "n_seeds": 8,
+      "local_mean_probability_drop": {
+        "mean": 0.816107,
+        "sd": 0.020681
+      },
+      "local_mean_absolute_change": {
+        "mean": 0.817822,
+        "sd": 0.020176
+      },
+      "local_median_probability_drop": {
+        "mean": 0.997306,
+        "sd": 0.001812
+      },
+      "local_flip_rate": {
+        "mean": 0.940625,
+        "sd": 0.010836
+      },
+      "global_mean_probability_drop": {
+        "mean": 0.624545,
+        "sd": 0.028406
+      },
+      "global_mean_absolute_change": {
+        "mean": 0.633917,
+        "sd": 0.02743
+      },
+      "global_median_probability_drop": {
+        "mean": 0.883136,
+        "sd": 0.050931
+      },
+      "global_flip_rate": {
+        "mean": 0.72875,
+        "sd": 0.02248
+      }
+    }
+  }
+}
