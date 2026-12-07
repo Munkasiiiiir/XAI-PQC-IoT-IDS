@@ -364,6 +364,12 @@ def main() -> None:
             doc.add_heading(text, level=1)
             continue
 
+        if text.startswith("Original seeds"):
+            text = text.replace(
+                "We report mean±standard deviation only (no p-values at n=8).",
+                "We report mean ± SD, paired differences with 95% intervals, and "
+                "wins per seed; no p-values are emphasised at n=8.",
+            )
         if text.startswith("Unless stated otherwise, statistics are eight-seed"):
             text = ("Unless stated otherwise, statistics are eight-seed mean ± SD. "
                     "Figures report eight-seed means unless a caption states otherwise.")
@@ -377,15 +383,19 @@ def main() -> None:
         elif text.startswith("Fig. 2 (quality versus log model size) shows"):
             text = (
                 "Fig. 2 (quality versus log model size) shows LightGBM matching "
-                "Random Forest multi-class quality at roughly 6x–42x smaller "
-                "footprint. H2 holds. H1 holds for the multi-class tasks; for "
-                "binary tasks it does not hold as stated: Random Forest has higher "
-                "macro-F1 on Edge-IIoTset (0.9336 versus 0.9102) and UNSW-NB15 "
-                "(0.9468 versus 0.9440), while ToN-IoT is effectively tied "
-                "(0.9970 versus 0.9969). The footprint advantage also comes with a "
-                "latency cost: multi-class Random Forest inference is faster per "
-                "sample (0.0216–0.0317 ms/sample) than LightGBM "
-                "(0.2420–0.3692 ms/sample)."
+                "Random Forest multi-class quality at roughly 6x-42x smaller "
+                "footprint. H2 holds. H1 holds only narrowly for multi-class "
+                "tasks. Paired LightGBM minus Random Forest macro-F1 differences "
+                "across the eight seeds are +0.0080 on UNSW-NB15 (95% CI +0.0028 "
+                "to +0.0132; LightGBM ahead on 8/8 seeds), +0.0015 on Edge-IIoTset "
+                "(+0.0004 to +0.0025; 7/8) and +0.0010 on ToN-IoT (-0.0007 to "
+                "+0.0028; 4/8), where the interval includes zero. For binary tasks "
+                "H1 does not hold: paired macro-F1 differences are -0.0234 on "
+                "Edge-IIoTset and -0.0028 on UNSW-NB15 (0/8 wins each), and "
+                "-0.0000 on ToN-IoT (effectively tied). The footprint advantage "
+                "also comes with a latency cost: multi-class Random Forest "
+                "inference is faster per sample (0.0216-0.0317 ms/sample) than "
+                "LightGBM (0.2420-0.3692 ms/sample)."
             )
             inserted_figure = ("fig_ids_quality_vs_size_8seed.png",
                                "Fig. 2. Multi-class detection quality versus model size (eight-seed means; log size axis).")

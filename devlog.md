@@ -33,3 +33,7 @@ README and four figures were regenerated from the eight-seed findings with new _
 ## 7 Dec 2026 - Manuscript revision
 
 Rebuilt the Neurocomputing draft as a clean Word file with real tables, nine embedded figures, completed references and corrected discussion. UNSW weak classes are now backdoor, analysis and dos; Edge fingerprinting is named. Random Forest latency advantage over LightGBM is stated explicitly. Affiliation, email and funding placeholders remain highlighted because those facts are not in the repository.
+
+## 7 Dec 2026 - T2 paired seed analysis
+
+Computed paired LightGBM minus Random Forest differences from results/runs.csv (src/11_paired_differences.py). Multi-class macro-F1 diffs: UNSW-NB15 +0.0080 (95% CI +0.0028 to +0.0132, 8/8), Edge-IIoTset +0.0015 (+0.0004 to +0.0025, 7/8), ToN-IoT +0.0010 (-0.0007 to +0.0028, 4/8). Binary diffs favour Random Forest on Edge and UNSW. Manuscript wording updated to comparable multi-class quality, not broad superiority. Outputs: results/paired_differences.csv and .md. No new model runs.

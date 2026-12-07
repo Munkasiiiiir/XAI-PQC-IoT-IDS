@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Paired LightGBM minus Random Forest differences across the eight seeds.
+
+Reads results/runs.csv only. For each dataset and task it reports, for the
+primary metric (binary F1; multi-class macro-F1) and for macro-F1 in both
+tasks: mean paired difference, SD of the difference, 95% t interval and wins.
+Effect sizes lead; no p-values are reported.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+ROOT = Path(__file__).resolve().parents[1]
+RUNS = ROOT / "results" / "runs.csv"
+DISPLAY = {"ton_iot": "ToN-IoT", "unsw_nb15": "UNSW-NB15", "edge_iiot": "Edge-IIoTset"}
+
+
+def paired(g: pd.DataFrame, metric: str) -> dict:
+    piv = g.pivot(index="seed", columns="model", values=metric).dropna()
+    diff = (piv["LightGBM"] - piv["RandomForest"]).to_numpy(dtype=float)
+    mean = float(diff.mean())
+    sd = float(diff.std(ddof=1)) if len(diff) > 1 else 0.0
+    se = sd / np.sqrt(len(diff)) if len(diff) > 1 else 0.0
+    lo, hi = stats.t.interval(0.95, len(diff) - 1, loc=mean, scale=se)
+    return {
+        "n_seeds": int(len(diff)),
+        "mean_diff": round(mean, 6),
+        "sd_diff": round(sd, 6),
+        "ci95_low": round(float(lo), 6),
+        "ci95_high": round(float(hi), 6),
+        "lgbm_wins": int((diff > 0).sum()),
+        "ties": int((diff == 0).sum()),
+    }
+
+
+def main() -> None:
+    runs = pd.read_csv(RUNS)
+    rows = []
+    for (ds, task), g in runs.groupby(["dataset", "task"], sort=True):
+        primary = "f1" if task == "binary" else "macro_f1"
+        for metric, role in [(primary, "primary"), ("macro_f1", "macro_f1")]:
+            if metric == "macro_f1" and role == "primary" and task == "multiclass":
+                pass  # same metric; still emitted once below via role primary
+            stats_d = paired(g, metric)
+            rows.append({
+                "dataset": ds,
+                "task": task,
+                "metric": metric,
+                "role": role,
+                **stats_d,
+                "by_seed_diff": ";".join(
+                    f"{int(s)}:{v:+.4f}" for s, v in
+                    (g.pivot(index="seed", columns="model", values=metric)
+                     .assign(d=lambda d: d["LightGBM"] - d["RandomForest"])["d"]
+                     .sort_index().items())
+                ),
+            })
+    # Drop the duplicate multi-class macro_f1 row (primary == macro_f1 there).
+    df = pd.DataFrame(rows)
+    df = df[~((df["task"] == "multiclass") & (df["role"] == "macro_f1"))].reset_index(drop=True)
+
+    out_csv = ROOT / "results" / "paired_differences.csv"
+    df.to_csv(out_csv, index=False)
+
+    lines = [
+        "# Paired seed differences (LightGBM minus Random Forest)",
+        "",
+        "Eight paired seeds per dataset/task. Diff = LightGBM - Random Forest on the same seed.",
+        "",
+        "| Dataset | Task | Metric | Mean diff | SD diff | 95% CI | LGBM wins |",
+        "|---|---|---|---:|---:|---|---:|",
+    ]
+    for _, r in df.iterrows():
+        lines.append(
+            f"| {DISPLAY.get(r['dataset'], r['dataset'])} | {r['task']} | {r['metric']} | "
+            f"{r['mean_diff']:+.4f} | {r['sd_diff']:.4f} | "
+            f"[{r['ci95_low']:+.4f}, {r['ci95_high']:+.4f}] | {r['lgbm_wins']}/8 |"
+        )
+    lines += [
+        "",
+        "Reading: interval including zero means the eight seeds do not separate the models "
+        "on that metric. Multi-class differences are small positive on all three datasets; "
+        "binary differences favour Random Forest on UNSW-NB15 and Edge-IIoTset.",
+        "",
+    ]
+    (ROOT / "results" / "paired_differences.md").write_text("\n".join(lines), encoding="utf-8")
+    print(f"wrote {out_csv} ({len(df)} rows)")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()
