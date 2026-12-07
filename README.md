@@ -53,6 +53,7 @@ Mean +/- SD over seeds 42, 123, 2024, 7, 13, 19, 2025 and 2026. Full ledger: `re
 - Cryptography (host-PC software only): ML-KEM-512 operations < 0.1 ms; ML-DSA-44 sign ~6.9 ms. See `results/pqc_benchmarks.csv`.
 - Random Forest binaries are not committed; their sizes and every metric are in `results/runs.csv`.
 - TreeSHAP faithfulness results are in `results/xai_faithfulness/`.
+- Reproducibility artifact map (outputs, hashes, deposit steps): `ARTIFACT_README.md`.
 
 See `results/MULTISEED_SUMMARY.md` and `results/findings_all.json`.
 
