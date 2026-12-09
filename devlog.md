@@ -61,3 +61,12 @@ Post-hoc analyses on saved models/ledgers (src/14_research_strengthening.py; pla
 ## 8 Dec 2026 - Deletion curves and manuscript research update
 
 Ordered deletion (local SHAP vs random) on all 48 LightGBM models: local AUC drop exceeds random in five of six settings (gaps +0.154 to +0.434); ToN-IoT binary exception (gap -0.007, both near zero). Manuscript updated with R2 operational metrics, R3 confusion triangle, R4 alert-path totals and deletion-curve sentence. No retraining; saved models only.
+
+
+## 9 Dec 2026 - Capacity-matched baselines and size-claim rewrite
+
+Reviewer blocker: size and Pareto claim rested on an unconstrained Random Forest. Added src/16_fair_baselines.py (plan writing/fair_baselines_plan.json): pruned RF (depth 8, leaf 5), ExtraTrees (depth 12, leaf 2) and XGBoost (depth 6, 300/400 trees, lr 0.05) under the same eight seeds and splits, no test-set tuning; size measured from joblib bytes, binaries deleted. 48 combos, 240 fits.
+
+Result: XGBoost is non-dominated in all six settings (0.7-12.3 MB) and matches LightGBM multi-class macro-F1 within 0.011; Edge multi-class XGBoost 0.8340 at 12.3 MB beats LightGBM 0.8312 at 35.9 MB, so LightGBM is dominated there. Pruned RF shrinks to 1.3-9.3 MB but loses 3.6-12.3 points macro-F1 in multi-class. First launch died at 10:07 to a power cut; runner now upserts each model row so an outage costs at most one fit.
+
+Manuscript: new Table 4 (tables 4-7 renumbered), abstract clause, Fig. 2 paragraph and Section 6.1 rewritten to a competitive-trade-off claim; joblib serialization and RF non-retention disclosed; deep-detector replacement explicitly disclaimed. Rebuilt DOCX/PDF, 16 pages.

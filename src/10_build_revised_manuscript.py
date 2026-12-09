@@ -22,6 +22,7 @@ from docx.shared import Inches, Mm, Pt
 
 REPO = Path(__file__).resolve().parents[1]
 PAPER6 = REPO.parent
+DISPLAY = {"ton_iot": "ToN-IoT", "unsw_nb15": "UNSW-NB15", "edge_iiot": "Edge-IIoTset"}
 SRC = PAPER6 / "Neurocomputing_Manuscript.docx"
 OUT = PAPER6 / "Neurocomputing_Manuscript_revised.docx"
 FIG = REPO / "figures"
@@ -227,6 +228,7 @@ def main() -> None:
     }
 
     table_number = 0
+    extra_table = None
     skip_ack_body = False
     skip_appendix_map = False
     skip_keywords_body = False
@@ -320,6 +322,12 @@ def main() -> None:
                 "rankings: rankings remain largely unchanged after leaf-value "
                 "randomisation, and binary ToN-IoT occlusion barely changes decisions.",
             )
+            text = text.replace(
+                "The contribution is a joint trade-off analysis",
+                "Capacity-matched baselines (pruned Random Forest, ExtraTrees, "
+                "XGBoost) show the size advantage is method-dependent: XGBoost "
+                "matches LightGBM multi-class macro-F1 within 0.011 at smaller "
+                "serialized size. The contribution is a joint trade-off analysis")
             doc.add_paragraph(text)
             continue
         if raw.startswith("Keywords:"):
@@ -331,7 +339,7 @@ def main() -> None:
             )
             doc.add_heading("Highlights", level=2)
             for bullet in [
-                "LightGBM matched RF multi-class F1 with 6–42x smaller models",
+                "Size advantage over unconstrained RF at comparable multi-class F1; capacity-matched baselines added",
                 "Eight seeds over three datasets quantify split and model variance",
                 "Alert-only TreeSHAP is 82–184x slower than IDS inference",
                 "Global SHAP rankings show limited model dependence in sanity checks",
@@ -345,11 +353,11 @@ def main() -> None:
             "Table 1. Detection performance (8-seed mean±sd).":
                 "Table 3. Detection performance (eight-seed mean ± SD).",
             "Table 2. TreeSHAP cost (LightGBM; ≤200 alerts; 8-seed mean±sd).":
-                "Table 4. TreeSHAP cost (LightGBM; up to 200 alerts; eight-seed mean ± SD).",
+                "Table 5. TreeSHAP cost (LightGBM; up to 200 alerts; eight-seed mean ± SD).",
             "Table 3. Faithfulness metrics (8-seed mean; LightGBM).":
-                "Table 5. Faithfulness metrics (eight-seed mean; LightGBM).",
+                "Table 6. Faithfulness metrics (eight-seed mean; LightGBM).",
             "Table 4. Host-PC PQC/classical microbenchmarks (100 iterations).":
-                "Table 6. Host-PC PQC and classical microbenchmarks (100 iterations after warmup).",
+                "Table 7. Host-PC PQC and classical microbenchmarks (100 iterations after warmup).",
         }
         if text in caption_map:
             add_caption(doc, caption_map[text])
@@ -370,12 +378,27 @@ def main() -> None:
                 "We report mean ± SD, paired differences with 95% intervals, and "
                 "wins per seed; no p-values are emphasised at n=8.",
             )
+        if text.startswith("Hyperparameters were locked"):
+            text += (
+                " Capacity-matched baselines were fixed before evaluation: "
+                "pruned Random Forest (depth 8, minimum leaf 5), ExtraTrees "
+                "(depth 12, minimum leaf 2) and XGBoost (depth 6, 300/400 trees, "
+                "learning rate 0.05). No test-set search was performed."
+            )
+        if text.startswith("Experiments are reproducible from the public companion repository"):
+            text += (
+                " Model size is the byte count of the serialized estimator "
+                "(scikit-learn, XGBoost and LightGBM wrappers use joblib). "
+                "Random Forest binaries are not retained; sizes and metrics stay "
+                "in the run ledger."
+            )
         if text.startswith("Unless stated otherwise, statistics are eight-seed"):
             text = ("Unless stated otherwise, statistics are eight-seed mean ± SD. "
                     "Figures report eight-seed means unless a caption states otherwise.")
 
         # Specific scientific corrections.
         inserted_figure = None
+        extra_table = None
         if text.startswith("Table 1 summarises binary"):
             text = text.replace("Table 1 summarises", "Table 3 summarises")
             text += (" The numeric-feature leakage sentinel raised no warnings "
@@ -388,8 +411,14 @@ def main() -> None:
         elif text.startswith("Fig. 2 (quality versus log model size) shows"):
             text = (
                 "Fig. 2 (quality versus log model size) shows LightGBM matching "
-                "Random Forest multi-class quality at roughly 6x-42x smaller "
-                "footprint. H2 holds. H1 holds only narrowly for multi-class "
+                "the unconstrained Random Forest on multi-class quality at 6x-42x "
+                "smaller serialized size. This gap is method-dependent, not a "
+                "universal boosting advantage: XGBoost reaches the Pareto front "
+                "in all six dataset-task settings at 0.7-12.3 MB, and on "
+                "Edge-IIoTset multi-class it is both smaller and slightly more "
+                "accurate than LightGBM (macro-F1 0.8340 at 12.3 MB versus "
+                "0.8312 at 35.9 MB), so LightGBM is dominated there. H2 holds "
+                "against the unconstrained RF only. H1 holds only narrowly for multi-class "
                 "tasks. Paired LightGBM minus Random Forest macro-F1 differences "
                 "across the eight seeds are +0.0080 on UNSW-NB15 (95% CI +0.0028 "
                 "to +0.0132; LightGBM ahead on 8/8 seeds), +0.0015 on Edge-IIoTset "
@@ -404,6 +433,23 @@ def main() -> None:
             )
             inserted_figure = ("fig_ids_quality_vs_size_8seed.png",
                                "Fig. 2. Multi-class detection quality versus model size (eight-seed means; log size axis).")
+            fair_path = REPO / "results" / "fair_baselines_findings.json"
+            if fair_path.exists():
+                fair = json.loads(fair_path.read_text(encoding="utf-8"))
+                rows = [["Dataset", "Task", "Method", "macro-F1", "MB", "Pareto"]]
+                for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]:
+                    for task in ["binary", "multiclass"]:
+                        if ds not in fair or task not in fair[ds]:
+                            continue
+                        entry = fair[ds][task]
+                        for m, vals in entry["models"].items():
+                            rows.append([
+                                DISPLAY[ds], task, m,
+                                f"{vals['macro_f1']:.4f}",
+                                f"{vals['model_size_mb']:.1f}",
+                                "yes" if m in entry["pareto_front"] else "no",
+                            ])
+                extra_table = (rows, "Table 4. Capacity-matched baselines (eight-seed means; joblib bytes).")
         elif text.startswith("Fig. 3 (multi-class LightGBM confusion matrix) indicates"):
             text = (
                 "Fig. 3 (multi-class LightGBM confusion matrix, eight-seed mean) "
@@ -416,7 +462,7 @@ def main() -> None:
                                "Fig. 3. ToN-IoT multi-class LightGBM confusion matrix (eight-seed mean, row-normalised).")
         elif text.startswith("Table 2 and Fig. 4 show"):
             text = (
-                "Table 4 and Fig. 4 show that multi-class TreeSHAP is 82–184 times "
+                "Table 5 and Fig. 4 show that multi-class TreeSHAP is 82–184 times "
                 "slower than per-sample LightGBM inference. On ToN-IoT, binary "
                 "explanations cost 3.50 ± 0.52 ms/alert and multi-class explanations "
                 "cost 30.34 ± 4.67 ms/alert, versus 0.3213 ms/sample for multi-class "
@@ -458,7 +504,7 @@ def main() -> None:
                 "decision-relevant per alert than one global top-5 set."
             )
         elif text.startswith("Table 3 and Fig. 6 report"):
-            text = text.replace("Table 3 and Fig. 6", "Table 5 and Fig. 6")
+            text = text.replace("Table 3 and Fig. 6", "Table 6 and Fig. 6")
             text += (
                 " Per-alert local occlusion exceeds global occlusion in all six "
                 "settings (for example, Edge-IIoTset multiclass drop 0.816 versus "
@@ -473,7 +519,7 @@ def main() -> None:
             inserted_figure = ("fig_faithfulness_8seed.png",
                                "Fig. 6. Faithfulness sanity checks (eight-seed means): ranking correlation after randomisation and decision change after top-5 occlusion.")
         elif text.startswith("Table 4 and Figs."):
-            text = text.replace("Table 4 and Figs. 7–8", "Table 6 and Figs. 7–8")
+            text = text.replace("Table 4 and Figs. 7–8", "Table 7 and Figs. 7–8")
             inserted_figure = "__FIG78__"
         elif text.startswith("Fig. 9 combines planes."):
             text += (
@@ -503,11 +549,28 @@ def main() -> None:
                 "swamped by larger classes."
             )
         elif text.startswith("Gradient boosting provides a favourable"):
-            text += (
-                " The trade-off is specific: LightGBM is much smaller, but "
-                "multi-class Random Forest inference is faster per sample on all "
-                "three datasets, so deployment choice depends on whether memory "
-                "footprint or per-sample latency is the binding constraint."
+            text = (
+                "Capacity-matched baselines qualify the size result (Table 4). "
+                "Pruned Random Forest shrinks to 1.3-9.3 MB, but its multi-class "
+                "macro-F1 falls by 3.6 points on ToN-IoT, 9.4 on Edge-IIoTset "
+                "and 12.3 on UNSW-NB15 relative to LightGBM, and ExtraTrees "
+                "performs substantially worse on every dataset. XGBoost is the "
+                "closest competitor: it serializes to 0.7-12.3 MB, is "
+                "non-dominated on size and macro-F1 in all six dataset-task "
+                "settings, and trades quality with LightGBM within 0.011 "
+                "macro-F1. On Edge-IIoTset multi-class it is smaller and "
+                "slightly better (0.8340 at 12.3 MB versus LightGBM 0.8312 at "
+                "35.9 MB). The defensible claim is therefore that LightGBM "
+                "offers a competitive size-quality trade-off among these five "
+                "methods, not a universal Pareto advantage for gradient "
+                "boosting; the analysis pipeline is model-agnostic and the "
+                "choice of booster is a deployment decision. LightGBM is also "
+                "not a measured replacement for the deep PQC-integrated "
+                "detector of [5]: no deep model was trained here, and the two "
+                "settings differ in feature representation. Multi-class Random "
+                "Forest inference is faster per sample on all three datasets, "
+                "so deployment choice depends on whether memory footprint or "
+                "per-sample latency binds."
             )
         elif text.startswith("Datasets are publicly available"):
             text = (
@@ -530,11 +593,16 @@ def main() -> None:
         except KeyError:
             doc.add_paragraph(text)
 
+        if extra_table:
+            rows, caption = extra_table
+            add_caption(doc, caption)
+            add_table(doc, rows)
+
         if inserted_figure == "__FIG78__":
             add_figure(doc, FIG / "fig_pqc_sizes.png",
                        "Fig. 7. Public-key, ciphertext and signature sizes for ML-KEM and ML-DSA parameter sets.")
             add_figure(doc, FIG / "fig_pqc_latency_all.png",
-                       "Fig. 8. Host-PC software latency for ML-KEM and ML-DSA parameter sets (100 iterations after warmup). Classical baselines are reported in Table 6.")
+                       "Fig. 8. Host-PC software latency for ML-KEM and ML-DSA parameter sets (100 iterations after warmup). Classical baselines are listed in Table 7 below.")
         elif inserted_figure:
             fname, caption = inserted_figure
             width = 5.0 if fname.startswith("fig_cm_") else 6.1

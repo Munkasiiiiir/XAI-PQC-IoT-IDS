@@ -1,15 +1,16 @@
 {
-  "built_utc": "2026-12-08",
+  "built_utc": "2026-12-09",
   "pdf_file": "Neurocomputing_Manuscript_revised.pdf",
-  "pdf_sha256": "e8bfe85dbabae09a6ac0a7d124863e1507d4a38570c8e95d746b75301c22a3a6",
-  "pdf_pages": 15,
+  "pdf_sha256": "b80261ee3561ac77ad11a16180c5960207c9f187c14d527ec0273bf7dbf1e914",
+  "pdf_pages": 16,
   "source_docx": "Neurocomputing_Manuscript_revised.docx",
-  "source_docx_sha256": "f69ac67157a075ed5850c33d789a34228efa265c033cd31e79a1b73c8326c104",
+  "source_docx_sha256": "615debb016ec79f663f760ec4df3cb1dfb3d9383e314efc21f6ea4be20e523a1",
   "engine": "Microsoft Word export (PDF)",
   "venue": "IEEE Access (primary, per writing/venue_decision.json)",
   "template_applied": false,
   "template_note": "Current PDF is a single-column review layout. Convert to the IEEE Access template before submission.",
   "cold_read_verdict": "FIX-THEN-SUBMIT",
+  "reviewer_blocker_resolved": "Size/Pareto claim re-based on five capacity-matched methods (Table 4). Abstract, Fig. 2 paragraph and Section 6.1 now state a competitive trade-off, name XGBoost as non-dominated in all six settings, and drop any replacement claim for the deep detector of [5]. Serialization (joblib bytes) and RF non-retention disclosed.",
   "open_blockers": [
     "T1 author metadata: affiliations a/b, corresponding email, funding statement (highlighted placeholders in the manuscript).",
     "IEEE Access template conversion."

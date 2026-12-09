@@ -2,7 +2,7 @@
 
 **Verdict:** FIX-THEN-SUBMIT
 
-**Built PDF:** `Neurocomputing_Manuscript_revised.pdf` (15 pages, paper 6 folder)
+**Built PDF:** `Neurocomputing_Manuscript_revised.pdf` (16 pages, paper 6 folder)
 **Source:** `Neurocomputing_Manuscript_revised.docx`
 **Method:** read from the exported PDF text and page renders only, then traced numbers to `results/findings_all.json`, `results/runs.csv`, `results/faithfulness_findings.json`, `results/local_faithfulness_findings.json`, `results/paired_differences.csv` and `results/pqc_benchmarks.csv`.
 
@@ -25,13 +25,20 @@ Smallest fix: supply the four facts (affiliations a/b, email, funding) and confi
 - Current PDF is a single-column review layout, not the IEEE Access template.
 - Smallest fix: convert into the IEEE Access template (Word or LaTeX) plus PDF at submission preparation. Target length stays under 20 pages.
 
+### Reviewer blocker resolved — size claim (2026-12-09)
+
+- Original claim compared LightGBM against an unconstrained Random Forest only.
+- Five capacity-matched methods now evaluated under the same protocol (Table 4): pruned RF (depth 8), ExtraTrees (depth 12), XGBoost (depth 6), plus existing RF and LightGBM.
+- XGBoost is non-dominated in all six dataset-task settings at 0.7-12.3 MB and matches LightGBM multi-class macro-F1 within 0.011; on Edge-IIoTset multi-class it is smaller and slightly better (0.8340 at 12.3 MB vs 0.8312 at 35.9 MB).
+- Abstract, Fig. 2 paragraph and Section 6.1 now claim a competitive trade-off, not a universal Pareto advantage, and disclaim replacement of the deep detector of [5]. Serialization (joblib bytes) and RF non-retention disclosed.
+
 ### No new scientific defects found
 
 - All spot-traced numbers present: ToN-IoT multi-class macro-F1 0.9543, UNSW-NB15 0.5927, Edge-IIoTset 0.8312; TreeSHAP 30.34 / 44.45 / 30.27 ms/alert; ML-DSA-44 sign 6.8974 ms; paired CIs; local occlusion 0.816 vs 0.625.
 - No stale single-seed values found (old 15.294 ms joint-cost value absent).
 - Global SHAP limitation stated in abstract, results and discussion. Local occlusion claim bounded to per-alert relevance.
 - Weak classes correctly named: mitm (ToN-IoT), backdoor/analysis/dos (UNSW-NB15), fingerprinting (Edge-IIoTset).
-- All nine figure captions and Tables 1–6 plus A1 present. References [1]–[20] present.
+- All nine figure captions and Tables 1–7 plus A1 present. References [1]–[20] present.
 
 ### Minor
 

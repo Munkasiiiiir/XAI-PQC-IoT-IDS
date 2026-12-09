@@ -1,0 +1,16 @@
+{
+  "added_after_frozen_plan": true,
+  "created_utc": "2026-12-08T20:53:46Z",
+  "frozen_plan": "writing/preanalysis.json",
+  "models": {
+    "ExtraTrees": "max_depth=12, min_samples_leaf=2, 200/250 trees, balanced_subsample",
+    "RandomForest": "existing: unlimited depth, balanced_subsample",
+    "RandomForest-pruned": "max_depth=8, min_samples_leaf=5, 200/250 trees, balanced_subsample",
+    "XGBoost": "max_depth=6, 300/400 trees, learning_rate=0.05, subsample=0.8, colsample_bytree=0.8, hist, deterministic"
+  },
+  "plan_sha256": "4535ff54a1b72e910abb02d8f1342deeb7f4a3968ebeddd304d7ce92e24dec4e",
+  "protocol": "same eight master seeds, same splits, same features, no test-set tuning",
+  "reason": "Reviewer blocker: size comparison used an unconstrained Random Forest only.",
+  "selective_reporting": "none; all models, datasets, seeds and tasks reported",
+  "serialization": "joblib; size recorded from serialized bytes before deletion"
+}

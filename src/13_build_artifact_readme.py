@@ -50,6 +50,7 @@ def main() -> None:
 | Table 1 (datasets) | `src/adapters/*.py` | `datasets/registry.json` |
 | Table 2 (hyperparameters) | `src/harness.py` | `writing/preanalysis.json` |
 | Table 3 (detection) | `src/run_dataset.py` | `results/runs.csv`, `results/findings_all.json` |
+| Table 4 (fair baselines) | `src/16_fair_baselines.py` | `results/fair_baselines.csv`, `results/fair_baselines_findings.json` |
 | Table 4 (TreeSHAP cost) | `src/run_dataset.py` (`harness.shap_explain`) | `results/*/seed_*/xai_global_importance_*.csv` |
 | Table 5 (faithfulness) | `src/06_xai_faithfulness.py`, `src/aggregate_faithfulness.py` | `results/faithfulness_findings.json` |
 | Local occlusion (Sec. 5.5) | `src/12_local_faithfulness.py` | `results/local_faithfulness_findings.json` |
@@ -104,6 +105,15 @@ foreach ($d in @('ton_iot','unsw_nb15','edge_iiot')) {{
 }}
 python src/aggregate.py
 python src/11_paired_differences.py
+# Capacity-matched baselines for the size claim (5 methods x 3 datasets x 8 seeds x 2 tasks)
+foreach ($d in @('ton_iot','unsw_nb15','edge_iiot')) {{
+  foreach ($s in @(42,123,2024,7,13,19,2025,2026)) {{
+    foreach ($t in @('binary','multiclass')) {{
+      python -W ignore src/16_fair_baselines.py --dataset $d --seed $s --task $t
+    }}
+  }}
+}}
+python -W ignore src/16_fair_baselines.py --aggregate
 # Faithfulness (global) and local occlusion
 foreach ($d in @('ton_iot','unsw_nb15','edge_iiot')) {{
   foreach ($s in @(42,123,2024,7,13,19,2025,2026)) {{
