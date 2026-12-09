@@ -70,3 +70,13 @@ Reviewer blocker: size and Pareto claim rested on an unconstrained Random Forest
 Result: XGBoost is non-dominated in all six settings (0.7-12.3 MB) and matches LightGBM multi-class macro-F1 within 0.011; Edge multi-class XGBoost 0.8340 at 12.3 MB beats LightGBM 0.8312 at 35.9 MB, so LightGBM is dominated there. Pruned RF shrinks to 1.3-9.3 MB but loses 3.6-12.3 points macro-F1 in multi-class. First launch died at 10:07 to a power cut; runner now upserts each model row so an outage costs at most one fit.
 
 Manuscript: new Table 4 (tables 4-7 renumbered), abstract clause, Fig. 2 paragraph and Section 6.1 rewritten to a competitive-trade-off claim; joblib serialization and RF non-retention disclosed; deep-detector replacement explicitly disclaimed. Rebuilt DOCX/PDF, 16 pages.
+
+## 10 Dec 2026 - Alert protocol replaces the summed joint claim
+
+Reviewer blocker: the joint contribution added three unrelated clocks, stated no signed payload, and left novelty against [5]/[6] thin. Added src/17_alert_protocol.py and writing/alert_protocol.md.
+
+Protocol: canonical ids-alert/1 JSON envelope (schema, provenance, model-artifact SHA-256, alert id, UTC ms, class, confidence, float32 feature-vector SHA-256, top-5 local SHAP) signed with ML-DSA-44; ML-KEM-768 encapsulation + HKDF-SHA256 derives an AES-256-GCM session key; gateway decrypts, verifies and checks the model hash against an allow-list. A classical ECDSA-P256/ECDH-P256 comparator runs the same envelope. 48 models x 100 alerts across eight seeds.
+
+Result: ML-DSA-44 sign 13.9-16.5 ms, verify 0.30-0.36 ms, authentication path 14.3-17.0 ms/alert at ~3.0 KB versus 0.35-0.50 ms at ~0.7 KB classical; full detect-explain-sign-verify 17.2-63.7 ms/alert. Crypto components re-baselined to pqcrypto 1.0.0 at 500 iterations (ML-DSA-44 sign 12.44 ms in isolation; the old 6.90 ms came from a removed build). Table 7 is now generated from the CSV so prose cannot drift; a session-variance note is added. R2-R4 budget refreshed.
+
+Manuscript: title drops "joint cost study" for "detection, explanation and alert-signing cost study"; new Table 8; Section 4.7 specifies the protocol; Section 5.7 reports measured end-to-end; Section 3.1 states crypto is not part of f-theta but authenticates its alert record; Section 2 names the envelope as the novelty. 17 pages.

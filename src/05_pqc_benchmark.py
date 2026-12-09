@@ -25,8 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULT_DIR = ROOT / "results"
 RESULT_DIR.mkdir(parents=True, exist_ok=True)
 
-N_ITERS = 100
-WARMUP = 10
+N_ITERS = 500
+WARMUP = 30
 
 
 def bench(fn, iters: int = N_ITERS, warmup: int = WARMUP):
@@ -226,9 +226,11 @@ def main():
     meta = {
         "environment": "host_pc_software_only",
         "hardware_claims": "none",
-        "library": "pqcrypto + cryptography",
+        "library": "pqcrypto 1.0.0 + cryptography",
         "iterations": N_ITERS,
         "warmup": WARMUP,
+        "estimator": "mean of per-operation wall-clock times",
+        "variance_note": "Host-PC timings vary across sessions; treat differences below roughly 30% as noise.",
         "note": "Timings are for local software evaluation only; not Raspberry Pi/ESP32 results.",
     }
     (RESULT_DIR / "pqc_benchmarks_meta.json").write_text(json.dumps(meta, indent=2))

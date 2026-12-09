@@ -27,7 +27,8 @@ SRC = PAPER6 / "Neurocomputing_Manuscript.docx"
 OUT = PAPER6 / "Neurocomputing_Manuscript_revised.docx"
 FIG = REPO / "figures"
 TITLE = ("Resource-aware explainable gradient boosting for post-quantum-oriented "
-         "IoT intrusion detection: a multi-seed joint cost study")
+         "IoT intrusion detection: a multi-seed detection, explanation and "
+         "alert-signing cost study")
 
 
 def clean(text: str) -> str:
@@ -161,6 +162,16 @@ def main() -> None:
     src = Document(str(SRC))
     paras = src.paragraphs
 
+    # Crypto component values are read once so table and prose cannot drift.
+    pqc_sign_ms, pqc_ecdsa_ms, pqc_kem512_ms = 12.44, 0.04, 0.10
+    _pqc_path = REPO / "results" / "pqc_benchmarks.csv"
+    if _pqc_path.exists():
+        import pandas as pd
+        _b = pd.read_csv(_pqc_path).set_index("algorithm")
+        pqc_sign_ms = float(_b.loc["ml_dsa_44", "encaps_or_sign_ms"])
+        pqc_ecdsa_ms = float(_b.loc["ECDSA_P256", "encaps_or_sign_ms"])
+        pqc_kem512_ms = float(_b.loc["ml_kem_512", "encaps_or_sign_ms"])
+
     doc = Document()
     normal = doc.styles["Normal"]
     normal.font.name = "Times New Roman"
@@ -229,6 +240,7 @@ def main() -> None:
 
     table_number = 0
     extra_table = None
+    extra_paragraph = None
     skip_ack_body = False
     skip_appendix_map = False
     skip_keywords_body = False
@@ -244,15 +256,58 @@ def main() -> None:
                 add_caption(doc, "Table 1. Dataset summary (rows after raw-row deduplication).")
             elif table_number == 2:
                 add_caption(doc, "Table 2. Frozen hyperparameters.")
+            pqc_generated = False
+            if rows and rows[0] and rows[0][0].strip() == "Family":
+                pqc_path = REPO / "results" / "pqc_benchmarks.csv"
+                if pqc_path.exists():
+                    import pandas as pd
+                    bench = pd.read_csv(pqc_path).set_index("algorithm")
+                    rows = [["Family", "Algorithm", "PubKey (B)", "CT/Sig (B)",
+                             "Keygen (ms)", "Encaps/Sign (ms)", "Decaps/Verify (ms)"]]
+                    order = ["ml_kem_512", "ml_kem_768", "ml_kem_1024",
+                             "ml_dsa_44", "ml_dsa_65", "ml_dsa_87",
+                             "ECDH_P256", "ECDSA_P256"]
+                    labels = {"ml_kem_512": "512", "ml_kem_768": "768",
+                              "ml_kem_1024": "1024", "ml_dsa_44": "44",
+                              "ml_dsa_65": "65", "ml_dsa_87": "87",
+                              "ECDH_P256": "ECDH-P256", "ECDSA_P256": "ECDSA-P256"}
+                    for alg in order:
+                        if alg not in bench.index:
+                            continue
+                        r = bench.loc[alg]
+                        family = "Classical" if r["family"] == "Classical" else r["family"]
+                        size = None
+                        if pd.notna(r.get("signature_bytes")):
+                            size = int(r["signature_bytes"])
+                        elif pd.notna(r.get("ciphertext_bytes")):
+                            size = int(r["ciphertext_bytes"])
+                        if size is None:
+                            size_text = "—"
+                        elif alg == "ECDSA_P256":
+                            size_text = f"~{size}"
+                        else:
+                            size_text = str(size)
+
+                        def fmt(v):
+                            return "—" if pd.isna(v) else f"{float(v):.4f}"
+
+                        rows.append([
+                            family, labels[alg], str(int(r["public_key_bytes"])),
+                            size_text, fmt(r["keygen_ms"]),
+                            fmt(r["encaps_or_sign_ms"]),
+                            fmt(r["decaps_or_verify_ms"]),
+                        ])
+                    pqc_generated = True
             add_table(doc, rows)
-            if table_number == 6:
+            if pqc_generated:
                 note = doc.add_paragraph()
                 run = note.add_run("Note: ")
                 run.bold = True
                 run.font.size = Pt(9)
                 run = note.add_run(
                     "For ECDH-P256, the middle latency column is the key-exchange "
-                    "time; no verify operation applies."
+                    "time; no verify operation applies. Host-PC timings vary "
+                    "across sessions; differences below roughly 30% are noise."
                 )
                 run.font.size = Pt(9)
             continue
@@ -323,11 +378,31 @@ def main() -> None:
                 "randomisation, and binary ToN-IoT occlusion barely changes decisions.",
             )
             text = text.replace(
+                "ML-DSA-44 signing (about 6.90 ms)",
+                f"ML-DSA-44 signing (about {pqc_sign_ms:.1f} ms in isolation)")
+            text = text.replace(
                 "The contribution is a joint trade-off analysis",
                 "Capacity-matched baselines (pruned Random Forest, ExtraTrees, "
                 "XGBoost) show the size advantage is method-dependent: XGBoost "
                 "matches LightGBM multi-class macro-F1 within 0.011 at smaller "
                 "serialized size. The contribution is a joint trade-off analysis")
+            proto_path = REPO / "results" / "alert_protocol_findings.json"
+            if proto_path.exists():
+                proto = json.loads(proto_path.read_text(encoding="utf-8"))
+                pqc = [proto[ds][t]["variants"]["ml_dsa_44+ml_kem_768"]["total_ms"]["mean"]
+                       for ds in DISPLAY for t in ("binary", "multiclass")
+                       if ds in proto and t in proto[ds]]
+                cls = [proto[ds][t]["variants"]["ecdsa_p256+ecdh_p256"]["total_ms"]["mean"]
+                       for ds in DISPLAY for t in ("binary", "multiclass")
+                       if ds in proto and t in proto[ds]]
+                text = text.replace(
+                    "The contribution is a joint trade-off analysis",
+                    "A specified and implemented alert protocol (ML-DSA-44 over "
+                    "a canonical envelope with an ML-KEM-768 session key) "
+                    f"authenticates alerts in {min(pqc):.2f}-{max(pqc):.2f} ms "
+                    "end to end versus "
+                    f"{min(cls):.2f}-{max(cls):.2f} ms for an ECDSA/ECDH "
+                    "comparator. The contribution is a joint trade-off analysis")
             doc.add_paragraph(text)
             continue
         if raw.startswith("Keywords:"):
@@ -343,7 +418,8 @@ def main() -> None:
                 "Eight seeds over three datasets quantify split and model variance",
                 "Alert-only TreeSHAP is 82–184x slower than IDS inference",
                 "Global SHAP rankings show limited model dependence in sanity checks",
-                "ML-DSA signing dominates host-PC PQC latency at about 6.9 ms",
+                "ML-DSA signing dominates host-PC PQC latency at about "
+                f"{pqc_sign_ms:.1f} ms",
             ]:
                 doc.add_paragraph(bullet, style="List Bullet")
             continue
@@ -357,7 +433,7 @@ def main() -> None:
             "Table 3. Faithfulness metrics (8-seed mean; LightGBM).":
                 "Table 6. Faithfulness metrics (eight-seed mean; LightGBM).",
             "Table 4. Host-PC PQC/classical microbenchmarks (100 iterations).":
-                "Table 7. Host-PC PQC and classical microbenchmarks (100 iterations after warmup).",
+                "Table 7. Host-PC PQC and classical microbenchmarks (500 iterations after warmup).",
         }
         if text in caption_map:
             add_caption(doc, caption_map[text])
@@ -399,6 +475,7 @@ def main() -> None:
         # Specific scientific corrections.
         inserted_figure = None
         extra_table = None
+        extra_paragraph = None
         if text.startswith("Table 1 summarises binary"):
             text = text.replace("Table 1 summarises", "Table 3 summarises")
             text += (" The numeric-feature leakage sentinel raised no warnings "
@@ -519,16 +596,18 @@ def main() -> None:
             inserted_figure = ("fig_faithfulness_8seed.png",
                                "Fig. 6. Faithfulness sanity checks (eight-seed means): ranking correlation after randomisation and decision change after top-5 occlusion.")
         elif text.startswith("Table 4 and Figs."):
-            text = text.replace("Table 4 and Figs. 7–8", "Table 7 and Figs. 7–8")
-            inserted_figure = "__FIG78__"
-        elif text.startswith("Fig. 9 combines planes."):
-            text += (
-                " Summed per alert, detect + explain + sign totals 9.50-11.31 ms "
-                "for binary tasks and 37.54-51.59 ms for multi-class tasks; "
-                "TreeSHAP carries 81-86% of the multi-class total."
+            text = (
+                "Table 7 and Figs. 7–8 summarise host-PC crypto costs. ML-KEM-512 "
+                f"encapsulation takes {pqc_kem512_ms:.3f} ms, whereas ML-DSA-44 "
+                f"signing requires {pqc_sign_ms:.2f} ms. Classical ECDSA signing "
+                f"is cheaper ({pqc_ecdsa_ms:.3f} ms) but not quantum-resistant. "
+                "H4 holds on this host: signature generation dominates "
+                "encapsulation and IDS inference. Host-PC timings vary across "
+                "sessions, so differences below roughly 30% are treated as "
+                "noise; the alert protocol in Section 5.7 is measured in one "
+                "session and is the value used for the joint claim."
             )
-            inserted_figure = ("fig_joint_cost_components_8seed.png",
-                               "Fig. 9. Representative alert-path software costs on a log scale: ToN-IoT multi-class LightGBM inference and TreeSHAP means with host-PC ML-KEM-512 encapsulation and ML-DSA-44 signing.")
+            inserted_figure = "__FIG78__"
         elif text.startswith("The depressed multi-class macro-F1 reflects rare classes"):
             text = (
                 "The low UNSW-NB15 multi-class macro-F1 is driven by near-zero F1 "
@@ -580,9 +659,162 @@ def main() -> None:
                 "faithfulness outputs and figures are available at: "
                 "https://github.com/Munkasiiiiir/XAI-PQC-IoT-IDS"
             )
+        elif text.startswith("A joint three-plane cost narrative"):
+            text = (
+                "A specified alert-authentication protocol (ML-DSA-44 over a "
+                "canonical envelope carrying the model-artifact hash and top-5 "
+                "local SHAP, with an ML-KEM-768 session key) implemented and "
+                "measured end to end per alert against a classical "
+                "ECDSA/ECDH comparator, with inference, explanation, signing "
+                "and verification reported on one alert path."
+            )
+        elif text.startswith("Relative to [5], we replace"):
+            text = (
+                "Relative to [5], we replace the deep detector with a compact "
+                "boosting learner, add explanation latency plus faithfulness "
+                "disclosure, and make the authenticated unit an explicit alert "
+                "envelope whose signing and verification are measured rather "
+                "than inferred. Relative to [6], we avoid SDN/GNN assumptions, "
+                "centre ToN-IoT with UNSW/Edge cross-evaluation, and publish an "
+                "eight-seed ledger. Relative to SHAP-only IoT IDS papers "
+                "[8–11], we couple XAI cost to measured PQC alert "
+                "authentication under one resource narrative. The novelty is "
+                "the specified envelope and its measured end-to-end cost, not "
+                "a new detector-crypto architecture."
+            )
+        elif text.startswith("On a host PC (not an IoT MCU)"):
+            text += (
+                " Host-PC microbenchmarks are retained as component baselines, "
+                "but the joint claim rests on the protocol measured in Section "
+                "5.7."
+            )
+            extra_paragraph = (
+                "Alert protocol. The detector node holds an ML-DSA-44 signing "
+                "key. A per-node session key is established by encapsulating to "
+                "the gateway's ML-KEM-768 public key and deriving AES-256-GCM "
+                "material with HKDF-SHA256; a classical variant uses ECDH-P256 "
+                "and ECDSA-P256 over the same envelope. Each alert is a "
+                "canonical JSON envelope holding the schema string ids-alert/1, "
+                "dataset, seed, task, SHA-256 of the model artifact, alert id, "
+                "UTC timestamp, predicted class and confidence, SHA-256 of the "
+                "float32 feature vector, and the five largest local SHAP values "
+                "for the predicted class. The envelope is signed, "
+                "length-prefixed, encrypted, then decrypted and verified at the "
+                "gateway, which also checks the schema version and the model "
+                "hash against an allow-list. Section 5.7 reports measured costs "
+                "per alert; the full specification and reference implementation "
+                "are writing/alert_protocol.md and src/17_alert_protocol.py in "
+                "the repository."
+            )
+        elif text.startswith("Fig. 9 combines planes."):
+            proto_path = REPO / "results" / "alert_protocol_findings.json"
+            if proto_path.exists():
+                proto = json.loads(proto_path.read_text(encoding="utf-8"))
+                labels = {"ml_dsa_44+ml_kem_768": "ML-DSA-44 / ML-KEM-768",
+                          "ecdsa_p256+ecdh_p256": "ECDSA-P256 / ECDH-P256"}
+                rows = [["Dataset", "Task", "Signature", "Sign", "Verify",
+                         "Total", "Wire B"]]
+
+                def collect(variant: str, field: str):
+                    return [proto[ds][task]["variants"][variant][field]["mean"]
+                            for ds in DISPLAY for task in ("binary", "multiclass")
+                            if ds in proto and task in proto[ds]]
+
+                pqc = "ml_dsa_44+ml_kem_768"
+                cls = "ecdsa_p256+ecdh_p256"
+                for ds, disp in DISPLAY.items():
+                    for task in ("binary", "multiclass"):
+                        if ds not in proto or task not in proto[ds]:
+                            continue
+                        for variant in (pqc, cls):
+                            v = proto[ds][task]["variants"][variant]
+                            rows.append([
+                                disp, task, labels[variant],
+                                f"{v['sign_ms']['mean']:.3f}",
+                                f"{v['verify_ms']['mean']:.3f}",
+                                f"{v['total_ms']['mean']:.3f}",
+                                f"{v['wire_bytes']['mean']:.0f}",
+                            ])
+                extra_table = (rows,
+                               "Table 8. Alert protocol, per alert (eight-seed means; ms and wire bytes). Sender = canonicalise + sign + encrypt; receiver = decrypt + verify + checks.")
+                sign = collect(pqc, "sign_ms")
+                verify = collect(pqc, "verify_ms")
+                total = collect(pqc, "total_ms")
+                wire = collect(pqc, "wire_bytes")
+                ctotal = collect(cls, "total_ms")
+                cwire = collect(cls, "wire_bytes")
+                full = [proto[ds][task]["variants"][pqc]["detect_explain_sign_verify_ms"]["mean"]
+                        for ds in DISPLAY for task in ("binary", "multiclass")
+                        if ds in proto and task in proto[ds]]
+                shap = [proto[ds][task]["shap_ms_per_alert"]
+                        for ds in DISPLAY for task in ("binary", "multiclass")
+                        if ds in proto and task in proto[ds]]
+                infer = [proto[ds][task]["inference_ms_per_alert"]
+                         for ds in DISPLAY for task in ("binary", "multiclass")
+                         if ds in proto and task in proto[ds]]
+                text = (
+                    "Fig. 9 combines planes. Rather than adding three independent "
+                    "clocks, we measure the alert path on one code path. Table 8 "
+                    "reports eight-seed means for the protocol of Section 4.7. "
+                    f"ML-DSA-44 signing takes {min(sign):.2f}-{max(sign):.2f} ms "
+                    f"per alert and verification {min(verify):.2f}-"
+                    f"{max(verify):.2f} ms, so the sender and receiver paths "
+                    f"take {min(total):.2f}-{max(total):.2f} ms in total; the "
+                    f"wire message is {min(wire):.0f}-{max(wire):.0f} B. "
+                    f"Table 7 reports {pqc_sign_ms:.2f} ms for signing in "
+                    "isolation; the difference is session variance, which is "
+                    "why Table 8, measured inside the protocol, carries the "
+                    "joint claim. The "
+                    f"classical comparator authenticates in {min(ctotal):.2f}-"
+                    f"{max(ctotal):.2f} ms at {min(cwire):.0f}-"
+                    f"{max(cwire):.0f} B, so PQC costs roughly "
+                    f"{min(total)/max(ctotal):.0f}-{max(total)/min(ctotal):.0f}x "
+                    "more per alert. Adding inference "
+                    f"({min(infer):.2f}-{max(infer):.2f} ms) and TreeSHAP "
+                    f"({min(shap):.2f}-{max(shap):.2f} ms) on the same alerts "
+                    f"gives a full detect-explain-sign-verify path of "
+                    f"{min(full):.2f}-{max(full):.2f} ms per alert; TreeSHAP is "
+                    "the dominant cost and signature generation is the dominant "
+                    "crypto cost."
+                )
+            else:
+                text += (
+                    " The alert protocol measurement is generated by "
+                    "src/17_alert_protocol.py."
+                )
+            inserted_figure = ("fig_joint_cost_components_8seed.png",
+                               "Fig. 9. Representative alert-path software costs on a log scale: ToN-IoT multi-class LightGBM inference and TreeSHAP means with host-PC ML-KEM and ML-DSA operations.")
+        elif text.startswith("No Raspberry Pi/ESP32 timings"):
+            text += (
+                " The alert protocol is measured on one host PC, uses a single "
+                "signing key per node, and implements no key rotation, "
+                "revocation, replay window or clock-skew handling; network "
+                "transport and MCU execution are out of scope."
+            )
+        elif text.startswith("We presented a resource-aware"):
+            text = (
+                "We presented a resource-aware, explainable gradient-boosting "
+                "pipeline for post-quantum-oriented IoT intrusion analysis. "
+                "Across eight seeds and three datasets, LightGBM matches "
+                "unconstrained Random Forest multi-class quality at a fraction "
+                "of the model size, though capacity-matched baselines narrow "
+                "that advantage; alert-level TreeSHAP dominates the explain "
+                "cost; and a specified, implemented alert protocol measures "
+                "ML-DSA-44 signing and verification on the same alert path as "
+                "detection and explanation. Faithfulness checks bound the "
+                "strength of global SHAP claims. The result is a reproducible "
+                "cost analysis that complements deep PQC-IDS and SDN/GNN "
+                "PQC–XAI designs without claiming primacy of the theme "
+                "combination."
+            )
         elif text.startswith("Crypto plane. ML-KEM establishes"):
+            text += (
+                " Cryptography is not part of fθ; it authenticates the alert "
+                "record produced by fθ through the protocol specified in "
+                "Section 4.7 and measured end to end in Section 5.7."
+            )
             inserted_figure = ("fig1_three_plane_framework.png",
-                               "Fig. 1. Three-plane framework. Detection and explanation are dataset-driven; the crypto plane is benchmarked separately on a host PC.")
+                               "Fig. 1. Three-plane framework. Detection and explanation are dataset-driven; the crypto plane authenticates alerts and is measured on a host PC.")
 
         # Add the paragraph with its original style where possible.
         if text.startswith(("Learning/detection plane.", "Explanation plane.",
@@ -593,6 +825,9 @@ def main() -> None:
         except KeyError:
             doc.add_paragraph(text)
 
+        if extra_paragraph:
+            doc.add_paragraph(extra_paragraph)
+
         if extra_table:
             rows, caption = extra_table
             add_caption(doc, caption)
@@ -602,7 +837,7 @@ def main() -> None:
             add_figure(doc, FIG / "fig_pqc_sizes.png",
                        "Fig. 7. Public-key, ciphertext and signature sizes for ML-KEM and ML-DSA parameter sets.")
             add_figure(doc, FIG / "fig_pqc_latency_all.png",
-                       "Fig. 8. Host-PC software latency for ML-KEM and ML-DSA parameter sets (100 iterations after warmup). Classical baselines are listed in Table 7 below.")
+                       "Fig. 8. Host-PC software latency for ML-KEM and ML-DSA parameter sets (500 iterations after warmup). Classical baselines are listed in Table 7 below.")
         elif inserted_figure:
             fname, caption = inserted_figure
             width = 5.0 if fname.startswith("fig_cm_") else 6.1

@@ -1,16 +1,17 @@
 {
-  "built_utc": "2026-12-09",
+  "built_utc": "2026-12-10",
   "pdf_file": "Neurocomputing_Manuscript_revised.pdf",
-  "pdf_sha256": "b80261ee3561ac77ad11a16180c5960207c9f187c14d527ec0273bf7dbf1e914",
-  "pdf_pages": 16,
+  "pdf_sha256": "f741fdba2147957ec19ed7b0bd5f68a1376fdeef5781a3be1cbcad3b3f654feb",
+  "pdf_pages": 17,
   "source_docx": "Neurocomputing_Manuscript_revised.docx",
-  "source_docx_sha256": "615debb016ec79f663f760ec4df3cb1dfb3d9383e314efc21f6ea4be20e523a1",
+  "source_docx_sha256": "56ad8225e1d8b0a69b94071450c74069f5c4f82bc5af2b5ec1639af640ba9457",
   "engine": "Microsoft Word export (PDF)",
   "venue": "IEEE Access (primary, per writing/venue_decision.json)",
   "template_applied": false,
   "template_note": "Current PDF is a single-column review layout. Convert to the IEEE Access template before submission.",
   "cold_read_verdict": "FIX-THEN-SUBMIT",
   "reviewer_blocker_resolved": "Size/Pareto claim re-based on five capacity-matched methods (Table 4). Abstract, Fig. 2 paragraph and Section 6.1 now state a competitive trade-off, name XGBoost as non-dominated in all six settings, and drop any replacement claim for the deep detector of [5]. Serialization (joblib bytes) and RF non-retention disclosed.",
+  "reviewer_blocker_2_resolved": "Joint claim replaced by a specified, implemented alert protocol (Table 8, Section 4.7, writing/alert_protocol.md): ML-DSA-44 over a canonical ids-alert/1 envelope with model-artifact and feature-vector hashes and top-5 local SHAP; ML-KEM-768 session key via HKDF; AES-256-GCM transport; gateway verify plus allow-list; ECDSA/ECDH comparator. Crypto components re-baselined to pqcrypto 1.0.0 at 500 iterations with a session-variance note.",
   "open_blockers": [
     "T1 author metadata: affiliations a/b, corresponding email, funding statement (highlighted placeholders in the manuscript).",
     "IEEE Access template conversion."

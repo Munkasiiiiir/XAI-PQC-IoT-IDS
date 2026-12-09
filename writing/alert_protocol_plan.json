@@ -1,0 +1,39 @@
+{
+  "added_after_frozen_plan": true,
+  "alerts_per_model": 100,
+  "created_utc": "2026-12-09T17:32:12Z",
+  "frozen_plan": "writing/preanalysis.json",
+  "interpretation": "Descriptive. Reports measured sender/receiver latency and wire bytes per alert, plus inference and TreeSHAP on the same alerts so the end-to-end budget is measured on one code path.",
+  "k_shap": 5,
+  "models": "saved LightGBM binaries, eight seeds, three datasets, binary and multi-class",
+  "plan_sha256": "2ea1498d8256418f4088757c327d3afdd4bc94e27204611c2699458cd5356bb4",
+  "protocol": {
+    "alert_envelope_fields": [
+      "schema",
+      "dataset",
+      "seed",
+      "task",
+      "model_sha256",
+      "alert_id",
+      "timestamp_ms",
+      "class_id",
+      "class_name",
+      "confidence",
+      "feature_digest_sha256",
+      "top_k_shap"
+    ],
+    "classical_comparator": "ECDH-P256 + HKDF-SHA256 + AES-256-GCM, ECDSA-P256 signature, same envelope",
+    "receiver_checks": [
+      "AEAD tag",
+      "ML-DSA signature",
+      "schema match",
+      "model_sha256 in allow-list"
+    ],
+    "schema": "ids-alert/1",
+    "session": "ML-KEM-768 encapsulate to gateway public key; HKDF-SHA256(salt=ids-alert/1) -> AES-256-GCM key",
+    "signature": "ML-DSA-44 over canonical UTF-8 JSON bytes (sorted keys, no whitespace)",
+    "transport": "length-prefixed (payload||signature), AES-256-GCM with a random 96-bit nonce and aad=schema"
+  },
+  "reason": "Reviewer: the joint contribution summed three unrelated clocks and specified no signed payload. Replace arithmetic with an implemented, measured protocol.",
+  "selective_reporting": "none; all datasets, seeds, tasks and both variants are reported"
+}

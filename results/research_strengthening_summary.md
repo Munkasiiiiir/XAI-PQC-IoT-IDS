@@ -33,9 +33,9 @@ Post-hoc analyses on saved models and ledgers (no retraining).
 
 | Dataset | Task | Inference | TreeSHAP | ML-DSA sign | Total | SHAP share |
 |---|---|---:|---:|---:|---:|---:|
-| ToN-IoT | binary | 0.025 | 3.50 | 6.90 | 10.42 | 33.6% |
-| ToN-IoT | multiclass | 0.321 | 30.34 | 6.90 | 37.56 | 80.8% |
-| UNSW-NB15 | binary | 0.013 | 4.40 | 6.90 | 11.31 | 38.9% |
-| UNSW-NB15 | multiclass | 0.242 | 44.45 | 6.90 | 51.59 | 86.2% |
-| Edge-IIoTset | binary | 0.013 | 2.59 | 6.90 | 9.50 | 27.2% |
-| Edge-IIoTset | multiclass | 0.369 | 30.27 | 6.90 | 37.54 | 80.6% |
+| ToN-IoT | binary | 0.025 | 3.50 | 12.44 | 15.97 | 21.9% |
+| ToN-IoT | multiclass | 0.321 | 30.34 | 12.44 | 43.11 | 70.4% |
+| UNSW-NB15 | binary | 0.013 | 4.40 | 12.44 | 16.86 | 26.1% |
+| UNSW-NB15 | multiclass | 0.242 | 44.45 | 12.44 | 57.13 | 77.8% |
+| Edge-IIoTset | binary | 0.013 | 2.59 | 12.44 | 15.05 | 17.2% |
+| Edge-IIoTset | multiclass | 0.369 | 30.27 | 12.44 | 43.09 | 70.3% |

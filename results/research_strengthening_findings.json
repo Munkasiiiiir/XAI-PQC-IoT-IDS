@@ -297,60 +297,60 @@
       "binary": {
         "inference_ms": 0.02485,
         "shap_ms": 3.500748,
-        "sign_ms": 6.8974,
-        "verify_ms": 0.1286,
-        "total_detect_explain_sign_ms": 10.422998,
-        "shap_share_percent": 33.59,
-        "sign_share_percent": 66.17
+        "sign_ms": 12.4438,
+        "verify_ms": 0.2388,
+        "total_detect_explain_sign_ms": 15.969398,
+        "shap_share_percent": 21.92,
+        "sign_share_percent": 77.92
       },
       "multiclass": {
         "inference_ms": 0.321275,
         "shap_ms": 30.34136,
-        "sign_ms": 6.8974,
-        "verify_ms": 0.1286,
-        "total_detect_explain_sign_ms": 37.560035,
-        "shap_share_percent": 80.78,
-        "sign_share_percent": 18.36
+        "sign_ms": 12.4438,
+        "verify_ms": 0.2388,
+        "total_detect_explain_sign_ms": 43.106435,
+        "shap_share_percent": 70.39,
+        "sign_share_percent": 28.87
       }
     },
     "unsw_nb15": {
       "binary": {
         "inference_ms": 0.01325,
         "shap_ms": 4.39965,
-        "sign_ms": 6.8974,
-        "verify_ms": 0.1286,
-        "total_detect_explain_sign_ms": 11.3103,
-        "shap_share_percent": 38.9,
-        "sign_share_percent": 60.98
+        "sign_ms": 12.4438,
+        "verify_ms": 0.2388,
+        "total_detect_explain_sign_ms": 16.8567,
+        "shap_share_percent": 26.1,
+        "sign_share_percent": 73.82
       },
       "multiclass": {
         "inference_ms": 0.242,
         "shap_ms": 44.446174,
-        "sign_ms": 6.8974,
-        "verify_ms": 0.1286,
-        "total_detect_explain_sign_ms": 51.585574,
-        "shap_share_percent": 86.16,
-        "sign_share_percent": 13.37
+        "sign_ms": 12.4438,
+        "verify_ms": 0.2388,
+        "total_detect_explain_sign_ms": 57.131974,
+        "shap_share_percent": 77.8,
+        "sign_share_percent": 21.78
       }
     },
     "edge_iiot": {
       "binary": {
         "inference_ms": 0.013137,
         "shap_ms": 2.588647,
-        "sign_ms": 6.8974,
-        "verify_ms": 0.1286,
-        "total_detect_explain_sign_ms": 9.499184,
-        "shap_share_percent": 27.25,
-        "sign_share_percent": 72.61
+        "sign_ms": 12.4438,
+        "verify_ms": 0.2388,
+        "total_detect_explain_sign_ms": 15.045584,
+        "shap_share_percent": 17.21,
+        "sign_share_percent": 82.71
       },
       "multiclass": {
         "inference_ms": 0.369225,
         "shap_ms": 30.272789,
-        "sign_ms": 6.8974,
-        "verify_ms": 0.1286,
-        "total_detect_explain_sign_ms": 37.539414,
-        "shap_share_percent": 80.64,
-        "sign_share_percent": 18.37
+        "sign_ms": 12.4438,
+        "verify_ms": 0.2388,
+        "total_detect_explain_sign_ms": 43.085814,
+        "shap_share_percent": 70.26,
+        "sign_share_percent": 28.88
       }
     }
   }

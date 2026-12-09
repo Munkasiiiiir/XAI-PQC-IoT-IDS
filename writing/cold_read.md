@@ -2,7 +2,7 @@
 
 **Verdict:** FIX-THEN-SUBMIT
 
-**Built PDF:** `Neurocomputing_Manuscript_revised.pdf` (16 pages, paper 6 folder)
+**Built PDF:** `Neurocomputing_Manuscript_revised.pdf` (17 pages, paper 6 folder)
 **Source:** `Neurocomputing_Manuscript_revised.docx`
 **Method:** read from the exported PDF text and page renders only, then traced numbers to `results/findings_all.json`, `results/runs.csv`, `results/faithfulness_findings.json`, `results/local_faithfulness_findings.json`, `results/paired_differences.csv` and `results/pqc_benchmarks.csv`.
 
@@ -32,13 +32,21 @@ Smallest fix: supply the four facts (affiliations a/b, email, funding) and confi
 - XGBoost is non-dominated in all six dataset-task settings at 0.7-12.3 MB and matches LightGBM multi-class macro-F1 within 0.011; on Edge-IIoTset multi-class it is smaller and slightly better (0.8340 at 12.3 MB vs 0.8312 at 35.9 MB).
 - Abstract, Fig. 2 paragraph and Section 6.1 now claim a competitive trade-off, not a universal Pareto advantage, and disclaim replacement of the deep detector of [5]. Serialization (joblib bytes) and RF non-retention disclosed.
 
+### Reviewer blocker resolved — integration (2026-12-10)
+
+- The joint claim previously added three independent clocks and specified no signed payload.
+- Added `src/17_alert_protocol.py` and `writing/alert_protocol.md`: a canonical `ids-alert/1` envelope (model-artifact SHA-256, feature-vector SHA-256, class, confidence, top-5 local SHAP) signed with ML-DSA-44, session key from ML-KEM-768 + HKDF-SHA256, AES-256-GCM transport, gateway verify and allow-list check; ECDSA/ECDH comparator over the same envelope.
+- Measured on 48 models x 100 alerts: ML-DSA-44 sign 13.9-16.5 ms, verify 0.30-0.36 ms, authentication path 14.3-17.0 ms/alert at 3.0 KB, versus 0.35-0.50 ms/alert at 0.7 KB classical. Full detect-explain-sign-verify path 17.2-63.7 ms/alert.
+- Crypto component table re-baselined to pqcrypto 1.0.0, 500 iterations (ML-DSA-44 sign 12.44 ms in isolation); a note states host-PC session variance and that the protocol measurement carries the joint claim.
+- Section 3.1 now states cryptography is not part of fθ but authenticates its alert record; Section 2 names the envelope as the novelty and concedes it is not a new detector-crypto architecture.
+
 ### No new scientific defects found
 
 - All spot-traced numbers present: ToN-IoT multi-class macro-F1 0.9543, UNSW-NB15 0.5927, Edge-IIoTset 0.8312; TreeSHAP 30.34 / 44.45 / 30.27 ms/alert; ML-DSA-44 sign 6.8974 ms; paired CIs; local occlusion 0.816 vs 0.625.
 - No stale single-seed values found (old 15.294 ms joint-cost value absent).
 - Global SHAP limitation stated in abstract, results and discussion. Local occlusion claim bounded to per-alert relevance.
 - Weak classes correctly named: mitm (ToN-IoT), backdoor/analysis/dos (UNSW-NB15), fingerprinting (Edge-IIoTset).
-- All nine figure captions and Tables 1–7 plus A1 present. References [1]–[20] present.
+- All nine figure captions and Tables 1-8 plus A1 present. References [1]-[20] present.
 
 ### Minor
 
@@ -47,7 +55,7 @@ Smallest fix: supply the four facts (affiliations a/b, email, funding) and confi
 
 ## Counts
 
-- Pages: 15
+- Pages: 17
 - Words (PDF text): about 5,099 including tables and references
 - Tables: 7 (incl. appendix Table A1)
 - Figures: 9 embedded
