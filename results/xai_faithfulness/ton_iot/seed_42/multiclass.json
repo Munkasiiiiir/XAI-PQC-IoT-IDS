@@ -13,6 +13,6 @@
     "src_bytes",
     "dst_ip_bytes"
   ],
-  "occlusion_mean_probability_drop": 0.846259,
-  "occlusion_flip_rate": 0.9
+  "occlusion_mean_probability_drop": 0.811231,
+  "occlusion_flip_rate": 0.84
 }

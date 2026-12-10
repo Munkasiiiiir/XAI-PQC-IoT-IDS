@@ -71,11 +71,21 @@ foreach ($d in @('ton_iot','unsw_nb15','edge_iiot')) {
 }
 python src/aggregate_faithfulness.py
 python -W ignore src/12_local_faithfulness.py --aggregate
+# Explanation-cost protocol: inference, all-class TreeSHAP, alerted-class TreeSHAP
+foreach ($d in @('ton_iot','unsw_nb15','edge_iiot')) {
+  python -W ignore src/19_explanation_cost.py --dataset $d --all
+}
+python -W ignore src/19_explanation_cost.py --aggregate
+# Random-Forest explainer comparator (ToN-IoT, paired, 200 alerts; plan v4)
+python -W ignore src/20_rf_explainer_cost.py --dataset ton_iot --all --force
+python -W ignore src/20_rf_explainer_cost.py --aggregate
 # Figures and manuscript
 python src/07_refresh_report_assets.py
 python src/09_make_manuscript_figures.py
 python src/08_faithfulness_figure.py
+python src/21_cost_figure.py
 python src/10_build_revised_manuscript.py
+python src/18_build_jbw_manuscript.py
 ```
 
 **Measured runtime (this host):** 24 dataset-seed runs, mean 5.8 min/run, total 138 min sequential for the main benchmark. Faithfulness passes add further time; budget roughly double for a full rerun.
@@ -88,7 +98,7 @@ python src/10_build_revised_manuscript.py
 | Table 2 (hyperparameters) | `src/harness.py` | `writing/preanalysis.json` |
 | Table 3 (detection) | `src/run_dataset.py` | `results/runs.csv`, `results/findings_all.json` |
 | Table 4 (fair baselines) | `src/16_fair_baselines.py` | `results/fair_baselines.csv`, `results/fair_baselines_findings.json` |
-| Table 5 (TreeSHAP cost) | `src/run_dataset.py` (`harness.shap_explain`) | `results/*/seed_*/xai_global_importance_*.csv` |
+| Table 5 (TreeSHAP cost) | `src/19_explanation_cost.py` | `results/xai_cost_protocol_summary.md`, `results/xai_cost_protocol/` |
 | Table 6 (faithfulness) | `src/06_xai_faithfulness.py`, `src/aggregate_faithfulness.py` | `results/faithfulness_findings.json` |
 | Local occlusion (Sec. 5.5) | `src/12_local_faithfulness.py` | `results/local_faithfulness_findings.json` |
 | Paired differences (Sec. 5.1) | `src/11_paired_differences.py` | `results/paired_differences.csv` |
@@ -98,13 +108,18 @@ python src/10_build_revised_manuscript.py
 | Fig. 1 (framework) | `src/09_make_manuscript_figures.py` | `figures/fig1_three_plane_framework.png` |
 | Fig. 2 (quality vs size) | `src/07_refresh_report_assets.py` | `figures/fig_ids_quality_vs_size_8seed.png` |
 | Fig. 3 (confusion) | `src/07_refresh_report_assets.py` | `figures/fig_cm_multiclass_lightgbm_8seed.png` |
-| Fig. 4 (detect vs explain) | `src/09_make_manuscript_figures.py` | `figures/fig_detect_vs_explain_cost_8seed_v2.png` |
+| Fig. 4 (detect vs explain) | `src/21_cost_figure.py` | `figures/fig_detect_vs_explain_cost_v3.png` |
 | Fig. 5 (global SHAP) | `src/09_make_manuscript_figures.py` | `figures/shap_global_multiclass_lightgbm_8seed_v2.png` |
 | Fig. 6 (faithfulness) | `src/08_faithfulness_figure.py` | `figures/fig_faithfulness_8seed.png` |
 | Fig. 7 (PQC sizes) | pre-existing figure; data in `results/pqc_benchmarks.csv` | `figures/fig_pqc_sizes.png` |
 | Fig. 8 (PQC latency) | `src/09_make_manuscript_figures.py` | `figures/fig_pqc_latency_all.png` |
-| Fig. 9 (joint cost) | `src/09_make_manuscript_figures.py` | `figures/fig_joint_cost_components_8seed.png` |
-| Manuscript DOCX | `src/10_build_revised_manuscript.py` | `Neurocomputing_Manuscript_revised.docx` (paper 6 folder; input draft must sit beside the repo) |
+| Fig. 9 (joint cost) | `src/21_cost_figure.py` | `figures/fig_joint_cost_components_v2.png` |
+| Manuscript DOCX (v2) | `src/18_build_jbw_manuscript.py` | `Neurocomputing_Manuscript_revised_jbw.docx` |
+| Manuscript DOCX (v1, preserved) | `src/10_build_revised_manuscript.py` | `Neurocomputing_Manuscript_revised.docx` (paper 6 folder; input draft must sit beside the repo) |
+
+## Post-review cost correction (v2 manuscript)
+
+The review found that the original Table 5 timed one `shap_values` call on a K-class booster and divided by the number of alerts, which prices K attributions per alert. `src/19_explanation_cost.py` measures the all-class call and the single attribution the alert path needs (one-output tree slice, validated exact) for all 48 LightGBM models, and writes `results/xai_cost_protocol_summary.md` and `results/alert_path_budget.md`. `src/20_rf_explainer_cost.py` adds the Random-Forest comparator, timed paired against LightGBM in one session on identical alert rows (ToN-IoT, 200 alerts, plan v4), because standalone Random-Forest sessions drifted by more than 2x with host load. `src/21_cost_figure.py` renders the replacement Fig. 4 and Fig. 9. These supersede the TreeSHAP values behind the original Table 5, Fig. 4 and Fig. 9. `src/10_build_revised_manuscript.py` and its DOCX remain unchanged for provenance; the corrected manuscript is built by `src/18_build_jbw_manuscript.py`. The legacy `ms_per_alert` field in `results/findings_all.json` is the all-class value from `harness.shap_explain` and belongs to the v1 manuscript; use `results/xai_cost_protocol_summary.md` for alert-path costs.
 
 ## Expected results
 

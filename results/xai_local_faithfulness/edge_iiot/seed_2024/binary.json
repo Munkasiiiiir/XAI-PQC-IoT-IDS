@@ -10,6 +10,12 @@
     "median_probability_drop": 0.513655,
     "flip_rate": 0.575
   },
+  "random": {
+    "mean_probability_drop": 0.016305,
+    "mean_absolute_change": 0.017784,
+    "median_probability_drop": 0.0,
+    "flip_rate": 0.025
+  },
   "global": {
     "mean_probability_drop": 0.327695,
     "mean_absolute_change": 0.329202,

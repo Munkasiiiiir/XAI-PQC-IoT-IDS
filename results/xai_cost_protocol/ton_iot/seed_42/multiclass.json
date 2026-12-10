@@ -1,0 +1,51 @@
+{
+  "dataset": "ton_iot",
+  "seed": 42,
+  "task": "multiclass",
+  "n_alerts": 200,
+  "n_classes": 10,
+  "n_trees_total": 4000,
+  "n_trees_per_output": 400,
+  "mean_leaves": 59.3155,
+  "class_mix": {
+    "0": 25,
+    "1": 26,
+    "2": 26,
+    "3": 33,
+    "4": 2,
+    "6": 26,
+    "7": 19,
+    "8": 19,
+    "9": 24
+  },
+  "inference_ms_per_sample": 0.2998847255545244,
+  "inference_sd_seconds": 1.0301125262092534,
+  "shap_all_classes_ms_per_alert": 34.45208833333405,
+  "shap_all_sd_seconds": 0.5135283794776807,
+  "shap_predicted_class_ms_per_alert": 3.278737986659265,
+  "shap_per_class_ms": [
+    2.0837946666627736,
+    2.6882539999860455,
+    2.7817773333299556,
+    2.881890499981334,
+    3.27829266666716,
+    3.8702480000089663,
+    4.898084999998294,
+    1.767668333329008,
+    4.112228833340244,
+    5.029361999986577
+  ],
+  "ratio_all_to_inference": 114.88443857761622,
+  "ratio_predicted_to_inference": 10.933327733169698,
+  "repeats": 3,
+  "warmup_rows": 10,
+  "measured_utc": "2026-12-10T06:18:44Z",
+  "machine": {
+    "platform": "Windows-10-10.0.26100-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "threads": 8,
+    "python": "3.11.9",
+    "shap": "0.51.0",
+    "lightgbm": "4.7.0"
+  }
+}

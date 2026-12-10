@@ -5,16 +5,22 @@
   "n_alerts": 200,
   "k_occlusion": 5,
   "local": {
-    "mean_probability_drop": 0.915485,
-    "mean_absolute_change": 0.915485,
-    "median_probability_drop": 0.992287,
-    "flip_rate": 0.955
+    "mean_probability_drop": 0.883172,
+    "mean_absolute_change": 0.883172,
+    "median_probability_drop": 0.998809,
+    "flip_rate": 0.885
+  },
+  "random": {
+    "mean_probability_drop": 0.124383,
+    "mean_absolute_change": 0.127551,
+    "median_probability_drop": 2e-06,
+    "flip_rate": 0.11
   },
   "global": {
-    "mean_probability_drop": 0.85474,
-    "mean_absolute_change": 0.85474,
-    "median_probability_drop": 0.987384,
-    "flip_rate": 0.855
+    "mean_probability_drop": 0.831674,
+    "mean_absolute_change": 0.831674,
+    "median_probability_drop": 0.99406,
+    "flip_rate": 0.845
   },
   "global_top_features": [
     "src_ip_bytes",

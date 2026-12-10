@@ -1,0 +1,52 @@
+{
+  "dataset": "ton_iot",
+  "seed": 13,
+  "task": "multiclass",
+  "n_alerts": 200,
+  "n_classes": 10,
+  "n_trees_total": 4000,
+  "n_trees_per_output": 400,
+  "mean_leaves": 59.42675,
+  "class_mix": {
+    "0": 22,
+    "1": 23,
+    "2": 25,
+    "3": 28,
+    "4": 3,
+    "6": 32,
+    "7": 25,
+    "8": 27,
+    "9": 15
+  },
+  "inference_ms_per_sample": 0.27658401522510395,
+  "inference_sd_seconds": 0.7734782487706,
+  "shap_all_classes_ms_per_alert": 26.938419333334117,
+  "shap_all_sd_seconds": 0.42298050449884544,
+  "shap_predicted_class_ms_per_alert": 2.3867392100019664,
+  "shap_per_class_ms": [
+    1.3559325000096578,
+    2.6795608333365335,
+    2.4478409999937867,
+    2.3007710000213897,
+    2.6596473333241493,
+    3.82672266667214,
+    3.2178891666747704,
+    1.720620499982033,
+    2.5888259999919683,
+    2.4269736666731965
+  ],
+  "ratio_all_to_inference": 97.39687708058506,
+  "ratio_predicted_to_inference": 8.629346161091293,
+  "all_ms_over_k": 2.693841933333412,
+  "repeats": 3,
+  "warmup_rows": 10,
+  "measured_utc": "2026-12-10T06:37:22Z",
+  "machine": {
+    "platform": "Windows-10-10.0.26100-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "threads": 8,
+    "python": "3.11.9",
+    "shap": "0.51.0",
+    "lightgbm": "4.7.0"
+  }
+}

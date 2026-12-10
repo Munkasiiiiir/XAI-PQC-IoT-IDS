@@ -119,8 +119,7 @@ def run_one(dataset: str, seed: int, task_key: str) -> dict:
     sv = explainer.shap_values(X_alerts)
     scores = local12.local_scores(sv, n, len(feature_names), len(class_names), pred, binary)
 
-    medians = data["X_train"].median()
-    median_vec = np.array([float(medians[c]) for c in feature_names])
+    median_vec = H.occlusion_replacement(data)
     base_vals = X_alerts.to_numpy(dtype=float)
 
     local_order = np.argsort(scores, axis=1)[:, ::-1]
@@ -210,11 +209,13 @@ def main() -> int:
     args = ap.parse_args()
     if args.aggregate:
         ensure_plan()
+        H.ensure_occlusion_revision_plan()
         aggregate()
         return 0
     if not (args.dataset and args.seed is not None and args.task):
         ap.error("--dataset, --seed and --task are required (or use --aggregate)")
     ensure_plan()
+    H.ensure_occlusion_revision_plan()
     result = run_one(args.dataset, args.seed, args.task)
     out_dir = (H.ROOT / "results" / "xai_deletion_curves"
                / args.dataset / f"seed_{args.seed}")

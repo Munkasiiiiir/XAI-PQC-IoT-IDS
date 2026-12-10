@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Per-alert (local) TreeSHAP occlusion faithfulness check.
 
-Extension recorded in writing/xai_local_faithfulness_plan.json; the frozen
-preanalysis is unchanged. For each saved LightGBM model and a seeded sample
-of predicted alerts:
+Extension recorded in writing/xai_local_faithfulness_plan.json (revised in
+writing/xai_occlusion_revision_plan.json); the frozen preanalysis is unchanged.
+For each saved LightGBM model and a seeded sample of predicted alerts:
   - local occlusion: replace each alert's own top-5 |SHAP| features
-    (for its predicted class) with training medians;
+    (for its predicted class) with a central value;
+  - random-5 occlusion: replace five distinct uniformly random features;
   - global occlusion: replace the global top-5 features for every alert.
-Reports mean predicted-class probability drop and class-flip rate.
+The central value is the training median for numeric features and the training
+mode for ordinal-encoded categorical features, so a category always stays a
+valid observed code. Reports mean predicted-class probability drop and flip.
 """
 
 from __future__ import annotations
@@ -47,13 +50,13 @@ def ensure_plan() -> Path:
         "added_after_frozen_plan": True,
         "frozen_plan": "writing/preanalysis.json",
         "prior_extension": "writing/xai_faithfulness_plan.json",
-        "reason": "Global rankings were largely unchanged by leaf randomisation; test whether per-alert local attributions are decision-critical.",
-        "tests": ["per_alert_top5_occlusion", "global_top5_occlusion_baseline"],
+        "reason": "Global rankings were largely unchanged by leaf randomisation; test whether per-alert local attributions are decision-critical. Revised: add a random-5 control so local-versus-global is not confounded, and replace ordinal-coded categoricals with their mode.",
+        "tests": ["per_alert_top5_occlusion", "per_alert_random5_occlusion", "global_top5_occlusion"],
         "models": "saved LightGBM binaries per dataset/seed/task",
         "alerts_per_model": N_ALERTS,
         "k_occlusion": K,
-        "replacement": "training medians",
-        "interpretation": "Descriptive. Larger local drop/flip than global occlusion indicates per-alert attributions carry decision-relevant signal. Report as measured either way.",
+        "replacement": "numeric training median; categorical training mode",
+        "interpretation": "Descriptive. Local top-5 is compared with a per-alert random-5 control (the fair baseline) and with global top-5. Larger local than random-5 drop/flip indicates per-alert attributions rank decision-critical features above chance. Report as measured either way.",
         "selective_reporting": "none; all datasets, seeds and tasks are reported",
     }
     text = json.dumps(plan, indent=2, sort_keys=True)
@@ -133,8 +136,7 @@ def run_one(dataset: str, seed: int, task_key: str) -> dict:
     sv = explainer.shap_values(X_alerts)
     scores = local_scores(sv, n, len(feature_names), len(class_names), pred, binary)
 
-    medians = data["X_train"].median()
-    median_vec = np.array([float(medians[c]) for c in feature_names])
+    median_vec = H.occlusion_replacement(data)
 
     # Global top-5 from mean |SHAP| over the same alerts.
     global_imp = scores.mean(axis=0) if binary else np.abs(scores).mean(axis=0)
@@ -144,6 +146,8 @@ def run_one(dataset: str, seed: int, task_key: str) -> dict:
     for j in global_top:
         X_global.iloc[:, j] = median_vec[j]
 
+    import pandas as pd
+
     # Per-alert local top-5.
     X_local_vals = X_alerts.to_numpy(dtype=float).copy()
     local_top_counts: Counter = Counter()
@@ -152,10 +156,19 @@ def run_one(dataset: str, seed: int, task_key: str) -> dict:
         for j in top:
             X_local_vals[i, j] = median_vec[j]
             local_top_counts[feature_names[j]] += 1
-    import pandas as pd
     X_local = pd.DataFrame(X_local_vals, columns=feature_names, index=X_alerts.index)
 
+    # Per-alert random-5 control: five distinct uniformly random features.
+    rng_rand = np.random.default_rng(seed + 777)
+    X_random_vals = X_alerts.to_numpy(dtype=float).copy()
+    for i in range(n):
+        cols = rng_rand.choice(len(feature_names), size=K, replace=False)
+        for j in cols:
+            X_random_vals[i, j] = median_vec[j]
+    X_random = pd.DataFrame(X_random_vals, columns=feature_names, index=X_alerts.index)
+
     local_stats = occlusion_stats(model, X_alerts, X_local)
+    random_stats = occlusion_stats(model, X_alerts, X_random)
     global_stats = occlusion_stats(model, X_alerts, X_global)
 
     return {
@@ -165,6 +178,7 @@ def run_one(dataset: str, seed: int, task_key: str) -> dict:
         "n_alerts": int(n),
         "k_occlusion": K,
         "local": local_stats,
+        "random": random_stats,
         "global": global_stats,
         "global_top_features": [feature_names[j] for j in global_top],
         "local_top_feature_counts": dict(local_top_counts.most_common(10)),
@@ -177,11 +191,12 @@ def aggregate() -> None:
     md = [
         "# Local-alert TreeSHAP occlusion (8 seeds)",
         "",
-        "Per-alert top-5 features replaced with training medians, compared with "
-        "global top-5 occlusion on the same alerts.",
+        "Per-alert top-5 features replaced with the training median (numeric) "
+        "or training mode (ordinal-encoded categorical), compared with a "
+        "per-alert random-5 control and a fixed global top-5 on the same alerts.",
         "",
-        "| Dataset / task | Local drop | Local flip | Global drop | Global flip |",
-        "|---|---:|---:|---:|---:|",
+        "| Dataset / task | Local drop | Local flip | Random-5 drop | Random-5 flip | Global drop | Global flip |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for ds, disp in DISPLAY.items():
         findings[ds] = {}
@@ -191,7 +206,7 @@ def aggregate() -> None:
                 continue
             rows = [json.loads(p.read_text(encoding="utf-8")) for p in paths]
             entry = {"n_seeds": len(rows)}
-            for variant in ("local", "global"):
+            for variant in ("local", "random", "global"):
                 for metric in ("mean_probability_drop", "mean_absolute_change",
                                "median_probability_drop", "flip_rate"):
                     vals = np.array([r[variant][metric] for r in rows], dtype=float)
@@ -205,14 +220,20 @@ def aggregate() -> None:
                 f"{entry['local_mean_probability_drop']['mean']:.5f} "
                 f"± {entry['local_mean_probability_drop']['sd']:.5f} | "
                 f"{entry['local_flip_rate']['mean']:.3f} | "
+                f"{entry['random_mean_probability_drop']['mean']:.5f} "
+                f"± {entry['random_mean_probability_drop']['sd']:.5f} | "
+                f"{entry['random_flip_rate']['mean']:.3f} | "
                 f"{entry['global_mean_probability_drop']['mean']:.5f} | "
                 f"{entry['global_flip_rate']['mean']:.3f} |"
             )
     md += [
         "",
-        "Reading: larger local than global drop/flip indicates per-alert attributions "
-        "identify decision-critical features for those alerts. Report as measured; "
-        "do not upgrade global-ranking claims unless the data support it.",
+        "Reading: the fair control for local relevance is the per-alert random-5 "
+        "occlusion, not the fixed global top-5 (choosing each alert's own top-5 "
+        "makes local>global expected by construction). Larger local than random-5 "
+        "drop/flip indicates the per-alert attributions rank decision-critical "
+        "features above chance. Report as measured; do not upgrade global-ranking "
+        "claims unless the data support it.",
         "",
     ]
     (H.ROOT / "results" / "local_faithfulness_findings.json").write_text(
@@ -232,12 +253,14 @@ def main() -> int:
 
     if args.aggregate:
         ensure_plan()
+        H.ensure_occlusion_revision_plan()
         aggregate()
         return 0
     if not (args.dataset and args.seed is not None and args.task):
         ap.error("--dataset, --seed and --task are required (or use --aggregate)")
 
     ensure_plan()
+    H.ensure_occlusion_revision_plan()
     result = run_one(args.dataset, args.seed, args.task)
     out_dir = (H.ROOT / "results" / "xai_local_faithfulness"
                / args.dataset / f"seed_{args.seed}")

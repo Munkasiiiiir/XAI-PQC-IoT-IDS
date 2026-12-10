@@ -1,0 +1,23 @@
+{
+  "added_after_frozen_plan": true,
+  "alerts": 200,
+  "amendments": "v1 specified 200 alerts and every dataset; it completed ToN-IoT binary (82.8 ms/alert) and was stopped during ToN-IoT multi-class. v2 cut the scope to 20 alerts, but its binary session reported 178.3 ms/alert, twice the v1 value. A scaling probe then timed single calls at n = 20, 50 and 200 on the same binary model: 74.6, 83.2 and 82.0 ms per alert, so the v2 binary number came from a contaminated session. Multi-class cost is 0.7 to 1.0 s per alert and depends mildly on batch size (707 ms at n = 20, 1005 ms at n = 50, 904 ms at n = 100). v3 restores the 200-alert protocol for both tasks on ToN-IoT, the only dataset measured, so the RF number is comparable with the LightGBM table at the same n.",
+  "created_utc": "2026-12-10T08:22:44Z",
+  "datasets": [
+    "ton_iot"
+  ],
+  "explainer": "shap.TreeExplainer(model, feature_perturbation='tree_path_dependent')",
+  "frozen_plan": "writing/preanalysis.json",
+  "model": "harness.build_model('rf', task, 42): 200 trees (binary) / 250 trees (multi-class), unlimited depth, balanced_subsample, eight threads",
+  "outputs": "results/rf_explainer_cost/<dataset>_<task>.json and results/rf_explainer_cost_summary.md",
+  "plan_sha256": "1052ad86ff089d07f56297416e35e8dcae751011512edb05512d1298187e9035",
+  "reason": "The explanation-cost comparison had no Random-Forest point. A reviewer objected that the cheaper-explainer argument for LightGBM could not be checked against the comparator.",
+  "repeats": 3,
+  "seed": 42,
+  "single_class": "not measurable by slicing; Random-Forest trees are shared across classes",
+  "supersedes": [
+    "writing/rf_explainer_cost_plan.json",
+    "writing/rf_explainer_cost_plan_v2.json"
+  ],
+  "warmup_rows": 10
+}

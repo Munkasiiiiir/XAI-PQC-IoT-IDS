@@ -1,0 +1,27 @@
+{
+  "added_after_frozen_plan": true,
+  "alerts_per_model": 200,
+  "changes": [
+    "occlusion replacement is numeric median and categorical training mode",
+    "a per-alert random-5 occlusion control is added to the local comparison",
+    "data-randomisation results are reported next to model randomisation"
+  ],
+  "created_utc": "2026-12-10T00:00:00Z",
+  "frozen_plan": "writing/preanalysis.json",
+  "interpretation": "Descriptive. The fair control for local relevance is the random-5 occlusion, not the fixed global top-5. Report local, random-5 and global as measured.",
+  "k_occlusion": 5,
+  "plan_sha256": "9911c521f046e5308cb7f6aeac6e7c2a7a7d26bf2866ef876c9967cb824a0e87",
+  "reason": "The local-versus-global occlusion contrast is confounded because each alert's top-5 is chosen on that alert, and median replacement of ordinal-encoded categoricals is not a valid category counterfactual under tree_path_dependent SHAP.",
+  "replacement": "numeric training median; categorical training mode",
+  "selective_reporting": "none",
+  "supersedes": [
+    "writing/xai_faithfulness_plan.json",
+    "writing/xai_local_faithfulness_plan.json"
+  ],
+  "tests": [
+    "per_alert_top5_occlusion",
+    "per_alert_random5_occlusion",
+    "global_top5_occlusion",
+    "ordered_deletion_local_vs_random"
+  ]
+}

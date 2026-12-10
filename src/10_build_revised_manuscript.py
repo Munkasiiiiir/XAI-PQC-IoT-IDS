@@ -232,6 +232,7 @@ def main() -> None:
         "<sup>a</sup>", "<sup>b</sup>", "* Corresponding author.",
         "∗ Corresponding author.",
         "E-mail address:", "(If applicable",
+        "Resource-aware explainable gradient boosting for post-quantum-oriented IoT intrusion detection",
     )
     skip_exact = {
         "Title page", "Title", "Author names", "Affiliations",
@@ -556,21 +557,31 @@ def main() -> None:
         elif text.startswith("Fig. 5 summarises global mean"):
             text = (
                 "Fig. 5 summarises global mean |SHAP| for multi-class LightGBM on all "
-                "three datasets. On ToN-IoT, the top features emphasise behavioural "
-                "volume and state (src_ip_bytes, conn_state, duration, src_bytes and "
-                "dst_ip_bytes) after leakage drops. This ordering is descriptive and "
-                "is qualified by the faithfulness checks in Section 5.5."
+                "three datasets. Ranked first on ToN-IoT are src_ip_bytes, conn_state, "
+                "duration, src_bytes and dst_ip_bytes after leakage drops. This "
+                "ordering is descriptive only: the data-randomisation check in Table 6 "
+                "leaves the global ranking almost unchanged on the multi-class tasks "
+                "(Spearman 0.933 on ToN-IoT and 0.962 on Edge-IIoTset), so the ranking "
+                "is largely insensitive to the fitted labels and cannot be read as "
+                "evidence that the model learned a behavioural feature hierarchy. We "
+                "therefore attach no substantive meaning to the top features; Section "
+                "5.5 reports the per-alert check, which is the only faithfulness "
+                "evidence used for the local claim."
             )
             inserted_figure = ("shap_global_multiclass_lightgbm_8seed_v2.png",
                                "Fig. 5. Global mean |SHAP| importance for multi-class LightGBM (eight-seed means).")
         elif text.startswith("On all 48 LightGBM models we apply:"):
             text += (
-                " A per-alert variant replaces each alert's own top-5 features "
-                "and is compared with global top-5 occlusion on the same alerts. "
-                "Ordered deletion curves (local SHAP order versus random order) "
-                "and binary operational metrics (ROC and PR AUC, calibration, "
-                "TPR at fixed FPR) are reported as post-hoc extensions using "
-                "saved models only."
+                " A per-alert variant replaces each alert's own top-5 |SHAP| features "
+                "and is compared with a per-alert random-5 control and with global "
+                "top-5 occlusion on the same alerts. Occluded features are replaced "
+                "by the training median (numeric) or the training mode (ordinal-"
+                "encoded categorical), so an encoded category always stays a valid "
+                "observed code; SHAP is tree_path_dependent, so this is a single-point "
+                "removal test rather than an interventional Shapley effect. Ordered "
+                "deletion curves (local SHAP order versus random order) and binary "
+                "operational metrics (ROC and PR AUC, calibration, TPR at fixed FPR) "
+                "are reported as post-hoc extensions using saved models only."
             )
         elif text.startswith("Alert-only TreeSHAP keeps average cost manageable"):
             text += (

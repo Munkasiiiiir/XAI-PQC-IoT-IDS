@@ -1,0 +1,68 @@
+[
+  {
+    "dataset": "edge_iiot",
+    "task": "binary",
+    "inference_ms": 0.014481023552456534,
+    "shap_alerted_ms": 2.873089604170976,
+    "crypto_ms": 14.8235,
+    "sign_ms": 14.3973,
+    "full_path_ms": 17.71107062772343,
+    "crypto_share": 0.8369623898849192,
+    "sign_share": 0.8128983449178769
+  },
+  {
+    "dataset": "edge_iiot",
+    "task": "multiclass",
+    "inference_ms": 0.41326726375881884,
+    "shap_alerted_ms": 2.1760720317715445,
+    "crypto_ms": 14.713,
+    "sign_ms": 14.2469,
+    "full_path_ms": 17.302339295530363,
+    "crypto_share": 0.8503474442788637,
+    "sign_share": 0.8234088903620298
+  },
+  {
+    "dataset": "ton_iot",
+    "task": "binary",
+    "inference_ms": 0.024866578619223076,
+    "shap_alerted_ms": 3.5566890833373086,
+    "crypto_ms": 14.3377,
+    "sign_ms": 13.9291,
+    "full_path_ms": 17.91925566195653,
+    "crypto_share": 0.8001281007692551,
+    "sign_share": 0.7773258143513277
+  },
+  {
+    "dataset": "ton_iot",
+    "task": "multiclass",
+    "inference_ms": 0.32278331257382886,
+    "shap_alerted_ms": 2.8102968408326054,
+    "crypto_ms": 15.2996,
+    "sign_ms": 14.8625,
+    "full_path_ms": 18.432680153406434,
+    "crypto_share": 0.830025795091582,
+    "sign_share": 0.8063124774208894
+  },
+  {
+    "dataset": "unsw_nb15",
+    "task": "binary",
+    "inference_ms": 0.014823667653059286,
+    "shap_alerted_ms": 4.6717163333308545,
+    "crypto_ms": 17.0311,
+    "sign_ms": 16.542,
+    "full_path_ms": 21.717640000983913,
+    "crypto_share": 0.7842058344842445,
+    "sign_share": 0.7616849712607157
+  },
+  {
+    "dataset": "unsw_nb15",
+    "task": "multiclass",
+    "inference_ms": 0.24115030023284104,
+    "shap_alerted_ms": 4.738130270414702,
+    "crypto_ms": 16.651,
+    "sign_ms": 16.1767,
+    "full_path_ms": 21.630280570647543,
+    "crypto_share": 0.7698004630876372,
+    "sign_share": 0.7478728695711838
+  }
+]
