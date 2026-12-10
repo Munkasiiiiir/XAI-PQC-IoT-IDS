@@ -10,3 +10,16 @@ The protocol JSON also stores a detect_explain_sign_verify_ms field, but it adds
 | ton_iot / multiclass | 0.3228 | 2.81 | 15.30 | 18.43 | 83% |
 | unsw_nb15 / binary | 0.0148 | 4.67 | 17.03 | 21.72 | 78% |
 | unsw_nb15 / multiclass | 0.2412 | 4.74 | 16.65 | 21.63 | 77% |
+
+## Native crypto backend (OpenSSL 3.5.5 provider)
+
+Native crypto term is the paired per-alert authentication path from results/pqc_backend_path.json applied to the same inference and alerted-class SHAP terms. At this envelope size the crypto cost is effectively constant.
+
+| Dataset / task | Full path (ms) | Crypto share | Sign share |
+|---|---:|---:|---:|
+| edge_iiot / binary | 4.44 | 35% | 28% |
+| edge_iiot / multiclass | 4.14 | 38% | 30% |
+| ton_iot / binary | 5.14 | 30% | 24% |
+| ton_iot / multiclass | 4.69 | 33% | 26% |
+| unsw_nb15 / binary | 6.24 | 25% | 20% |
+| unsw_nb15 / multiclass | 6.53 | 24% | 19% |

@@ -328,6 +328,10 @@ def aggregate() -> None:
     proto_path = H.ROOT / "results" / "alert_protocol_findings.json"
     if proto_path.exists():
         proto = json.loads(proto_path.read_text(encoding="utf-8"))
+        path_path = H.ROOT / "results" / "pqc_backend_path.json"
+        paired = json.loads(path_path.read_text(encoding="utf-8")) if path_path.exists() else {}
+        nat_total = float(paired["native_pqc"]["total"]["mean"]) if paired else 0.0
+        nat_sign = float(paired["native_pqc"]["sign"]["mean"]) if paired else 0.0
         budget = []
         for e in summary:
             ds, task = e["dataset"], e["task"]
@@ -338,6 +342,7 @@ def aggregate() -> None:
             crypto = float(var["total_ms"]["mean"])
             sign = float(var["sign_ms"]["mean"])
             full = crypto + e["inference_ms_mean"] + e["pred_ms_mean"]
+            full_native = (nat_total if nat_total else crypto) + e["inference_ms_mean"] + e["pred_ms_mean"]
             budget.append({
                 "dataset": ds, "task": task,
                 "inference_ms": e["inference_ms_mean"],
@@ -347,6 +352,11 @@ def aggregate() -> None:
                 "full_path_ms": full,
                 "crypto_share": crypto / full,
                 "sign_share": sign / full,
+                "crypto_ms_native": round(nat_total, 4),
+                "sign_ms_native": round(nat_sign, 4),
+                "full_path_ms_native": full_native,
+                "crypto_share_native": (nat_total or crypto) / full_native,
+                "sign_share_native": (nat_sign or sign) / full_native,
             })
         if budget:
             (H.ROOT / "results" / "alert_path_budget.json").write_text(
@@ -365,6 +375,22 @@ def aggregate() -> None:
                     f"| {b['dataset']} / {b['task']} | {b['inference_ms']:.4f} | "
                     f"{b['shap_alerted_ms']:.2f} | {b['crypto_ms']:.2f} | {b['full_path_ms']:.2f} | "
                     f"{100 * b['crypto_share']:.0f}% |"
+                )
+            bl.append("")
+            bl.append("## Native crypto backend (OpenSSL 3.5.5 provider)")
+            bl.append("")
+            bl.append(
+                "Native crypto term is the paired per-alert authentication path from "
+                "results/pqc_backend_path.json applied to the same inference and alerted-class "
+                "SHAP terms. At this envelope size the crypto cost is effectively constant."
+            )
+            bl.append("")
+            bl.append("| Dataset / task | Full path (ms) | Crypto share | Sign share |")
+            bl.append("|---|---:|---:|---:|")
+            for b in budget:
+                bl.append(
+                    f"| {b['dataset']} / {b['task']} | {b['full_path_ms_native']:.2f} | "
+                    f"{100 * b['crypto_share_native']:.0f}% | {100 * b['sign_share_native']:.0f}% |"
                 )
             (H.ROOT / "results" / "alert_path_budget.md").write_text(
                 "\n".join(bl) + "\n", encoding="utf-8")

@@ -99,15 +99,15 @@ def main() -> None:
     plt.close(fig)
     print(out)
 
-    # Fig. 9 replacement: representative alert-path components for ToN-IoT multi-class.
+    # Fig. 9 replacement: auth-path components, native vs portable, ToN-IoT multi-class.
     budget = json.loads((ROOT / "results" / "alert_path_budget.json").read_text(encoding="utf-8"))
     b = next(x for x in budget if x["dataset"] == "ton_iot" and x["task"] == "multiclass")
-    pqc = pd.read_csv(ROOT / "results" / "pqc_benchmarks.csv").set_index("algorithm")
+    path = json.loads((ROOT / "results" / "pqc_backend_path.json").read_text(encoding="utf-8"))
     items = [
         ("IDS inference (ms/sample)", b["inference_ms"]),
         ("TreeSHAP, alerted class (ms/alert)", b["shap_alerted_ms"]),
-        ("ML-KEM-768 encaps (ms)", float(pqc.loc["ml_kem_768", "encaps_or_sign_ms"])),
-        ("ML-DSA-44 sign (ms)", b["sign_ms"]),
+        ("Auth path, native (ms/alert)", path["native_pqc"]["total"]["mean"]),
+        ("Auth path, portable (ms/alert)", path["portable_pqc"]["total"]["mean"]),
     ]
     items.sort(key=lambda kv: kv[1])
     fig, ax = plt.subplots(figsize=(7.4, 3.8))
@@ -118,7 +118,7 @@ def main() -> None:
     ax.set_xscale("log")
     ax.set_xlim(0.01, 120)
     ax.set_xlabel("Milliseconds (log scale)")
-    ax.set_title("Alert-path software costs, ToN-IoT multi-class (log scale)")
+    ax.set_title("Alert-path components, ToN-IoT multi-class (log scale)")
     ax.grid(axis="x", alpha=0.3)
     fig.tight_layout()
     out2 = FIG / "fig_joint_cost_components_v2.png"

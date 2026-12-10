@@ -166,6 +166,32 @@ def main() -> None:
     pqc_sign = float(bench.loc["ml_dsa_44", "encaps_or_sign_ms"])
     pqc_ecdsa = float(bench.loc["ECDSA_P256", "encaps_or_sign_ms"])
     pqc_kem = float(bench.loc["ml_kem_512", "encaps_or_sign_ms"])
+    pqc_sign_sd = float(bench.loc["ml_dsa_44", "encaps_or_sign_std_ms"])
+    pqc_verify = float(bench.loc["ml_dsa_44", "decaps_or_verify_ms"])
+    pqc_kem768 = float(bench.loc["ml_kem_768", "encaps_or_sign_ms"])
+
+    native_csv = root / "native_pqc_benchmarks.csv"
+    nat = pd.read_csv(native_csv).set_index("algorithm") if native_csv.exists() else None
+    path_file = root / "pqc_backend_path.json"
+    npath = load(path_file) if path_file.exists() else {}
+    if nat is not None and npath:
+        native_sign = float(nat.loc["ML-DSA-44", "op_mean_ms"])
+        native_sign_sd = float(nat.loc["ML-DSA-44", "op_sd_ms"])
+        native_sign_med = float(nat.loc["ML-DSA-44", "op_median_ms"])
+        native_sign_p95 = float(nat.loc["ML-DSA-44", "op_p95_ms"])
+        native_verify = float(nat.loc["ML-DSA-44", "op2_mean_ms"])
+        native_kem = float(nat.loc["ML-KEM-768", "op_mean_ms"])
+        path_soft_total = float(npath["portable_pqc"]["total"]["mean"])
+        path_native_total = float(npath["native_pqc"]["total"]["mean"])
+        path_classical_total = float(npath["classical"]["total"]["mean"])
+        nat_ratios = npath.get("_ratios", {})
+    else:
+        native_sign = native_sign_sd = native_sign_med = native_sign_p95 = pqc_sign
+        native_verify = pqc_verify
+        native_kem = pqc_kem768
+        path_soft_total = path_native_total = pqc_sign
+        path_classical_total = pqc_ecdsa
+        nat_ratios = {}
 
     def metric(ds, task, key):
         return faith[ds][task][key]["mean"]
@@ -246,9 +272,12 @@ def main() -> None:
          "multi-class LightGBM reaches macro-F1 0.9543. Explaining the alerted class costs 2.8 ms "
          "per alert, all ten classes about 30 ms. On ToN-IoT and Edge-IIoTset, "
          "label permutation leaves the global SHAP ranking largely unchanged, so only per-alert "
-         "local relevance is claimed, against a random-5 control. Authenticating each alert with "
-         "ML-DSA-44 takes about 15 ms end to end, against under 1 ms for the ECDSA comparator, so "
-         "signing dominates the detect-explain-sign path. The results price one explained, "
+         "local relevance is claimed, against a random-5 control. Authenticating one alert costs "
+         f"{path_soft_total:.1f} ms on a portable post-quantum backend and "
+         f"{path_native_total:.1f} ms on a native provider, against {path_classical_total:.1f} ms "
+         "for the classical comparator. With detection and explanation, the full path is about "
+         "20 ms on the portable build and 5 ms natively, so a native provider moves the dominant "
+         "cost from signing to explanation. The results price one explained, "
          "authenticated alert on a host PC and leave constrained-device deployment to future "
          "validation.")
 
@@ -261,7 +290,7 @@ def main() -> None:
         "Eight seeds over three datasets separate split variance from model variance",
         "Alerted-class TreeSHAP costs 2\u20135 ms per alert, all-class 10\u201317 times more",
         "Global |SHAP| rankings survive label permutation on two datasets, so only local relevance is claimed",
-        f"ML-DSA signing dominates host-PC latency at about {pqc_sign:.1f} ms",
+        f"Alert authentication is {path_native_total:.1f} ms on a native PQC provider and {path_soft_total:.1f} ms on a portable backend",
     ]:
         para(doc, bullet, style="List Bullet")
 
@@ -381,9 +410,10 @@ def main() -> None:
          "end-to-end cost, not a new detector-crypto architecture.")
     para(doc,
          "There is an irony worth stating plainly. The cryptographic primitive that is cheapest to "
-         "run here, ECDSA at 0.043 ms, is the one a quantum adversary is expected to retire; the "
-         "one that costs 12.44 ms is built to survive that adversary. Cheapness and durability "
-         "point in opposite directions, and a cost study that reports only the cheap number tells "
+         "run here, ECDSA at 0.04 ms, is the one a quantum adversary is expected to retire; the "
+         "one that costs about 1 ms with a native provider, and 12 ms with a portable backend, is "
+         "built to survive that adversary. Cheapness and durability point in opposite directions, "
+         "and a cost study that reports only the cheap number, or only the portable one, tells "
          "half the story.")
 
     # ---- 3. Framework ------------------------------------------------------
@@ -540,11 +570,24 @@ def main() -> None:
          "post-hoc extensions on saved models only.")
     doc.add_heading("4.7. PQC software microbenchmarks", level=2)
     para(doc,
-         "On a host PC, not an IoT MCU, 500 iterations after warmup measure ML-KEM-512/768/1024, "
-         "ML-DSA-44/65/87, ECDH-P256 and ECDSA-P256 latency and key, ciphertext and signature "
-         "sizes. These timings form a shared reference plane and are not re-run inside every "
-         "dataset-seed loop. We keep them as component baselines; the joint claim rests on the "
-         "protocol measured in Section 5.7.")
+         "All crypto timings are host-PC software values, not MCU values. Two backends are "
+         "measured on the same machine (Intel Core i7-7700HQ, eight threads, Windows 10, Python "
+         "3.11). The portable backend is pqcrypto 1.0.0, which wraps the Rust backbone-ml-dsa and "
+         "backbone-ml-kem crates with their soft, non-SIMD backend; it supplies "
+         "ML-KEM-512/768/1024 and ML-DSA-44/65/87. The native backend is the OpenSSL 3.5.5 "
+         "provider inside libcrypto (MSYS2 x86-64 build, gcc -O2, -march=nocona), called one-shot "
+         "through ctypes EVP_DigestSign, EVP_DigestVerify, EVP_PKEY_encapsulate and "
+         "EVP_PKEY_decapsulate. Each operation is timed individually over 500 iterations after 30 "
+         "warmups, and we report the mean, SD, median, p95, minimum and maximum, because ML-DSA "
+         "signing is rejection-sampled and heavy-tailed. ECDH-P256 and ECDSA-P256 comparators use "
+         "cryptography 50.0.1, which is itself OpenSSL-backed, so the fair "
+         "post-quantum-to-classical comparison is the native-to-native one.")
+    para(doc,
+         "These component timings form a reference plane and are not re-run inside every "
+         "dataset-seed loop. The joint claim rests on the alert protocol (Section 5.7) and on a "
+         "paired, same-session authentication-path comparison in which the portable, native and "
+         "classical backends sign and verify identical envelopes, with the backend order "
+         "alternated per alert.")
     para(doc,
          "Alert protocol. The detector node holds an ML-DSA-44 signing key. A per-node session key "
          "is established by encapsulating to the gateway's ML-KEM-768 public key and deriving "
@@ -669,10 +712,12 @@ def main() -> None:
          "suggest an unstable alert path that does not exist. On one thread, alerted-class "
          "explanation sustains 211 to 460 alerts per second and uses 2 to 5 percent of a core at "
          "10 alerts per second; all-class attribution sustains 20 to 33 alerts per second and uses "
-         "30 to 50 percent. ML-DSA-44 signing at 14 to 16 ms caps a core at about 60 to 70 alerts "
-         "per second. With the alerted-class policy cryptography is the throughput ceiling; with "
-         "all-class attribution explanation becomes the ceiling. That is the quantitative content "
-         "of the alert-only policy.")
+         "30 to 50 percent. ML-DSA-44 signing at 12 to 16 ms on the portable backend caps a core "
+         "at 60 to 80 alerts per second, while the native provider authenticates an alert in about "
+         f"{path_native_total:.1f} ms and sustains more than 600 per second. With the native "
+         "provider the alerted-class explanation is the throughput ceiling; with the portable "
+         "backend cryptography is. All-class attribution makes explanation the ceiling either way. "
+         "That is the quantitative content of the alert-only policy.")
     if "binary" in rf_cost and "multiclass" in rf_cost:
         rb, rm = rf_cost["binary"], rf_cost["multiclass"]
         rf_bin = rb["rf"]["shap_all_classes_ms_per_alert"]
@@ -824,66 +869,110 @@ def main() -> None:
                  if ds in proto and task in proto[ds]]
         bpred = [b["shap_alerted_ms"] for b in budget]
         bfull = [b["full_path_ms"] for b in budget]
+        bfull_native = [b["full_path_ms_native"] for b in budget]
     para(doc,
-         f"Table 7 and Figs. 7\u20138 summarise host-PC crypto costs. ML-KEM-512 encapsulation "
-         f"takes {pqc_kem:.3f} ms, while ML-DSA-44 signing requires {pqc_sign:.2f} ms. Classical "
-         f"ECDSA signing is cheaper ({pqc_ecdsa:.3f} ms) but not quantum-resistant. H4 holds on "
-         "this host: signature generation dominates encapsulation and inference. Timings vary "
-         "across sessions, so differences below roughly 30% are treated as noise; the protocol in "
-         "Section 5.7 is measured in one session and is the value used for the joint claim.")
+         f"Table 7 and Figs. 7\u20138 compare the two backends. With the portable backend, "
+         f"ML-KEM-768 encapsulation takes {pqc_kem768:.3f} ms and ML-DSA-44 signing "
+         f"{pqc_sign:.2f} \u00b1 {pqc_sign_sd:.2f} ms. With the native provider the same operations "
+         f"take {native_kem:.3f} ms and {native_sign:.2f} \u00b1 {native_sign_sd:.2f} ms (median "
+         f"{native_sign_med:.2f}, p95 {native_sign_p95:.2f}). Verification costs "
+         f"{native_verify:.2f} ms natively, so the native sign/verify ratio is about "
+         f"{native_sign / native_verify:.1f}, in line with optimised code. The portable backend's "
+         f"ratio of about {pqc_sign / pqc_verify:.0f} comes from its soft signing path, not from "
+         "ML-DSA. H4 holds for the crypto budget, where signing is the largest operation on both "
+         "backends, but a native provider makes explanation, not signing, the largest stage of the "
+         "full alert path. Timings vary across sessions, so differences below roughly 30% are "
+         "noise; only ratios measured in one session are claimed, and the paired path in Table 9 "
+         "is the ratio we stand behind.")
     add_figure(doc, FIG / "fig_pqc_sizes.png",
                "Fig. 7. Public-key, ciphertext and signature sizes for ML-KEM and ML-DSA parameter sets.")
     add_figure(doc, FIG / "fig_pqc_latency_all.png",
-               "Fig. 8. Host-PC software latency for ML-KEM and ML-DSA parameter sets (500 "
-               "iterations after warmup). Classical baselines are listed in Table 7.")
-    if len(bench):
-        add_caption(doc, "Table 7. Host-PC PQC and classical microbenchmarks (500 iterations after warmup).")
-        rows = [["Family", "Algorithm", "PubKey (B)", "CT/Sig (B)", "Keygen (ms)",
-                 "Encaps/Sign (ms)", "Decaps/Verify (ms)"]]
-        order = ["ml_kem_512", "ml_kem_768", "ml_kem_1024", "ml_dsa_44",
-                 "ml_dsa_65", "ml_dsa_87", "ECDH_P256", "ECDSA_P256"]
-        labels = {"ml_kem_512": "512", "ml_kem_768": "768", "ml_kem_1024": "1024",
-                  "ml_dsa_44": "44", "ml_dsa_65": "65", "ml_dsa_87": "87",
-                  "ECDH_P256": "ECDH-P256", "ECDSA_P256": "ECDSA-P256"}
-        for alg in order:
+               "Fig. 8. Primary post-quantum operation (encapsulation for ML-KEM, signing for "
+               "ML-DSA) on the portable and native backends, log scale (500 iterations after "
+               "warmup). Verify, decapsulate and classical baselines are in Table 7.")
+    if len(bench) and nat is not None:
+        add_caption(doc, "Table 7. Component microbenchmarks on one host PC (500 iterations after "
+                         "30 warmups; operation time is mean \u00b1 SD).")
+        rows = [["Algorithm", "Backend", "PubKey (B)", "CT/Sig (B)", "Keygen (ms)",
+                 "Sign/Encaps (ms)", "Verify/Decaps (ms)"]]
+        py_to_native = {
+            "ml_kem_512": "ML-KEM-512", "ml_kem_768": "ML-KEM-768",
+            "ml_kem_1024": "ML-KEM-1024", "ml_dsa_44": "ML-DSA-44",
+            "ml_dsa_65": "ML-DSA-65", "ml_dsa_87": "ML-DSA-87",
+        }
+
+        def msd(m, s):
+            if pd.isna(m):
+                return "\u2014"
+            return f"{float(m):.4f} \u00b1 {float(s):.4f}" if pd.notna(s) else f"{float(m):.4f}"
+
+        def size_of(row, alg):
+            if pd.notna(row.get("signature_bytes")):
+                val = int(row["signature_bytes"])
+                return f"~{val}" if alg.startswith("ECDSA") else str(val)
+            if pd.notna(row.get("ciphertext_bytes")):
+                return str(int(row["ciphertext_bytes"]))
+            return "\u2014"
+
+        for alg in py_to_native:
+            r = bench.loc[alg]
+            nalg = py_to_native[alg]
+            rows.append([nalg, "pqcrypto 1.0.0 (soft)", str(int(r["public_key_bytes"])),
+                         size_of(r, alg), msd(r["keygen_ms"], None),
+                         msd(r["encaps_or_sign_ms"], r["encaps_or_sign_std_ms"]),
+                         msd(r["decaps_or_verify_ms"], r["decaps_or_verify_std_ms"])])
+            if nalg in nat.index:
+                n = nat.loc[nalg]
+                rows.append([nalg, "OpenSSL 3.5.5 (native)", str(int(n["public_key_bytes"])),
+                             size_of(n, nalg), msd(n["keygen_mean_ms"], None),
+                             msd(n["op_mean_ms"], n["op_sd_ms"]),
+                             msd(n["op2_mean_ms"], n["op2_sd_ms"])])
+        for alg, label in (("ECDH_P256", "ECDH-P256"), ("ECDSA_P256", "ECDSA-P256")):
             if alg not in bench.index:
                 continue
             r = bench.loc[alg]
-            fam = "Classical" if r["family"] == "Classical" else r["family"]
-            size = None
-            if pd.notna(r.get("signature_bytes")):
-                size = int(r["signature_bytes"])
-            elif pd.notna(r.get("ciphertext_bytes")):
-                size = int(r["ciphertext_bytes"])
-            size_text = "\u2014" if size is None else (f"~{size}" if alg == "ECDSA_P256" else str(size))
-            fmt = lambda v: "\u2014" if pd.isna(v) else f"{float(v):.4f}"
-            rows.append([fam, labels[alg], str(int(r["public_key_bytes"])), size_text,
-                         fmt(r["keygen_ms"]), fmt(r["encaps_or_sign_ms"]), fmt(r["decaps_or_verify_ms"])])
+            rows.append([label, "OpenSSL (cryptography)", str(int(r["public_key_bytes"])),
+                         size_of(r, alg), msd(r["keygen_ms"], None),
+                         msd(r["encaps_or_sign_ms"], r["encaps_or_sign_std_ms"]),
+                         msd(r["decaps_or_verify_ms"], r["decaps_or_verify_std_ms"])])
         add_table(doc, rows)
 
     doc.add_heading("5.7. Joint cost narrative", level=2)
     if proto and budget:
         para(doc,
-             "Fig. 9 combines the planes. Rather than adding three independent clocks, we measure "
-             f"the alert path on one code path. ML-DSA-44 signing takes {min(sign):.2f}\u2013"
-             f"{max(sign):.2f} ms per alert and verification {min(verify):.2f}\u2013"
-             f"{max(verify):.2f} ms, so sender and receiver together take {min(total):.2f}\u2013"
-             f"{max(total):.2f} ms; the wire message is {min(wire):.0f}\u2013{max(wire):.0f} B. "
-             f"Table 7 reports {pqc_sign:.2f} ms for signing in isolation; the difference is "
-             "session variance, which is why Table 8, measured inside the protocol, carries the "
-             f"joint claim. The classical comparator authenticates in {min(ctotal):.2f}\u2013"
-             f"{max(ctotal):.2f} ms at {min(cwire):.0f}\u2013{max(cwire):.0f} B, so post-quantum "
-             f"cryptography costs roughly {min(total)/max(ctotal):.0f} to "
-             f"{max(total)/min(ctotal):.0f} times more per alert. Adding inference "
-             f"({min(infer):.2f}\u2013{max(infer):.2f} ms) and alerted-class TreeSHAP "
-             f"({min(bpred):.2f}\u2013{max(bpred):.2f} ms) to that total gives a full "
-             f"detect-explain-sign-verify path of {min(bfull):.2f}\u2013{max(bfull):.2f} ms per "
-             "alert, with cryptography accounting for 77 to 85 percent of it and signing alone "
-             "for 75 to 82 percent. Explanation is the second-largest component and detection the "
-             "smallest. Under an all-class policy the ordering reverses: explanation alone would "
-             "then cost 30 to 50 ms and dominate the path.")
-        add_caption(doc, "Table 8. Alert protocol, per alert (eight-seed means; ms and wire bytes). "
-                         "Sender = canonicalise + sign + encrypt; receiver = decrypt + verify + checks.")
+             "Fig. 9 combines the planes on one code path. Measured inside the protocol with the "
+             f"portable backend, ML-DSA-44 signs in {min(sign):.2f}\u2013{max(sign):.2f} ms per "
+             f"alert and verifies in {min(verify):.2f}\u2013{max(verify):.2f} ms, so sender and "
+             f"receiver take {min(total):.2f}\u2013{max(total):.2f} ms; the wire message is "
+             f"{min(wire):.0f}\u2013{max(wire):.0f} B (Table 8). The classical comparator "
+             f"authenticates in {min(ctotal):.2f}\u2013{max(ctotal):.2f} ms at "
+             f"{min(cwire):.0f}\u2013{max(cwire):.0f} B.")
+        para(doc,
+             "Mixing the portable PQC backend with a native classical one would overstate the "
+             "post-quantum penalty, so Table 9 compares all three on identical envelopes in one "
+             f"session, alternating backend order. One alert costs {path_soft_total:.2f} ms on the "
+             f"portable backend, {path_native_total:.2f} ms on the native provider and "
+             f"{path_classical_total:.2f} ms classically. Portable over native is "
+             f"{nat_ratios.get('portable_over_native_total', 0):.1f} times, portable over "
+             f"classical is {nat_ratios.get('portable_over_classical_total', 0):.1f}, and native "
+             f"over classical is {nat_ratios.get('native_over_classical_total', 0):.1f}. The large "
+             "cross-family figure implied by the component tables was therefore a property of the "
+             "soft signing path, not of post-quantum cryptography as deployed.")
+        para(doc,
+             f"Adding inference ({min(infer):.2f}\u2013{max(infer):.2f} ms) and alerted-class "
+             f"TreeSHAP ({min(bpred):.2f}\u2013{max(bpred):.2f} ms) to the portable crypto total "
+             f"gives {min(bfull):.2f}\u2013{max(bfull):.2f} ms per alert, with cryptography at 77 "
+             "to 85 percent and signing alone at 75 to 82 percent. Replacing the crypto term with "
+             f"the native path ({path_native_total:.2f} ms) gives "
+             f"{min(bfull_native):.2f}\u2013{max(bfull_native):.2f} ms, with cryptography at 24 to "
+             "38 percent and explanation at 52 to 75 percent. The dominant term therefore depends "
+             "on the backend: the portable build is signing-bound, the native build is "
+             "explanation-bound. Deployment should use a native provider and budget explanation as "
+             "the cost that matters. Under an all-class policy explanation would cost 30 to 50 ms "
+             "and dominate either backend.")
+        add_caption(doc, "Table 8. Alert protocol with the portable PQC backend, per alert "
+                         "(eight-seed means; ms and wire bytes). Sender = canonicalise + sign + "
+                         "encrypt; receiver = decrypt + verify + checks.")
         rows = [["Dataset", "Task", "Signature", "Sign", "Verify", "Total", "Wire B"]]
         lab = {"ml_dsa_44+ml_kem_768": "ML-DSA-44 / ML-KEM-768",
                "ecdsa_p256+ecdh_p256": "ECDSA-P256 / ECDH-P256"}
@@ -897,10 +986,26 @@ def main() -> None:
                                  f"{v['verify_ms']['mean']:.3f}", f"{v['total_ms']['mean']:.3f}",
                                  f"{v['wire_bytes']['mean']:.0f}"])
         add_table(doc, rows)
+        if npath:
+            add_caption(doc, "Table 9. Paired authentication path on identical envelopes "
+                             "(500 alerts, one session, backend order alternated; ms per alert).")
+            rows9 = [["Backend", "Sign", "Verify", "Encrypt", "Decrypt", "Total", "vs classical"]]
+            ratio_key = {"portable_pqc": "portable_over_classical_total",
+                         "native_pqc": "native_over_classical_total"}
+            for key, label in (("portable_pqc", "Portable PQC (pqcrypto 1.0.0)"),
+                               ("native_pqc", "Native PQC (OpenSSL 3.5.5)"),
+                               ("classical", "Classical (ECDSA/ECDH-P256)")):
+                b9 = npath[key]
+                rt = ("1.0" if key == "classical"
+                      else f"{nat_ratios.get(ratio_key[key], 0):.1f}")
+                rows9.append([label, f"{b9['sign']['mean']:.3f}", f"{b9['verify']['mean']:.3f}",
+                              f"{b9['encrypt']['mean']:.3f}", f"{b9['decrypt']['mean']:.3f}",
+                              f"{b9['total']['mean']:.3f}", f"{rt}\u00d7"])
+            add_table(doc, rows9)
         add_figure(doc, FIG / "fig_joint_cost_components_v2.png",
-                   "Fig. 9. Representative alert-path software costs on a log scale: ToN-IoT "
-                   "multi-class LightGBM inference and alerted-class TreeSHAP means with host-PC "
-                   "ML-KEM and ML-DSA operations.")
+                   "Fig. 9. Alert-path software costs on a log scale for ToN-IoT multi-class: "
+                   "LightGBM inference, alerted-class TreeSHAP, and the per-alert authentication "
+                   "path on the native and portable backends.")
     else:
         para(doc, "The alert-protocol measurement is produced by src/17_alert_protocol.py.")
 
@@ -940,7 +1045,9 @@ def main() -> None:
     para(doc,
          "Explaining only the alerted class is what keeps explanation affordable. The same call "
          "applied to all K classes costs 10 to 17 times more, and at 30 to 50 ms per alert it would "
-         "dominate the path that signing currently dominates. The faithfulness results counsel "
+         "dominate even the portable signing path. With a native provider explanation already "
+         "leads the alerted-class path, so an all-class policy would make it the only cost that "
+         "matters. The faithfulness results counsel "
          "humility: a "
          "stable ranking under leaf randomisation is not proof of correctness, and the "
          "data-randomisation column shows that on ToN-IoT and Edge-IIoTset the global ranking is "
@@ -953,8 +1060,11 @@ def main() -> None:
     doc.add_heading("6.4. PQC beside learning costs", level=2)
     para(doc,
          "Reporting ML-KEM and ML-DSA next to boosting detection costs clarifies that signing, "
-         "not encapsulation, is the cryptographic bottleneck on this host. We do not claim "
-         "side-channel hardness or a complete quantum-safe gateway.")
+         "not encapsulation, is the cryptographic bottleneck on this host, on either backend. The "
+         "backend then decides whether cryptography or explanation bounds the path: the portable "
+         "soft backend signs at about 12 ms and dominates, while the native provider signs at "
+         "about 1 ms and explanation leads. We do not claim side-channel hardness or a complete "
+         "quantum-safe gateway.")
     doc.add_heading("6.5. Limitations", level=2)
     para(doc,
          "No Raspberry Pi or ESP32 timings are reported; host-PC milliseconds are not MCU costs. "
@@ -964,7 +1074,9 @@ def main() -> None:
          "variance, and this is disclosed; all seeds are reported. Cross-dataset comparisons are "
          "descriptive only. The alert protocol runs on one host PC, uses a single signing key per "
          "node, and implements no key rotation, revocation, replay window or clock-skew handling; "
-         "network transport and MCU execution are out of scope.")
+         "network transport and MCU execution are out of scope. Crypto numbers are host-PC "
+         "software values from two backends measured in separate sessions; the paired path in "
+         "Table 9 is the ratio we stand behind, not cross-session absolutes.")
 
     # ---- 7. Conclusion (reframe, not summary) ------------------------------
     doc.add_heading("7. Conclusion", level=1)
@@ -974,8 +1086,10 @@ def main() -> None:
          "sits after the classifier: explaining the alert, deciding whether "
          "the explanation means anything, and authenticating the record so the gateway can act on "
          "it. Across eight seeds and three datasets, explaining the alerted class costs a few "
-         "milliseconds and signing costs about fifteen, so the alert path is dominated by the "
-         "post-quantum signature rather than by the explanation. The "
+         "milliseconds. With the portable post-quantum backend signing costs about thirteen and "
+         "dominates the path; with a native provider it costs about one, and the explanation, not "
+         "the signature, is the largest stage. Which of the two binds is an engineering choice, "
+         "and naming it is part of the price. The "
          "global SHAP ranking, which the field has learned to display first, does not survive the "
          "sanity checks well enough to carry a story; the local, per-alert attribution survives a "
          "random-5 control in all six settings, and that is all we ask it to do.")

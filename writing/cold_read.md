@@ -2,18 +2,26 @@
 
 **Verdict:** FIX-THEN-SUBMIT (both copies; remaining blockers are T1 metadata, IEEE template conversion and the Zenodo DOI)
 
-## v2 copy — JBW voice and corrected cost protocol (2026-12-10)
+## v2 copy — JBW voice and corrected cost protocol (2026-12-11)
 
-**Built PDF:** `Neurocomputing_Manuscript_revised_jbw.pdf` (20 pages, paper 6 folder)
+**Built PDF:** `Neurocomputing_Manuscript_revised_jbw.pdf` (21 pages, paper 6 folder)
 **Source:** `Neurocomputing_Manuscript_revised_jbw.docx`, built by `src/18_build_jbw_manuscript.py`
-**Hashes:** PDF `bbb521f4f6584c30808800f0d4d37c36bfffd93d43e0e6a2b17ea8e0f6f23870`; DOCX `db098d9bb848c952f80ac523c3e96508931f1a12358bdd2c8b8d1a0ea3dd7c69`
-**Method:** audit script over PDF text (`cold_read_audit.py`), page renders of pages 1, 11, 15 and 16, and number trace to `results/xai_cost_protocol_summary.md`, `results/alert_path_budget.md`, `results/rf_explainer_cost_summary.md` and `results/pqc_benchmarks.csv`.
+**Hashes:** PDF `bbe98d530bbdfc06e2d0bf4b820e07c5a15af3396d5e3922fee67089604aec21`; DOCX `946d62fbb9dd0b466b20ba89b63adb78593067f154ff896f852fc9aa2ce6ce74`
+**Method:** audit script over PDF text (`cold_read_audit.py`), page renders, and number trace to `results/xai_cost_protocol_summary.md`, `results/alert_path_budget.md`, `results/rf_explainer_cost_summary.md`, `results/pqc_benchmarks.csv`, `results/native_pqc_benchmarks.csv` and `results/pqc_backend_path.json`.
 
 ### What this copy is
 
-- Prose rewrite in the JBW voice; data, claims, tables and figures are v1 except the corrected explanation-cost table, Fig. 4 and Fig. 9. The v1 builder (`src/10_build_revised_manuscript.py`) and its DOCX/PDF are untouched for provenance.
-- Abstract: 219 words, 2025–26 style, no ±, no two-decimal latency, no model size, no per-dataset ρ.
+- Prose rewrite in the JBW voice; data, claims, tables and figures are v1 except the corrected explanation-cost table, Fig. 4, the two-backend PQC tables, Fig. 8 and Fig. 9. The v1 builder (`src/10_build_revised_manuscript.py`) and its DOCX/PDF are untouched for provenance.
+- Abstract: 249 words, 2025–26 style, no ±, no two-decimal latency, no model size, no per-dataset ρ.
 - Title: "The Price of an Alert: Detection, Explanation and Post-Quantum Signing in IoT Intrusion Detection".
+
+### Reviewer blocker 5 resolved — PQC benchmark provenance
+
+- Table 7 now names both backends beside each parameter set: pqcrypto 1.0.0 (Rust `backbone-ml-dsa`/`backbone-ml-kem` crates, soft non-SIMD backend) and OpenSSL 3.5.5 libcrypto (MSYS2 x86-64, gcc -O2, -march=nocona, one-shot EVP via ctypes). CPU is an Intel i7-7700HQ, 500 iterations after 30 warmups, with SD, median, p95, min and max.
+- The old 54× sign/verify ratio was an artefact of the portable soft path. Native ML-DSA-44 signs in 1.05 ± 0.67 ms (median 0.82, p95 2.38) and verifies in 0.20 ms, about 5×. Portable signing is about 12× slower than native, so the reviewer's suspicion was correct.
+- New Table 9: paired authentication path on 500 identical envelopes, one session, backend order alternated. Portable 12.91 ms, native 1.56 ms, classical 0.29 ms per alert; portable/native 8.3×, portable/classical 44.7×, native/classical 5.4×.
+- H4 restated: signing is the largest crypto operation on both backends, but a native provider makes explanation, not signing, the largest stage. Native full path 4.1–6.5 ms with crypto at 24–38%; portable full path 17.3–21.7 ms with crypto at 77–85%.
+- Fig. 8 rebuilt to plot primary operation (encapsulation for ML-KEM, signing for ML-DSA) on both backends; Fig. 9 rebuilt to show native and portable auth path beside inference and TreeSHAP.
 
 ### Reviewer blocker 4 resolved — explanation cost
 
@@ -21,24 +29,24 @@
 - Multi-class alerted-class cost is 2.2–4.7 ms per alert; all-class is 30.2 ms on ToN-IoT, 38.0 ms on Edge-IIoTset and 49.9 ms on UNSW-NB15, 10.5–17.4 times the alerted-class attribution.
 - Capacity: alerted-class sustains 211–460 alerts/s and uses 2–5% of a core at 10 alerts/s; all-class sustains 20–33 alerts/s and uses 30–50%.
 - Edge-IIoTset per-seed range is disclosed (all-class 26.6–76.2 ms, mean 38.0, SD 16.7); Fig. 4(b) shows the spread.
-- Corrected alert-path budget: 17.3–21.7 ms per alert, cryptography 77–85%, signing alone 75–82%.
+- Corrected alert-path budget: portable backend 17.3–21.7 ms per alert, cryptography 77–85%, signing alone 75–82%; native backend 4.1–6.5 ms, cryptography 24–38%, explanation the largest stage.
 - H3 restated within dataset: alerted-class cost is flat in class count (multi/binary 0.76, 0.79, 1.01); class count affects only all-class batch attribution.
 - Random Forest comparator measured paired in one session on identical alerts: 67 ms (binary) and 474 ms (multi-class) per alert, against 2.3 and 21.9 ms for LightGBM all-class (29.2× and 21.3×), and 215× the alerted-class path. ToN-IoT, seed 42; RF trees are shared across classes, so only all-class is available. Standalone RF sessions drifted by more than 2×, hence the paired design and the ratio-first reporting.
 
 ### Findings
 
 - BLOCKING — T1 placeholders: two affiliation lines, corresponding email, funding statement (highlighted). Counts in the PDF: 2 `[Department`, 2 `[University`, 1 `[to be completed]`, 1 `[Funding statement`.
-- BLOCKING for submission format — IEEE Access template not applied; the PDF is a 20-page single-column review layout.
-- No stale numbers: `30.34`, `44.45`, `30.27`, `82–184`, `explanation rather than cryptography`, `__RF_` and the old 15.294 joint cost are all absent.
-- All nine figure captions and Tables 1–8 plus A1 present; references [1]–[20] present.
-- Fig. 4 was regenerated at true print size after the first build rendered its labels at about 4–5 pt; labels now sit near 7 pt and panel (b) is legible. Fig. 9 is legible at print size.
-- Caveat: 20 pages. Re-check length after template conversion, since IEEE Access charges over-length pages.
+- BLOCKING for submission format — IEEE Access template not applied; the PDF is a 21-page single-column review layout.
+- No stale numbers: `30.34`, `44.45`, `30.27`, `82–184`, `explanation rather than cryptography`, `__RF_` and the old 15.294 joint cost are all absent. The stale scan in `cold_read_audit.py` is clean.
+- All nine figure captions and Tables 1–9 plus A1 present; references [1]–[20] present.
+- Fig. 4 was regenerated at true print size after the first build rendered its labels at about 4–5 pt; labels now sit near 7 pt and panel (b) is legible. Fig. 8 and Fig. 9 are legible at print size.
+- Caveat: 21 pages. Re-check length after template conversion, since IEEE Access charges over-length pages.
 
 ### Counts (v2)
 
-- Pages: 20
-- Words (PDF text): 8,612
-- Tables: 8 (plus appendix Table A1)
+- Pages: 21
+- Words (PDF text): 9,448
+- Tables: 9 (plus appendix Table A1)
 - Figures: 9 embedded
 
 ## v1 record — 17-page copy (2026-12-10)

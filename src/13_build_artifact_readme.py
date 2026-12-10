@@ -16,9 +16,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parents[1]
-TITLE = ("Resource-aware explainable gradient boosting for post-quantum-oriented "
-         "IoT intrusion detection: a multi-seed detection, explanation and "
-         "alert-signing cost study")
+TITLE = ("The Price of an Alert: Detection, Explanation and Post-Quantum "
+         "Signing in IoT Intrusion Detection")
 
 
 def main() -> None:
@@ -56,8 +55,9 @@ def main() -> None:
 | Table 6 (faithfulness) | `src/06_xai_faithfulness.py`, `src/aggregate_faithfulness.py` | `results/faithfulness_findings.json` |
 | Local occlusion (Sec. 5.5) | `src/12_local_faithfulness.py` | `results/local_faithfulness_findings.json` |
 | Paired differences (Sec. 5.1) | `src/11_paired_differences.py` | `results/paired_differences.csv` |
-| Table 7 (PQC) | `src/05_pqc_benchmark.py` | `results/pqc_benchmarks.csv` |
+| Table 7 (PQC, both backends) | `src/05_pqc_benchmark.py`, `src/22_native_pqc_benchmark.py` | `results/pqc_benchmarks.csv`, `results/native_pqc_benchmarks.csv` |
 | Table 8 (alert protocol) | `src/17_alert_protocol.py` | `results/alert_protocol_findings.json`, `writing/alert_protocol.md` |
+| Table 9 (paired backend path) | `src/22_native_pqc_benchmark.py` | `results/pqc_backend_path.json`, `results/pqc_backend_path.md` |
 | Table A1 (per-class) | `src/aggregate.py` | `results/findings_all.json` (`per_class_f1`) |
 | Fig. 1 (framework) | `src/09_make_manuscript_figures.py` | `figures/fig1_three_plane_framework.png` |
 | Fig. 2 (quality vs size) | `src/07_refresh_report_assets.py` | `figures/fig_ids_quality_vs_size_8seed.png` |
@@ -66,7 +66,7 @@ def main() -> None:
 | Fig. 5 (global SHAP) | `src/09_make_manuscript_figures.py` | `figures/shap_global_multiclass_lightgbm_8seed_v2.png` |
 | Fig. 6 (faithfulness) | `src/08_faithfulness_figure.py` | `figures/fig_faithfulness_8seed.png` |
 | Fig. 7 (PQC sizes) | pre-existing figure; data in `results/pqc_benchmarks.csv` | `figures/fig_pqc_sizes.png` |
-| Fig. 8 (PQC latency) | `src/09_make_manuscript_figures.py` | `figures/fig_pqc_latency_all.png` |
+| Fig. 8 (PQC latency) | `src/23_pqc_latency_figure.py` | `figures/fig_pqc_latency_all.png` |
 | Fig. 9 (joint cost) | `src/21_cost_figure.py` | `figures/fig_joint_cost_components_v2.png` |
 | Manuscript DOCX (v2) | `src/18_build_jbw_manuscript.py` | `Neurocomputing_Manuscript_revised_jbw.docx` |
 | Manuscript DOCX (v1, preserved) | `src/10_build_revised_manuscript.py` | `Neurocomputing_Manuscript_revised.docx` (paper 6 folder; input draft must sit beside the repo) |
@@ -126,6 +126,9 @@ foreach ($d in @('ton_iot','unsw_nb15','edge_iiot')) {{
   }}
 }}
 python -W ignore src/17_alert_protocol.py --aggregate
+# PQC components: portable pqcrypto backend and native OpenSSL provider, plus paired path
+python -W ignore src/05_pqc_benchmark.py
+python -W ignore src/22_native_pqc_benchmark.py
 # Faithfulness (global) and local occlusion
 foreach ($d in @('ton_iot','unsw_nb15','edge_iiot')) {{
   foreach ($s in @(42,123,2024,7,13,19,2025,2026)) {{
@@ -150,6 +153,7 @@ python src/07_refresh_report_assets.py
 python src/09_make_manuscript_figures.py
 python src/08_faithfulness_figure.py
 python src/21_cost_figure.py
+python src/23_pqc_latency_figure.py
 python src/10_build_revised_manuscript.py
 python src/18_build_jbw_manuscript.py
 ```
@@ -162,6 +166,10 @@ python src/18_build_jbw_manuscript.py
 ## Post-review cost correction (v2 manuscript)
 
 The review found that the original Table 5 timed one `shap_values` call on a K-class booster and divided by the number of alerts, which prices K attributions per alert. `src/19_explanation_cost.py` measures the all-class call and the single attribution the alert path needs (one-output tree slice, validated exact) for all 48 LightGBM models, and writes `results/xai_cost_protocol_summary.md` and `results/alert_path_budget.md`. `src/20_rf_explainer_cost.py` adds the Random-Forest comparator, timed paired against LightGBM in one session on identical alert rows (ToN-IoT, 200 alerts, plan v4), because standalone Random-Forest sessions drifted by more than 2x with host load. `src/21_cost_figure.py` renders the replacement Fig. 4 and Fig. 9. These supersede the TreeSHAP values behind the original Table 5, Fig. 4 and Fig. 9. `src/10_build_revised_manuscript.py` and its DOCX remain unchanged for provenance; the corrected manuscript is built by `src/18_build_jbw_manuscript.py`. The legacy `ms_per_alert` field in `results/findings_all.json` is the all-class value from `harness.shap_explain` and belongs to the v1 manuscript; use `results/xai_cost_protocol_summary.md` for alert-path costs.
+
+## Post-review PQC provenance correction (v2 manuscript)
+
+The review noted that the PQC benchmark named no library, version, build or CPU, and that a sign/verify ratio near 54x is implausible for optimised code. `pqcrypto 1.0.0` is a Rust/pyo3 extension around `backbone-ml-dsa`/`backbone-ml-kem` using their `soft` (no-SIMD) backend, while the classical comparator already used native OpenSSL. `src/22_native_pqc_benchmark.py` adds a ctypes harness over the OpenSSL 3.5.5 libcrypto provider (MSYS2 x86-64, gcc -O2, -march=nocona) with 500 iterations after 30 warmups, reporting mean, SD, median, p95, min and max, and a paired same-session authentication path over 500 identical envelopes with the backend order alternated. Outputs: `results/native_pqc_benchmarks.csv`, `results/native_pqc_benchmarks_meta.json`, `results/pqc_backend_comparison.md`, `results/pqc_backend_path.json`. `src/23_pqc_latency_figure.py` renders Fig. 8; `src/21_cost_figure.py` renders Fig. 9 with both backends.
 
 ## Expected results
 
