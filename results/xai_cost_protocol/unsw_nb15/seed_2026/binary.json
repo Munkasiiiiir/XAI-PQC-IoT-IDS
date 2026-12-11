@@ -1,0 +1,35 @@
+{
+  "dataset": "unsw_nb15",
+  "seed": 2026,
+  "task": "binary",
+  "n_alerts": 200,
+  "n_classes": 1,
+  "n_trees_total": 300,
+  "n_trees_per_output": 300,
+  "mean_leaves": 63.0,
+  "class_mix": {
+    "single_output": 200
+  },
+  "inference_ms_per_sample": 0.014298448821228086,
+  "inference_sd_seconds": 0.04401427981117457,
+  "shap_all_classes_ms_per_alert": 3.81563933333382,
+  "shap_all_sd_seconds": 0.08020782127354859,
+  "shap_predicted_class_ms_per_alert": 3.81563933333382,
+  "shap_per_class_ms": [
+    3.81563933333382
+  ],
+  "ratio_all_to_inference": 266.8568724510144,
+  "ratio_predicted_to_inference": 266.8568724510144,
+  "all_ms_over_k": 3.81563933333382,
+  "repeats": 3,
+  "warmup_rows": 10,
+  "measured_utc": "2026-12-10T07:19:12Z",
+  "machine": {
+    "platform": "Windows-10-10.0.26100-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "threads": 8,
+    "python": "3.11.9",
+    "shap": "0.51.0",
+    "lightgbm": "4.7.0"
+  }
+}

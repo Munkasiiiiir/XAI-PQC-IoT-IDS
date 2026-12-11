@@ -1,0 +1,44 @@
+{
+  "dataset": "unsw_nb15",
+  "seed": 2025,
+  "task": "binary",
+  "n_alerts": 200,
+  "k_occlusion": 5,
+  "local": {
+    "mean_probability_drop": 0.11203,
+    "mean_absolute_change": 0.123637,
+    "median_probability_drop": 0.080852,
+    "flip_rate": 0.025
+  },
+  "random": {
+    "mean_probability_drop": 0.013576,
+    "mean_absolute_change": 0.019892,
+    "median_probability_drop": 0.000206,
+    "flip_rate": 0.02
+  },
+  "global": {
+    "mean_probability_drop": 0.114065,
+    "mean_absolute_change": 0.115112,
+    "median_probability_drop": 0.055405,
+    "flip_rate": 0.035
+  },
+  "global_top_features": [
+    "sttl",
+    "service",
+    "proto",
+    "ct_dst_sport_ltm",
+    "ct_state_ttl"
+  ],
+  "local_top_feature_counts": {
+    "sttl": 200,
+    "service": 171,
+    "proto": 159,
+    "ct_dst_sport_ltm": 136,
+    "ct_state_ttl": 117,
+    "ct_dst_src_ltm": 97,
+    "dbytes": 36,
+    "sbytes": 24,
+    "ct_srv_dst": 14,
+    "smean": 11
+  }
+}

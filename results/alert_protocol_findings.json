@@ -1,0 +1,452 @@
+{
+  "ton_iot": {
+    "binary": {
+      "n_seeds": 8,
+      "variants": {
+        "ml_dsa_44+ml_kem_768": {
+          "sign_ms": {
+            "mean": 13.9291,
+            "sd": 5.5392
+          },
+          "verify_ms": {
+            "mean": 0.299,
+            "sd": 0.1182
+          },
+          "sender_ms": {
+            "mean": 14.0262,
+            "sd": 5.5702
+          },
+          "receiver_ms": {
+            "mean": 0.3115,
+            "sd": 0.1282
+          },
+          "total_ms": {
+            "mean": 14.3377,
+            "sd": 5.6984
+          },
+          "wire_bytes": {
+            "mean": 3015.7413,
+            "sd": 1.3112
+          },
+          "session_ms": {
+            "mean": 0.8129,
+            "sd": 0.329
+          },
+          "detect_explain_sign_verify_ms": {
+            "mean": 17.6607
+          }
+        },
+        "ecdsa_p256+ecdh_p256": {
+          "sign_ms": {
+            "mean": 0.1579,
+            "sd": 0.0936
+          },
+          "verify_ms": {
+            "mean": 0.1395,
+            "sd": 0.0837
+          },
+          "sender_ms": {
+            "mean": 0.2053,
+            "sd": 0.128
+          },
+          "receiver_ms": {
+            "mean": 0.1449,
+            "sd": 0.0881
+          },
+          "total_ms": {
+            "mean": 0.3503,
+            "sd": 0.2161
+          },
+          "wire_bytes": {
+            "mean": 666.755,
+            "sd": 1.298
+          },
+          "session_ms": {
+            "mean": 0.7261,
+            "sd": 0.3964
+          },
+          "detect_explain_sign_verify_ms": {
+            "mean": 3.6732
+          }
+        }
+      },
+      "inference_ms_per_alert": 0.0866,
+      "shap_ms_per_alert": 3.2364,
+      "envelope_bytes_mean": 563.74
+    },
+    "multiclass": {
+      "n_seeds": 8,
+      "variants": {
+        "ml_dsa_44+ml_kem_768": {
+          "sign_ms": {
+            "mean": 14.8625,
+            "sd": 3.9414
+          },
+          "verify_ms": {
+            "mean": 0.3196,
+            "sd": 0.0834
+          },
+          "sender_ms": {
+            "mean": 14.9685,
+            "sd": 3.9693
+          },
+          "receiver_ms": {
+            "mean": 0.3311,
+            "sd": 0.0861
+          },
+          "total_ms": {
+            "mean": 15.2996,
+            "sd": 4.0552
+          },
+          "wire_bytes": {
+            "mean": 3024.62,
+            "sd": 1.0731
+          },
+          "session_ms": {
+            "mean": 0.6357,
+            "sd": 0.2676
+          },
+          "detect_explain_sign_verify_ms": {
+            "mean": 40.5359
+          }
+        },
+        "ecdsa_p256+ecdh_p256": {
+          "sign_ms": {
+            "mean": 0.1936,
+            "sd": 0.1011
+          },
+          "verify_ms": {
+            "mean": 0.1555,
+            "sd": 0.0738
+          },
+          "sender_ms": {
+            "mean": 0.2505,
+            "sd": 0.1362
+          },
+          "receiver_ms": {
+            "mean": 0.1617,
+            "sd": 0.0775
+          },
+          "total_ms": {
+            "mean": 0.4122,
+            "sd": 0.2135
+          },
+          "wire_bytes": {
+            "mean": 675.6312,
+            "sd": 1.1225
+          },
+          "session_ms": {
+            "mean": 0.8397,
+            "sd": 0.3804
+          },
+          "detect_explain_sign_verify_ms": {
+            "mean": 25.6485
+          }
+        }
+      },
+      "inference_ms_per_alert": 0.3352,
+      "shap_ms_per_alert": 24.9011,
+      "envelope_bytes_mean": 572.62
+    }
+  },
+  "unsw_nb15": {
+    "binary": {
+      "n_seeds": 8,
+      "variants": {
+        "ml_dsa_44+ml_kem_768": {
+          "sign_ms": {
+            "mean": 16.542,
+            "sd": 4.7827
+          },
+          "verify_ms": {
+            "mean": 0.3597,
+            "sd": 0.1072
+          },
+          "sender_ms": {
+            "mean": 16.6591,
+            "sd": 4.81
+          },
+          "receiver_ms": {
+            "mean": 0.3721,
+            "sd": 0.1099
+          },
+          "total_ms": {
+            "mean": 17.0311,
+            "sd": 4.9199
+          },
+          "wire_bytes": {
+            "mean": 3019.7137,
+            "sd": 1.7083
+          },
+          "session_ms": {
+            "mean": 0.7544,
+            "sd": 0.2279
+          },
+          "detect_explain_sign_verify_ms": {
+            "mean": 21.9068
+          }
+        },
+        "ecdsa_p256+ecdh_p256": {
+          "sign_ms": {
+            "mean": 0.2192,
+            "sd": 0.0777
+          },
+          "verify_ms": {
+            "mean": 0.1997,
+            "sd": 0.0966
+          },
+          "sender_ms": {
+            "mean": 0.2926,
+            "sd": 0.119
+          },
+          "receiver_ms": {
+            "mean": 0.2077,
+            "sd": 0.1011
+          },
+          "total_ms": {
+            "mean": 0.5003,
+            "sd": 0.2177
+          },
+          "wire_bytes": {
+            "mean": 670.7188,
+            "sd": 1.6797
+          },
+          "session_ms": {
+            "mean": 0.9486,
+            "sd": 0.407
+          },
+          "detect_explain_sign_verify_ms": {
+            "mean": 5.3759
+          }
+        }
+      },
+      "inference_ms_per_alert": 0.0969,
+      "shap_ms_per_alert": 4.7787,
+      "envelope_bytes_mean": 567.71
+    },
+    "multiclass": {
+      "n_seeds": 8,
+      "variants": {
+        "ml_dsa_44+ml_kem_768": {
+          "sign_ms": {
+            "mean": 16.1767,
+            "sd": 3.4731
+          },
+          "verify_ms": {
+            "mean": 0.3469,
+            "sd": 0.0816
+          },
+          "sender_ms": {
+            "mean": 16.2922,
+            "sd": 3.4965
+          },
+          "receiver_ms": {
+            "mean": 0.3588,
+            "sd": 0.0838
+          },
+          "total_ms": {
+            "mean": 16.651,
+            "sd": 3.5793
+          },
+          "wire_bytes": {
+            "mean": 3015.6388,
+            "sd": 1.5197
+          },
+          "session_ms": {
+            "mean": 0.6053,
+            "sd": 0.2302
+          },
+          "detect_explain_sign_verify_ms": {
+            "mean": 63.7448
+          }
+        },
+        "ecdsa_p256+ecdh_p256": {
+          "sign_ms": {
+            "mean": 0.1734,
+            "sd": 0.0455
+          },
+          "verify_ms": {
+            "mean": 0.1503,
+            "sd": 0.0391
+          },
+          "sender_ms": {
+            "mean": 0.2252,
+            "sd": 0.0613
+          },
+          "receiver_ms": {
+            "mean": 0.1558,
+            "sd": 0.0407
+          },
+          "total_ms": {
+            "mean": 0.381,
+            "sd": 0.1016
+          },
+          "wire_bytes": {
+            "mean": 666.6487,
+            "sd": 1.5422
+          },
+          "session_ms": {
+            "mean": 0.7125,
+            "sd": 0.1417
+          },
+          "detect_explain_sign_verify_ms": {
+            "mean": 47.4748
+          }
+        }
+      },
+      "inference_ms_per_alert": 0.3861,
+      "shap_ms_per_alert": 46.7077,
+      "envelope_bytes_mean": 563.64
+    }
+  },
+  "edge_iiot": {
+    "binary": {
+      "n_seeds": 8,
+      "variants": {
+        "ml_dsa_44+ml_kem_768": {
+          "sign_ms": {
+            "mean": 14.3973,
+            "sd": 3.4038
+          },
+          "verify_ms": {
+            "mean": 0.3115,
+            "sd": 0.0687
+          },
+          "sender_ms": {
+            "mean": 14.5007,
+            "sd": 3.4221
+          },
+          "receiver_ms": {
+            "mean": 0.3228,
+            "sd": 0.0709
+          },
+          "total_ms": {
+            "mean": 14.8235,
+            "sd": 3.4926
+          },
+          "wire_bytes": {
+            "mean": 3023.165,
+            "sd": 1.4892
+          },
+          "session_ms": {
+            "mean": 0.6286,
+            "sd": 0.1838
+          },
+          "detect_explain_sign_verify_ms": {
+            "mean": 17.2087
+          }
+        },
+        "ecdsa_p256+ecdh_p256": {
+          "sign_ms": {
+            "mean": 0.1906,
+            "sd": 0.0868
+          },
+          "verify_ms": {
+            "mean": 0.1669,
+            "sd": 0.0681
+          },
+          "sender_ms": {
+            "mean": 0.2539,
+            "sd": 0.1238
+          },
+          "receiver_ms": {
+            "mean": 0.1735,
+            "sd": 0.0716
+          },
+          "total_ms": {
+            "mean": 0.4274,
+            "sd": 0.1942
+          },
+          "wire_bytes": {
+            "mean": 674.14,
+            "sd": 1.5389
+          },
+          "session_ms": {
+            "mean": 0.9375,
+            "sd": 0.533
+          },
+          "detect_explain_sign_verify_ms": {
+            "mean": 2.8126
+          }
+        }
+      },
+      "inference_ms_per_alert": 0.0814,
+      "shap_ms_per_alert": 2.3038,
+      "envelope_bytes_mean": 571.16
+    },
+    "multiclass": {
+      "n_seeds": 8,
+      "variants": {
+        "ml_dsa_44+ml_kem_768": {
+          "sign_ms": {
+            "mean": 14.2469,
+            "sd": 1.6466
+          },
+          "verify_ms": {
+            "mean": 0.3479,
+            "sd": 0.1281
+          },
+          "sender_ms": {
+            "mean": 14.3537,
+            "sd": 1.6569
+          },
+          "receiver_ms": {
+            "mean": 0.3593,
+            "sd": 0.1286
+          },
+          "total_ms": {
+            "mean": 14.713,
+            "sd": 1.7458
+          },
+          "wire_bytes": {
+            "mean": 3033.6375,
+            "sd": 1.8647
+          },
+          "session_ms": {
+            "mean": 0.7234,
+            "sd": 0.3531
+          },
+          "detect_explain_sign_verify_ms": {
+            "mean": 43.2857
+          }
+        },
+        "ecdsa_p256+ecdh_p256": {
+          "sign_ms": {
+            "mean": 0.1728,
+            "sd": 0.0495
+          },
+          "verify_ms": {
+            "mean": 0.1468,
+            "sd": 0.0459
+          },
+          "sender_ms": {
+            "mean": 0.2234,
+            "sd": 0.0687
+          },
+          "receiver_ms": {
+            "mean": 0.1524,
+            "sd": 0.0482
+          },
+          "total_ms": {
+            "mean": 0.3758,
+            "sd": 0.1163
+          },
+          "wire_bytes": {
+            "mean": 684.6637,
+            "sd": 1.8623
+          },
+          "session_ms": {
+            "mean": 0.707,
+            "sd": 0.1209
+          },
+          "detect_explain_sign_verify_ms": {
+            "mean": 28.9485
+          }
+        }
+      },
+      "inference_ms_per_alert": 0.5424,
+      "shap_ms_per_alert": 28.0303,
+      "envelope_bytes_mean": 581.64
+    }
+  }
+}

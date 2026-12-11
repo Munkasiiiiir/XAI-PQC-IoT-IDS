@@ -1,8 +1,10 @@
 {
   "environment": "host_pc_software_only",
   "hardware_claims": "none",
-  "library": "pqcrypto + cryptography",
-  "iterations": 100,
-  "warmup": 10,
+  "library": "pqcrypto 1.0.0 + cryptography",
+  "iterations": 500,
+  "warmup": 30,
+  "estimator": "mean of per-operation wall-clock times",
+  "variance_note": "Host-PC timings vary across sessions; treat differences below roughly 30% as noise.",
   "note": "Timings are for local software evaluation only; not Raspberry Pi/ESP32 results."
 }

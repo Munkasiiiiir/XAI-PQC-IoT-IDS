@@ -183,6 +183,64 @@ def prepare_split(adapter, seed: int) -> dict:
     }
 
 
+def occlusion_replacement(data: dict) -> np.ndarray:
+    """Per-feature central value used by the occlusion experiments.
+
+    Numeric features use the training median. Ordinal-encoded categorical
+    features use the training mode, which is always an observed category code;
+    the median of ordinal codes is not guaranteed to be a valid category.
+    """
+    names = data["feature_names"]
+    Xtr = data["X_train"]
+    num = set(data["num_cols"])
+    out = []
+    for c in names:
+        col = Xtr[c]
+        if c in num:
+            out.append(float(col.median()))
+        else:
+            mode = col.mode()
+            out.append(float(mode.iloc[0]) if len(mode) else float(col.median()))
+    return np.asarray(out, dtype=float)
+
+
+def ensure_occlusion_revision_plan() -> Path:
+    """Record the occlusion revision (categorical mode + random-5 control)."""
+    path = ROOT / "writing" / "xai_occlusion_revision_plan.json"
+    if path.exists():
+        return path
+    plan = {
+        "created_utc": "2026-12-10T00:00:00Z",
+        "added_after_frozen_plan": True,
+        "frozen_plan": "writing/preanalysis.json",
+        "supersedes": [
+            "writing/xai_faithfulness_plan.json",
+            "writing/xai_local_faithfulness_plan.json",
+        ],
+        "reason": "The local-versus-global occlusion contrast is confounded because each alert's top-5 is chosen on that alert, and median replacement of ordinal-encoded categoricals is not a valid category counterfactual under tree_path_dependent SHAP.",
+        "changes": [
+            "occlusion replacement is numeric median and categorical training mode",
+            "a per-alert random-5 occlusion control is added to the local comparison",
+            "data-randomisation results are reported next to model randomisation",
+        ],
+        "tests": [
+            "per_alert_top5_occlusion",
+            "per_alert_random5_occlusion",
+            "global_top5_occlusion",
+            "ordered_deletion_local_vs_random",
+        ],
+        "replacement": "numeric training median; categorical training mode",
+        "k_occlusion": 5,
+        "alerts_per_model": N_ALERTS,
+        "interpretation": "Descriptive. The fair control for local relevance is the random-5 occlusion, not the fixed global top-5. Report local, random-5 and global as measured.",
+        "selective_reporting": "none",
+    }
+    text = json.dumps(plan, indent=2, sort_keys=True)
+    plan["plan_sha256"] = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    path.write_text(json.dumps(plan, indent=2, sort_keys=True), encoding="utf-8")
+    return path
+
+
 def leakage_sentinel(data: dict, top_n: int = 10) -> list[dict]:
     """Flag numeric features whose single-feature AUC vs binary label is ~1."""
     y = np.asarray(data["y_bin_train"])

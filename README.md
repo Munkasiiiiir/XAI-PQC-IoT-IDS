@@ -68,9 +68,10 @@ Cite original dataset authors (not Hugging Face mirrors).
 | UNSW-NB15 | 0.9577±0.0008 | 0.5927±0.0077 | 26.4 MB | 4.40 ms/alert | 44.45 ms/alert |
 | Edge-IIoTset | 0.9695±0.0008 | 0.8312±0.0015 | 35.9 MB | 2.59 ms/alert | 30.27 ms/alert |
 
-- PQC (host PC; not re-run): ML-KEM-512 ops < 0.1 ms; ML-DSA-44 sign ≈ **6.9 ms**
-- Random Forest binaries are not committed; sizes and metrics stay in `results/runs.csv`
-- Faithfulness summary: `results/faithfulness_summary.md` (model/data randomisation + top-5 occlusion)
+- Cryptography (host-PC software only): ML-KEM-512 operations < 0.1 ms; ML-DSA-44 sign ~6.9 ms. See `results/pqc_benchmarks.csv`.
+- Random Forest binaries are not committed; their sizes and every metric are in `results/runs.csv`.
+- TreeSHAP faithfulness results are in `results/xai_faithfulness/`.
+- Reproducibility artifact map (outputs, hashes, deposit steps): `ARTIFACT_README.md`.
 
 Canonical tables: `results/MULTISEED_SUMMARY.md`, `results/runs.csv`, `results/findings_all.json`.  
 Updated figures: `figures/*_8seed.png`.

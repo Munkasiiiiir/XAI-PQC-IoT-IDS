@@ -1,0 +1,223 @@
+{
+  "portable_pqc": {
+    "canon": {
+      "mean": 0.0456,
+      "sd": 0.018,
+      "median": 0.0427,
+      "p95": 0.0748,
+      "min": 0.0232,
+      "max": 0.1544
+    },
+    "sign": {
+      "mean": 12.5484,
+      "sd": 2.476,
+      "median": 11.7493,
+      "p95": 17.3295,
+      "min": 9.3445,
+      "max": 26.1296
+    },
+    "encrypt": {
+      "mean": 0.0319,
+      "sd": 0.0112,
+      "median": 0.0317,
+      "p95": 0.0477,
+      "min": 0.0129,
+      "max": 0.128
+    },
+    "decrypt": {
+      "mean": 0.01,
+      "sd": 0.004,
+      "median": 0.009,
+      "p95": 0.0181,
+      "min": 0.0055,
+      "max": 0.055
+    },
+    "verify": {
+      "mean": 0.2727,
+      "sd": 0.0679,
+      "median": 0.2529,
+      "p95": 0.4251,
+      "min": 0.199,
+      "max": 0.7447
+    },
+    "sender": {
+      "mean": 12.6259,
+      "sd": 2.4934,
+      "median": 11.8158,
+      "p95": 17.4614,
+      "min": 9.3943,
+      "max": 26.2799
+    },
+    "receiver": {
+      "mean": 0.2827,
+      "sd": 0.0703,
+      "median": 0.2618,
+      "p95": 0.4416,
+      "min": 0.2066,
+      "max": 0.7632
+    },
+    "total": {
+      "mean": 12.9085,
+      "sd": 2.5422,
+      "median": 12.0843,
+      "p95": 17.8668,
+      "min": 9.6027,
+      "max": 26.7746
+    },
+    "sig_bytes_mean": 2420.0
+  },
+  "native_pqc": {
+    "canon": {
+      "mean": 0.0423,
+      "sd": 0.0168,
+      "median": 0.0386,
+      "p95": 0.0729,
+      "min": 0.0227,
+      "max": 0.1114
+    },
+    "sign": {
+      "mean": 1.2395,
+      "sd": 0.8978,
+      "median": 0.96,
+      "p95": 3.0854,
+      "min": 0.4298,
+      "max": 6.9401
+    },
+    "encrypt": {
+      "mean": 0.0184,
+      "sd": 0.0148,
+      "median": 0.0137,
+      "p95": 0.0387,
+      "min": 0.0094,
+      "max": 0.2596
+    },
+    "decrypt": {
+      "mean": 0.0074,
+      "sd": 0.0032,
+      "median": 0.0063,
+      "p95": 0.0137,
+      "min": 0.0048,
+      "max": 0.0408
+    },
+    "verify": {
+      "mean": 0.2473,
+      "sd": 0.0584,
+      "median": 0.2277,
+      "p95": 0.3815,
+      "min": 0.1755,
+      "max": 0.5122
+    },
+    "sender": {
+      "mean": 1.3002,
+      "sd": 0.906,
+      "median": 1.0147,
+      "p95": 3.1679,
+      "min": 0.4636,
+      "max": 7.0678
+    },
+    "receiver": {
+      "mean": 0.2547,
+      "sd": 0.0609,
+      "median": 0.234,
+      "p95": 0.3941,
+      "min": 0.1804,
+      "max": 0.5251
+    },
+    "total": {
+      "mean": 1.5549,
+      "sd": 0.9294,
+      "median": 1.2658,
+      "p95": 3.4731,
+      "min": 0.6625,
+      "max": 7.5157
+    },
+    "sig_bytes_mean": 2420.0
+  },
+  "classical": {
+    "canon": {
+      "mean": 0.0379,
+      "sd": 0.0126,
+      "median": 0.033,
+      "p95": 0.066,
+      "min": 0.025,
+      "max": 0.0916
+    },
+    "sign": {
+      "mean": 0.0973,
+      "sd": 0.0326,
+      "median": 0.1012,
+      "p95": 0.1554,
+      "min": 0.0527,
+      "max": 0.2047
+    },
+    "encrypt": {
+      "mean": 0.012,
+      "sd": 0.0057,
+      "median": 0.0105,
+      "p95": 0.021,
+      "min": 0.0072,
+      "max": 0.0958
+    },
+    "decrypt": {
+      "mean": 0.0055,
+      "sd": 0.0029,
+      "median": 0.0049,
+      "p95": 0.0095,
+      "min": 0.0035,
+      "max": 0.0513
+    },
+    "verify": {
+      "mean": 0.1358,
+      "sd": 0.0329,
+      "median": 0.1255,
+      "p95": 0.2102,
+      "min": 0.0956,
+      "max": 0.3113
+    },
+    "sender": {
+      "mean": 0.1472,
+      "sd": 0.0456,
+      "median": 0.1437,
+      "p95": 0.2413,
+      "min": 0.0849,
+      "max": 0.3071
+    },
+    "receiver": {
+      "mean": 0.1413,
+      "sd": 0.0347,
+      "median": 0.1304,
+      "p95": 0.2167,
+      "min": 0.0992,
+      "max": 0.325
+    },
+    "total": {
+      "mean": 0.2885,
+      "sd": 0.0756,
+      "median": 0.2738,
+      "p95": 0.4415,
+      "min": 0.1864,
+      "max": 0.6321
+    },
+    "sig_bytes_mean": null
+  },
+  "_ratios": {
+    "portable_over_native_total": 8.3,
+    "portable_over_classical_total": 44.74,
+    "native_over_classical_total": 5.39,
+    "portable_over_native_sign": 10.12
+  },
+  "_meta": {
+    "n_alerts": 500,
+    "warmup": 30,
+    "envelope_bytes_mean": 556.94,
+    "order": "backend order alternated per alert",
+    "path": "canonical JSON + sign + AES-256-GCM encrypt/decrypt + verify",
+    "session_setup": "excluded (once per node session); per-alert path only"
+  },
+  "_library": {
+    "native": "OpenSSL libcrypto",
+    "native_version": "OpenSSL 3.5.5 27 Jan 2026",
+    "soft": "pqcrypto 1.0.0 (Rust backbone soft backend)",
+    "classical": "cryptography ECDSA-P256 / ECDH-P256 (OpenSSL)"
+  }
+}

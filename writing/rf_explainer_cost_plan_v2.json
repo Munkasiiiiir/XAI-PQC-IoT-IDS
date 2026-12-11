@@ -1,0 +1,20 @@
+{
+  "added_after_frozen_plan": true,
+  "alerts": 20,
+  "amendments": "v1 specified 200 alerts and every dataset. The v1 run completed ToN-IoT binary only: sklearn Random Forest TreeSHAP is single-threaded and walks each class separately, and the ToN-IoT multi-class call did not finish within a useful budget (about 1 core-hour before the first repeat). v2 therefore measures ToN-IoT only on 20 alerts. The amendment was made after the binary result and before any multi-class RF result.",
+  "created_utc": "2026-12-10T08:13:25Z",
+  "datasets": [
+    "ton_iot"
+  ],
+  "explainer": "shap.TreeExplainer(model, feature_perturbation='tree_path_dependent')",
+  "frozen_plan": "writing/preanalysis.json",
+  "model": "harness.build_model('rf', task, 42): 200 trees (binary) / 250 trees (multi-class), unlimited depth, balanced_subsample, eight threads",
+  "outputs": "results/rf_explainer_cost/<dataset>_<task>.json and results/rf_explainer_cost_summary.md",
+  "plan_sha256": "457544cce1ec4505f09bebeeda7bbdde017105cadb5f34b56387dcebe1247fc5",
+  "reason": "The explanation-cost comparison had no Random-Forest point. A reviewer objected that the cheaper-explainer argument for LightGBM could not be checked against the comparator.",
+  "repeats": 3,
+  "seed": 42,
+  "single_class": "not measurable by slicing; Random-Forest trees are shared across classes",
+  "supersedes": "writing/rf_explainer_cost_plan.json",
+  "warmup_rows": 5
+}

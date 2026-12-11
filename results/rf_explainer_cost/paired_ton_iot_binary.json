@@ -1,0 +1,53 @@
+{
+  "dataset": "ton_iot",
+  "task": "binary",
+  "seed": 42,
+  "plan_version": 4,
+  "n_alerts": 200,
+  "n_classes": 1,
+  "n_rf_classes": 2,
+  "alert_source": "lightgbm predictions; random forest explains the same rows",
+  "order_alternated": [
+    true,
+    false,
+    true
+  ],
+  "lgbm": {
+    "n_trees": 300,
+    "mean_leaves": 63.0,
+    "inference_ms_per_sample": 0.021280255151486818,
+    "shap_all_classes_ms_per_alert": 2.2792921666647694,
+    "shap_all_sd_ms": 0.08501133419709438,
+    "shap_alerted_ms_per_alert": 2.2792921666647694,
+    "shap_alerted_sd_ms": 0.08501133419709438,
+    "class_mix": {
+      "0": 200
+    }
+  },
+  "rf": {
+    "n_trees": 200,
+    "mean_nodes_per_tree": 1041.36,
+    "inference_ms_per_sample": 0.007693594434860986,
+    "shap_all_classes_ms_per_alert": 66.68964266667899,
+    "shap_all_sd_ms": 4.135186440591974,
+    "shap_alerted_ms_per_alert": null,
+    "shap_alerted_note": "not measurable; trees are shared across classes"
+  },
+  "ratios": {
+    "rf_all_over_lgbm_all": 29.24137147035911,
+    "rf_all_over_lgbm_all_sd": 0.7148563659610865,
+    "rf_all_over_lgbm_alerted": 29.24137147035911,
+    "rf_all_over_lgbm_alerted_sd": 0.7148563659610865,
+    "rf_infer_over_lgbm_infer": 0.3615367569652212
+  },
+  "repeats": 3,
+  "warmup_rows": 10,
+  "measured_utc": "2026-12-10T12:14:35Z",
+  "machine": {
+    "platform": "Windows-10-10.0.26100-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "threads": 8,
+    "python": "3.11.9",
+    "shap": "0.51.0"
+  }
+}

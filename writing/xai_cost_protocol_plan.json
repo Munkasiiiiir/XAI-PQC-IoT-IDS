@@ -1,0 +1,30 @@
+{
+  "added_after_frozen_plan": true,
+  "alerts": 200,
+  "created_utc": "2026-12-10T06:13:31Z",
+  "frozen_plan": "writing/preanalysis.json",
+  "inference_protocol": "harness.timed_predict: warmup on 1000 rows, 5 repeats over the full test set",
+  "measurements": [
+    "inference_ms_per_sample",
+    "shap_all_classes_ms_per_alert",
+    "shap_predicted_class_ms_per_alert"
+  ],
+  "models": "saved LightGBM binaries per dataset/seed/task",
+  "outputs": "results/xai_cost_protocol/<dataset>/seed_<s>/<task>.json and results/xai_cost_protocol_summary.md",
+  "plan_sha256": "7d09a655c19ee3ab5d033f75761e3730ff8165f5c286198f06b186a9cafb532f",
+  "predicted_class_method": "Single-output slice of the same LightGBM ensemble: keep every K-th tree, set num_class=1 and num_tree_per_iteration=1. On a synthetic check the slice reproduced the full model's class-c SHAP values exactly (max abs difference 0.0).",
+  "reason": "A reviewer objected that the reported per-alert TreeSHAP cost is confounded: TreeSHAP returns one attribution per class, so timing shap_values() on a K-class booster prices K explanations per alert. The alert path needs only the predicted class.",
+  "repeats": 3,
+  "seeds": [
+    42,
+    123,
+    2024,
+    7,
+    13,
+    19,
+    2025,
+    2026
+  ],
+  "selective_reporting": "none; every dataset, seed and task is reported",
+  "warmup_rows": 10
+}

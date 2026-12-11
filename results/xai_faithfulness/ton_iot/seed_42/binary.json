@@ -13,6 +13,6 @@
     "dst_pkts",
     "duration"
   ],
-  "occlusion_mean_probability_drop": 0.000439,
+  "occlusion_mean_probability_drop": 0.000402,
   "occlusion_flip_rate": 0.0
 }

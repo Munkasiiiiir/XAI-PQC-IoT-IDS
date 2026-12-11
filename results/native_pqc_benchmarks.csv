@@ -1,0 +1,7 @@
+backend,library,version,family,algorithm,public_key_bytes,secret_key_bytes,ciphertext_bytes,signature_bytes,keygen_mean_ms,keygen_sd_ms,op_name,op_mean_ms,op_sd_ms,op_median_ms,op_p95_ms,op_min_ms,op_max_ms,op2_name,op2_mean_ms,op2_sd_ms,op2_median_ms,op2_p95_ms,op2_min_ms,op2_max_ms,iters,warmup
+native,OpenSSL libcrypto,3.5.5,ML-DSA,ML-DSA-44,1312,2560,,2420,0.2015,0.0236,sign,1.0456,0.6705,0.8204,2.3782,0.3717,4.8738,verify,0.2038,0.0357,0.197,0.2416,0.1607,0.4381,500,30
+native,OpenSSL libcrypto,3.5.5,ML-DSA,ML-DSA-65,1952,4032,,3309,0.321,0.0425,sign,1.6457,1.1201,1.3472,3.7898,0.5451,8.205,verify,0.3014,0.0247,0.2964,0.337,0.244,0.5268,500,30
+native,OpenSSL libcrypto,3.5.5,ML-DSA,ML-DSA-87,2592,4896,,4627,0.4537,0.0426,sign,1.9884,1.1181,1.6531,4.2246,0.8142,8.1417,verify,0.5571,0.1009,0.5329,0.7447,0.4395,1.1422,500,30
+native,OpenSSL libcrypto,3.5.5,ML-KEM,ML-KEM-512,800,1632,768,,0.0611,0.023,encaps,0.0801,0.0274,0.0706,0.154,0.0663,0.2445,decaps,0.0577,0.0117,0.055,0.0734,0.0508,0.1666,500,30
+native,OpenSSL libcrypto,3.5.5,ML-KEM,ML-KEM-768,1184,2400,1088,,0.084,0.0195,encaps,0.0894,0.0117,0.0867,0.1066,0.0774,0.1738,decaps,0.0701,0.0068,0.0681,0.0807,0.0627,0.1441,500,30
+native,OpenSSL libcrypto,3.5.5,ML-KEM,ML-KEM-1024,1568,3168,1568,,0.1246,0.0313,encaps,0.1327,0.0747,0.1184,0.2006,0.102,1.615,decaps,0.087,0.0071,0.0863,0.0956,0.0828,0.1646,500,30

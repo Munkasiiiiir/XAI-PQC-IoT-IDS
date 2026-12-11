@@ -1,0 +1,15 @@
+{
+  "added_after_frozen_plan": true,
+  "alerts": 200,
+  "created_utc": "2026-12-10T08:03:26Z",
+  "explainer": "shap.TreeExplainer(model, feature_perturbation='tree_path_dependent')",
+  "frozen_plan": "writing/preanalysis.json",
+  "model": "harness.build_model('rf', task, 42): 200 trees (binary) / 250 trees (multi-class), unlimited depth, balanced_subsample, eight threads",
+  "outputs": "results/rf_explainer_cost/<dataset>_<task>.json and results/rf_explainer_cost_summary.md",
+  "plan_sha256": "5bdb3b1e8b6a26c46001136b29303530c7922d3341a283a76cac0e75388dd344",
+  "reason": "The explanation-cost comparison had no Random-Forest point. A reviewer objected that the cheaper-explainer argument for LightGBM could not be checked against the comparator.",
+  "repeats": 3,
+  "seed": 42,
+  "single_class": "not measurable by slicing; Random-Forest trees are shared across classes",
+  "warmup_rows": 10
+}

@@ -1,0 +1,51 @@
+{
+  "dataset": "unsw_nb15",
+  "seed": 42,
+  "task": "multiclass",
+  "n_alerts": 200,
+  "n_classes": 10,
+  "n_trees_total": 4000,
+  "n_trees_per_output": 400,
+  "mean_leaves": 62.7995,
+  "class_mix": {
+    "0": 9,
+    "1": 24,
+    "2": 18,
+    "3": 40,
+    "4": 34,
+    "5": 59,
+    "7": 11,
+    "8": 5
+  },
+  "inference_ms_per_sample": 0.2832306851654353,
+  "inference_sd_seconds": 1.0282827821986764,
+  "shap_all_classes_ms_per_alert": 77.88397749999906,
+  "shap_all_sd_seconds": 1.8699223762676225,
+  "shap_predicted_class_ms_per_alert": 6.2187314249922565,
+  "shap_per_class_ms": [
+    6.6153226666695755,
+    8.192445499989844,
+    7.574070333321288,
+    5.926235166649954,
+    5.687483333325266,
+    5.790542499998992,
+    8.870125333342003,
+    4.900388833326967,
+    5.057259666658259,
+    5.354565999999371
+  ],
+  "ratio_all_to_inference": 274.98424986864313,
+  "ratio_predicted_to_inference": 21.956418392166405,
+  "all_ms_over_k": 7.788397749999906,
+  "repeats": 3,
+  "warmup_rows": 10,
+  "measured_utc": "2026-12-10T06:54:45Z",
+  "machine": {
+    "platform": "Windows-10-10.0.26100-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "threads": 8,
+    "python": "3.11.9",
+    "shap": "0.51.0",
+    "lightgbm": "4.7.0"
+  }
+}

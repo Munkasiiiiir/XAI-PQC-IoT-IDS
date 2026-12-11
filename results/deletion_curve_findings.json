@@ -1,0 +1,140 @@
+{
+  "ton_iot": {
+    "binary": {
+      "local_auc_drop": {
+        "mean": 0.006478,
+        "sd": 0.003232
+      },
+      "random_auc_drop": {
+        "mean": 0.010439,
+        "sd": 0.002411
+      },
+      "gap": {
+        "mean": -0.003961,
+        "sd": 0.00374
+      },
+      "local_drop_at_10": {
+        "mean": 0.001496,
+        "sd": 0.00436
+      },
+      "random_drop_at_10": {
+        "mean": 0.014922,
+        "sd": 0.004685
+      }
+    },
+    "multiclass": {
+      "local_auc_drop": {
+        "mean": 0.83944,
+        "sd": 0.017263
+      },
+      "random_auc_drop": {
+        "mean": 0.46694,
+        "sd": 0.021674
+      },
+      "gap": {
+        "mean": 0.372499,
+        "sd": 0.018463
+      },
+      "local_drop_at_10": {
+        "mean": 0.875706,
+        "sd": 0.02289
+      },
+      "random_drop_at_10": {
+        "mean": 0.327379,
+        "sd": 0.032527
+      }
+    }
+  },
+  "unsw_nb15": {
+    "binary": {
+      "local_auc_drop": {
+        "mean": 0.210604,
+        "sd": 0.021058
+      },
+      "random_auc_drop": {
+        "mean": 0.056773,
+        "sd": 0.005644
+      },
+      "gap": {
+        "mean": 0.15383,
+        "sd": 0.018036
+      },
+      "local_drop_at_10": {
+        "mean": 0.184013,
+        "sd": 0.016005
+      },
+      "random_drop_at_10": {
+        "mean": 0.024323,
+        "sd": 0.007006
+      }
+    },
+    "multiclass": {
+      "local_auc_drop": {
+        "mean": 0.611852,
+        "sd": 0.015915
+      },
+      "random_auc_drop": {
+        "mean": 0.295366,
+        "sd": 0.015981
+      },
+      "gap": {
+        "mean": 0.316486,
+        "sd": 0.017868
+      },
+      "local_drop_at_10": {
+        "mean": 0.654955,
+        "sd": 0.019152
+      },
+      "random_drop_at_10": {
+        "mean": 0.200824,
+        "sd": 0.01565
+      }
+    }
+  },
+  "edge_iiot": {
+    "binary": {
+      "local_auc_drop": {
+        "mean": 0.488091,
+        "sd": 0.076971
+      },
+      "random_auc_drop": {
+        "mean": 0.091433,
+        "sd": 0.014524
+      },
+      "gap": {
+        "mean": 0.396658,
+        "sd": 0.065152
+      },
+      "local_drop_at_10": {
+        "mean": 0.527119,
+        "sd": 0.071228
+      },
+      "random_drop_at_10": {
+        "mean": 0.031918,
+        "sd": 0.007386
+      }
+    },
+    "multiclass": {
+      "local_auc_drop": {
+        "mean": 0.778824,
+        "sd": 0.019144
+      },
+      "random_auc_drop": {
+        "mean": 0.344391,
+        "sd": 0.015177
+      },
+      "gap": {
+        "mean": 0.434433,
+        "sd": 0.019797
+      },
+      "local_drop_at_10": {
+        "mean": 0.812857,
+        "sd": 0.020593
+      },
+      "random_drop_at_10": {
+        "mean": 0.246003,
+        "sd": 0.019465
+      }
+    }
+  }
+}
