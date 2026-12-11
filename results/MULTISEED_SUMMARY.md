@@ -1,10 +1,13 @@
 # Multi-seed findings
 
-n=8 seeds: mean +/- sd (min-max). Cross-dataset macro-F1 is descriptive, not a head-to-head test.
+n=8 seeds `{7, 13, 19, 42, 123, 2024, 2025, 2026}`: mean ± sd.  
+Cross-dataset macro-F1 is descriptive, not a head-to-head test.  
+Ledger: `results/runs.csv`. Extension record: `writing/preanalysis_extension.json`.  
+PQC (host PC, not re-run): ML-KEM-512 < 0.1 ms/op; ML-DSA-44 sign ≈ 6.9 ms.
 
 ## edge_iiot
 
-Seeds: 7, 13, 19, 42, 123, 2024, 2025, 2026
+Seeds: 7, 13, 19, 42, 123, 2024, 2025, 2026 · 156,986 rows after dedupe · 42 features · 15 classes
 
 | task/model | macro-F1 (mean±sd) | F1 | size MB | infer ms | SHAP ms/alert |
 |---|---|---|---|---|---|
@@ -15,7 +18,7 @@ Seeds: 7, 13, 19, 42, 123, 2024, 2025, 2026
 
 ## ton_iot
 
-Seeds: 7, 13, 19, 42, 123, 2024, 2025, 2026
+Seeds: 7, 13, 19, 42, 123, 2024, 2025, 2026 · 190,474 rows after dedupe · 30 features · 10 classes
 
 | task/model | macro-F1 (mean±sd) | F1 | size MB | infer ms | SHAP ms/alert |
 |---|---|---|---|---|---|
@@ -26,7 +29,7 @@ Seeds: 7, 13, 19, 42, 123, 2024, 2025, 2026
 
 ## unsw_nb15
 
-Seeds: 7, 13, 19, 42, 123, 2024, 2025, 2026
+Seeds: 7, 13, 19, 42, 123, 2024, 2025, 2026 · 257,673 rows after dedupe · 42 features · 10 classes
 
 | task/model | macro-F1 (mean±sd) | F1 | size MB | infer ms | SHAP ms/alert |
 |---|---|---|---|---|---|
@@ -34,3 +37,12 @@ Seeds: 7, 13, 19, 42, 123, 2024, 2025, 2026
 | binary/RandomForest | 0.9468±0.0011 | 0.9615±0.0008 | 276.3 | 0.0152 | n/a |
 | multiclass/LightGBM | 0.5927±0.0077 | 0.5927±0.0077 | 26.4 | 0.2420 | 44.45±4.17 |
 | multiclass/RandomForest | 0.5847±0.0091 | 0.5847±0.0091 | 1110.4 | 0.0317 | n/a |
+
+## Read-out notes
+
+- **H1:** Multi-class LightGBM ≈ RF everywhere; binary RF ahead on Edge (and slightly on UNSW).
+- **H2:** Holds — multi-class LightGBM ~25–36 MB vs RF ~162–1110 MB (RF binaries not kept in git).
+- **H3:** Multi-class SHAP ≫ binary, but not purely class-count driven (Edge 15 cls can be cheaper than UNSW 10).
+- **H4:** Holds — ML-DSA-44 sign (~6.9 ms) dominates ML-KEM and IDS inference on this host.
+- UNSW multi-class macro-F1 is rare-class sensitive; report per-class metrics in the paper.
+- Eight-seed variance is tighter than the earlier three-seed estimates.
