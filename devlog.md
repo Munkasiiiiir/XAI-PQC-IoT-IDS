@@ -10,6 +10,10 @@ UNSW-NB15 and Edge-IIoTset were not in the repo. Their official download endpoin
 
 Numbers are in `results/runs.csv` and `results/*/findings.json`. Model binaries and raw CSVs stay outside git. Next step is the Results section from those findings, plus a decision on whether to keep the roughly 1 GB multiclass random-forest artifacts.
 
+## 24 Nov 2026 (docs sync)
+
+Updated human-facing docs to the multi-seed numbers so they no longer quote the old single-seed ToN-only snapshot (e.g. multi SHAP ~15.3 ms → **28.69±3.29** ms on ToN; binary SHAP ~2.0 → **3.35±0.44** ms). Touched `README.md`, `RESEARCH_PIPELINE.md`, `docs/Paper_Outline_Draft.md`, `results/joint_results_snapshot.txt`, `results/ids_summary.txt`, `results/ids_metrics.csv`, `results/xai_overhead.csv`, and `results/MULTISEED_SUMMARY.md`. Regenerated aggregate IDS/XAI CSVs from `findings_all.json`.
+
 ## 25 Nov 2026
 
 Kept eight seeds per dataset (42, 123, 2024, 7, 13, 19, 2025, 2026). The five new seeds came after reading the three-seed results, so they are logged in writing/preanalysis_extension.json with a separate hash. The frozen plan is unchanged and every run is reported.
