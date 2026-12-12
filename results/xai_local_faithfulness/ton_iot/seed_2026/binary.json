@@ -5,21 +5,21 @@
   "n_alerts": 200,
   "k_occlusion": 5,
   "local": {
-    "mean_probability_drop": 0.035496,
-    "mean_absolute_change": 0.036444,
-    "median_probability_drop": 0.000497,
+    "mean_probability_drop": 0.004447,
+    "mean_absolute_change": 0.00448,
+    "median_probability_drop": 0.000479,
     "flip_rate": 0.0
   },
   "random": {
-    "mean_probability_drop": 0.008557,
-    "mean_absolute_change": 0.008605,
-    "median_probability_drop": 1e-06,
-    "flip_rate": 0.005
+    "mean_probability_drop": 0.005477,
+    "mean_absolute_change": 0.005522,
+    "median_probability_drop": 4e-06,
+    "flip_rate": 0.0
   },
   "global": {
-    "mean_probability_drop": 0.001111,
-    "mean_absolute_change": 0.001935,
-    "median_probability_drop": 0.000355,
+    "mean_probability_drop": 0.000746,
+    "mean_absolute_change": 0.000771,
+    "median_probability_drop": 0.000287,
     "flip_rate": 0.0
   },
   "global_top_features": [
@@ -31,14 +31,14 @@
   ],
   "local_top_feature_counts": {
     "proto": 200,
-    "src_pkts": 187,
-    "dst_pkts": 145,
-    "duration": 119,
-    "conn_state": 110,
-    "src_ip_bytes": 104,
-    "dst_ip_bytes": 45,
-    "dst_bytes": 42,
-    "dns_qtype": 19,
-    "service": 13
+    "src_pkts": 192,
+    "dst_pkts": 161,
+    "duration": 123,
+    "src_ip_bytes": 110,
+    "conn_state": 87,
+    "dst_bytes": 45,
+    "dst_ip_bytes": 39,
+    "src_bytes": 19,
+    "dns_qtype": 10
   }
 }

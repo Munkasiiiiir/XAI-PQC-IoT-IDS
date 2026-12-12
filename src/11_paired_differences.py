@@ -72,7 +72,7 @@ def main() -> None:
         "",
         "Eight paired seeds per dataset/task. Diff = LightGBM - Random Forest on the same seed.",
         "",
-        "| Dataset | Task | Metric | Mean diff | SD diff | 95% CI | LGBM wins |",
+        "| Dataset | Task | Metric | Mean diff | SD diff | Split interval | LGBM wins |",
         "|---|---|---|---:|---:|---|---:|",
     ]
     for _, r in df.iterrows():
@@ -83,9 +83,9 @@ def main() -> None:
         )
     lines += [
         "",
-        "Reading: interval including zero means the eight seeds do not separate the models "
-        "on that metric. Multi-class differences are small positive on all three datasets; "
-        "binary differences favour Random Forest on UNSW-NB15 and Edge-IIoTset.",
+        "Reading: the interval is split-to-split variability on one shared dataset, not a "
+        "population confidence interval; the eight resamples are not independent. A sign count "
+        "of 8/8 or 0/8 means the ordering held on every seed.",
         "",
     ]
     (ROOT / "results" / "paired_differences.md").write_text("\n".join(lines), encoding="utf-8")

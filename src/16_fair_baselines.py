@@ -3,14 +3,15 @@
 
 Adds pruned Random Forest, ExtraTrees and XGBoost under the same eight-seed
 protocol. Hyperparameters are fixed here, not tuned on test outcomes.
-Serialized model size is measured with joblib and the file is deleted before
-the next fit; binaries are not retained.
+Serialized model size is measured with joblib in memory and only the byte
+count is kept; binaries are not retained.
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import sys
@@ -96,14 +97,15 @@ def build_model(name: str, task: str, seed: int, y_train):
 
 
 def measure_size_bytes(model) -> int:
-    fd, name = tempfile.mkstemp(prefix="fair_", suffix=".joblib")
-    os.close(fd)
-    Path(name).unlink(missing_ok=True)
-    try:
-        joblib.dump(model, name)
-        return Path(name).stat().st_size
-    finally:
-        Path(name).unlink(missing_ok=True)
+    """Serialized size in bytes, measured in memory.
+
+    A disk temp file needs as much free space as the model itself (an
+    unconstrained multi-class forest exceeds 1 GB), which failed on a nearly
+    full disk; a BytesIO buffer gives the same joblib byte count from RAM.
+    """
+    buf = io.BytesIO()
+    joblib.dump(model, buf)
+    return buf.getbuffer().nbytes
 
 
 def fit_eval(model, X_train, y_train, X_test, y_test, binary: bool) -> dict:

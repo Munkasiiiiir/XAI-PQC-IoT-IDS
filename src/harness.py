@@ -28,7 +28,6 @@ from sklearn.metrics import (
     recall_score,
     roc_auc_score,
 )
-from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder, OrdinalEncoder
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,6 +101,7 @@ def canonical_config(adapter, seed: int) -> dict:
         "dataset": adapter.NAME,
         "seed": seed,
         "test_size": TEST_SIZE,
+        "split_mode": "grouped_feature_hash",
         "threads": THREADS,
         "n_alerts": N_ALERTS,
         "lgbm_common": LGBM_COMMON,
@@ -113,6 +113,62 @@ def canonical_config(adapter, seed: int) -> dict:
 
 
 # ---------------------------------------------------------------- data
+def feature_group_keys(X: pd.DataFrame) -> pd.Series:
+    """Stable per-row key over the leakage-filtered feature values.
+
+    Rows with the same key are the same feature vector and must not straddle
+    the split. NaNs are kept distinct from real values but equal to each other.
+    """
+    norm = X.copy()
+    for c in norm.columns:
+        if pd.api.types.is_numeric_dtype(norm[c]):
+            norm[c] = norm[c].round(10).astype("Float64")
+        else:
+            norm[c] = norm[c].where(norm[c].notna(), "\x00NA").astype(str)
+    return pd.util.hash_pandas_object(norm, index=False).astype("uint64").astype(str)
+
+
+def grouped_folds(y_multi, keys, seed: int, n_splits: int = 5) -> tuple:
+    """Greedy class-balanced assignment of whole groups to K folds.
+
+    Every row of a group (one feature-vector hash) goes to the same fold, so a
+    test row can never share a feature vector with a training row. Groups are
+    visited largest first and placed in the fold that currently holds the fewest
+    rows of that group's majority class, which balances class mass across folds
+    without looking at any label-performance signal.
+    """
+    codes, classes = pd.factorize(pd.Series(y_multi), sort=False)
+    gcodes, guniq = pd.factorize(pd.Series(keys), sort=False)
+    n = len(codes)
+    ng = len(guniq)
+    nc = len(classes)
+    sizes = np.bincount(gcodes, minlength=ng).astype(np.int64)
+    per_group_class = np.bincount(
+        gcodes * nc + codes, minlength=ng * nc
+    ).reshape(ng, nc).astype(np.int64)
+    gcls = per_group_class.argmax(axis=1)
+    rng = np.random.default_rng(seed)
+    perm = rng.permutation(ng)
+    order = perm[np.argsort(-sizes[perm], kind="stable")]
+
+    fold_rows = np.zeros((n_splits, nc), dtype=np.int64)
+    fold_tot = np.zeros(n_splits, dtype=np.int64)
+    gf = np.full(ng, -1, dtype=np.int64)
+    for gi in order:
+        c = int(gcls[gi])
+        f = int(np.lexsort((fold_tot, fold_rows[:, c]))[0])
+        gf[gi] = f
+        fold_rows[f, c] += int(sizes[gi])
+        fold_tot[f] += int(sizes[gi])
+
+    fracs = fold_tot / max(1, n)
+    test_fold = int(np.argmin(np.abs(fracs - TEST_SIZE)))
+    gf_row = gf[gcodes]
+    te_idx = np.where(gf_row == test_fold)[0]
+    tr_idx = np.where(gf_row != test_fold)[0]
+    return tr_idx, te_idx, test_fold, float(fracs[test_fold]), ng
+
+
 def prepare_split(adapter, seed: int) -> dict:
     df = adapter.build_frame()
     # The adapter dedupes RAW rows (placeholders intact) before cleaning and
@@ -137,12 +193,24 @@ def prepare_split(adapter, seed: int) -> dict:
             if non_null and int(conv.notna().sum()) >= 0.9 * non_null:
                 X[c] = conv
 
-    Xtr, Xte, ybtr, ybte, ymtr, ymte = train_test_split(
-        X, y_bin, y_multi,
-        test_size=TEST_SIZE, random_state=seed, stratify=y_multi,
+    # Group-aware split (reviewer blocker 6). Identical leakage-filtered
+    # feature vectors form one group, so a test row can never share a feature
+    # vector with a training row. Folds are class-balanced on the multi-class
+    # label; the fold closest to the 20% target is the test set.
+    keys = feature_group_keys(X)
+    tr_idx, te_idx, test_fold, test_frac, n_groups = grouped_folds(
+        y_multi, keys, seed
     )
-    Xtr = Xtr.copy()
-    Xte = Xte.copy()
+    Xtr = X.iloc[tr_idx].copy()
+    Xte = X.iloc[te_idx].copy()
+    ybtr = y_bin[tr_idx]
+    ybte = y_bin[te_idx]
+    ymtr = y_multi.iloc[tr_idx].reset_index(drop=True)
+    ymte = y_multi.iloc[te_idx].reset_index(drop=True)
+    train_keys = set(keys.iloc[tr_idx].to_numpy())
+    test_keys = keys.iloc[te_idx].to_numpy()
+    twin_rows = int(sum(k in train_keys for k in test_keys))
+    twin_fraction = twin_rows / len(test_keys) if len(test_keys) else 0.0
 
     num_cols = [c for c in Xtr.columns if pd.api.types.is_numeric_dtype(Xtr[c])]
     cat_cols = [c for c in Xtr.columns if c not in num_cols]
@@ -176,6 +244,12 @@ def prepare_split(adapter, seed: int) -> dict:
         "num_cols": num_cols,
         "n_train": int(len(Xtr)),
         "n_test": int(len(Xte)),
+        "split_mode": "grouped_feature_hash",
+        "n_groups": n_groups,
+        "test_fold": test_fold,
+        "realized_test_fraction": round(test_frac, 6),
+        "test_train_twin_rows": twin_rows,
+        "test_train_twin_fraction": round(twin_fraction, 8),
         "raw_rows": raw_rows,
         "dedup_rows": dedup_rows,
         "encoder": encoder,
@@ -242,21 +316,33 @@ def ensure_occlusion_revision_plan() -> Path:
 
 
 def leakage_sentinel(data: dict, top_n: int = 10) -> list[dict]:
-    """Flag numeric features whose single-feature AUC vs binary label is ~1."""
+    """Flag any feature whose single-feature AUC vs binary label is ~1.
+
+    Runs over every feature, not only numeric ones: categoricals arrive here
+    already ordinal-encoded, so a categorical leak is caught too. A duplicate
+    probe is prepended when test rows still share a feature vector with train.
+    """
     y = np.asarray(data["y_bin_train"])
     X = data["X_train"]
     flags = []
-    for c in data["num_cols"]:
-        col = X[c].to_numpy()
-        if np.nanstd(col) == 0:
+    for c in X.columns:
+        col = pd.to_numeric(X[c], errors="coerce").to_numpy(dtype=float)
+        m = np.isfinite(col)
+        if m.sum() < 10 or np.nanstd(col[m]) == 0:
             continue
         try:
-            auc = float(roc_auc_score(y, col))
+            auc = float(roc_auc_score(y[m], col[m]))
         except Exception:
             continue
-        if auc > 0.995 or auc < 0.005:
-            flags.append({"feature": c, "auc_vs_binary": round(auc, 4)})
-    flags.sort(key=lambda d: abs(d["auc_vs_binary"] - 0.5), reverse=True)
+        sep = max(auc, 1.0 - auc)
+        if sep > 0.995:
+            flags.append({"feature": str(c), "auc_vs_binary": round(auc, 4),
+                          "separation": round(sep, 4)})
+    flags.sort(key=lambda d: d["separation"], reverse=True)
+    twin = float(data.get("test_train_twin_fraction", 0.0))
+    if twin > 0.005:
+        flags.insert(0, {"feature": "[test/train duplicate probe]",
+                         "auc_vs_binary": round(twin, 4), "separation": round(twin, 4)})
     return flags[:top_n]
 
 

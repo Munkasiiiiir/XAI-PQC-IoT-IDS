@@ -1,0 +1,460 @@
+{
+  "seeds": [
+    42,
+    123,
+    2024
+  ],
+  "leaves": [
+    31,
+    63,
+    127
+  ],
+  "rows": [
+    {
+      "dataset": "ton_iot",
+      "seed": 42,
+      "task": "binary",
+      "num_leaves": 31,
+      "score": 0.997891
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 42,
+      "task": "binary",
+      "num_leaves": 63,
+      "score": 0.998128
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 42,
+      "task": "binary",
+      "num_leaves": 127,
+      "score": 0.998145
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 42,
+      "task": "multiclass",
+      "num_leaves": 31,
+      "score": 0.819536
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 42,
+      "task": "multiclass",
+      "num_leaves": 63,
+      "score": 0.818052
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 42,
+      "task": "multiclass",
+      "num_leaves": 127,
+      "score": 0.819456
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 123,
+      "task": "binary",
+      "num_leaves": 31,
+      "score": 0.99696
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 123,
+      "task": "binary",
+      "num_leaves": 63,
+      "score": 0.997062
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 123,
+      "task": "binary",
+      "num_leaves": 127,
+      "score": 0.99752
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 123,
+      "task": "multiclass",
+      "num_leaves": 31,
+      "score": 0.81996
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 123,
+      "task": "multiclass",
+      "num_leaves": 63,
+      "score": 0.820202
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 123,
+      "task": "multiclass",
+      "num_leaves": 127,
+      "score": 0.819729
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 2024,
+      "task": "binary",
+      "num_leaves": 31,
+      "score": 0.997519
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 2024,
+      "task": "binary",
+      "num_leaves": 63,
+      "score": 0.997755
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 2024,
+      "task": "binary",
+      "num_leaves": 127,
+      "score": 0.997772
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 2024,
+      "task": "multiclass",
+      "num_leaves": 31,
+      "score": 0.817695
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 2024,
+      "task": "multiclass",
+      "num_leaves": 63,
+      "score": 0.818527
+    },
+    {
+      "dataset": "ton_iot",
+      "seed": 2024,
+      "task": "multiclass",
+      "num_leaves": 127,
+      "score": 0.818491
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 42,
+      "task": "binary",
+      "num_leaves": 31,
+      "score": 0.95359
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 42,
+      "task": "binary",
+      "num_leaves": 63,
+      "score": 0.95598
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 42,
+      "task": "binary",
+      "num_leaves": 127,
+      "score": 0.957213
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 42,
+      "task": "multiclass",
+      "num_leaves": 31,
+      "score": 0.627299
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 42,
+      "task": "multiclass",
+      "num_leaves": 63,
+      "score": 0.631043
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 42,
+      "task": "multiclass",
+      "num_leaves": 127,
+      "score": 0.633882
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 123,
+      "task": "binary",
+      "num_leaves": 31,
+      "score": 0.953742
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 123,
+      "task": "binary",
+      "num_leaves": 63,
+      "score": 0.955944
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 123,
+      "task": "binary",
+      "num_leaves": 127,
+      "score": 0.957534
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 123,
+      "task": "multiclass",
+      "num_leaves": 31,
+      "score": 0.614034
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 123,
+      "task": "multiclass",
+      "num_leaves": 63,
+      "score": 0.62845
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 123,
+      "task": "multiclass",
+      "num_leaves": 127,
+      "score": 0.627774
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 2024,
+      "task": "binary",
+      "num_leaves": 31,
+      "score": 0.953036
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 2024,
+      "task": "binary",
+      "num_leaves": 63,
+      "score": 0.955531
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 2024,
+      "task": "binary",
+      "num_leaves": 127,
+      "score": 0.957323
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 2024,
+      "task": "multiclass",
+      "num_leaves": 31,
+      "score": 0.621467
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 2024,
+      "task": "multiclass",
+      "num_leaves": 63,
+      "score": 0.615713
+    },
+    {
+      "dataset": "unsw_nb15",
+      "seed": 2024,
+      "task": "multiclass",
+      "num_leaves": 127,
+      "score": 0.62245
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 42,
+      "task": "binary",
+      "num_leaves": 31,
+      "score": 0.97018
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 42,
+      "task": "binary",
+      "num_leaves": 63,
+      "score": 0.968186
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 42,
+      "task": "binary",
+      "num_leaves": 127,
+      "score": 0.969442
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 42,
+      "task": "multiclass",
+      "num_leaves": 31,
+      "score": 0.850945
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 42,
+      "task": "multiclass",
+      "num_leaves": 63,
+      "score": 0.846906
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 42,
+      "task": "multiclass",
+      "num_leaves": 127,
+      "score": 0.845239
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 123,
+      "task": "binary",
+      "num_leaves": 31,
+      "score": 0.969649
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 123,
+      "task": "binary",
+      "num_leaves": 63,
+      "score": 0.969597
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 123,
+      "task": "binary",
+      "num_leaves": 127,
+      "score": 0.970198
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 123,
+      "task": "multiclass",
+      "num_leaves": 31,
+      "score": 0.853144
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 123,
+      "task": "multiclass",
+      "num_leaves": 63,
+      "score": 0.848407
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 123,
+      "task": "multiclass",
+      "num_leaves": 127,
+      "score": 0.846112
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 2024,
+      "task": "binary",
+      "num_leaves": 31,
+      "score": 0.970523
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 2024,
+      "task": "binary",
+      "num_leaves": 63,
+      "score": 0.970608
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 2024,
+      "task": "binary",
+      "num_leaves": 127,
+      "score": 0.971227
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 2024,
+      "task": "multiclass",
+      "num_leaves": 31,
+      "score": 0.854402
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 2024,
+      "task": "multiclass",
+      "num_leaves": 63,
+      "score": 0.848658
+    },
+    {
+      "dataset": "edge_iiot",
+      "seed": 2024,
+      "task": "multiclass",
+      "num_leaves": 127,
+      "score": 0.847573
+    }
+  ],
+  "summary": [
+    {
+      "dataset": "ton_iot",
+      "task": "binary",
+      "mean_f1_by_leaves": {
+        "31": 0.997457,
+        "63": 0.997648,
+        "127": 0.997812
+      },
+      "max_abs_delta_vs_63": 0.000192,
+      "spread": 0.000356
+    },
+    {
+      "dataset": "ton_iot",
+      "task": "multiclass",
+      "mean_f1_by_leaves": {
+        "31": 0.819064,
+        "63": 0.818927,
+        "127": 0.819225
+      },
+      "max_abs_delta_vs_63": 0.000298,
+      "spread": 0.000298
+    },
+    {
+      "dataset": "unsw_nb15",
+      "task": "binary",
+      "mean_f1_by_leaves": {
+        "31": 0.953456,
+        "63": 0.955818,
+        "127": 0.957357
+      },
+      "max_abs_delta_vs_63": 0.002362,
+      "spread": 0.003901
+    },
+    {
+      "dataset": "unsw_nb15",
+      "task": "multiclass",
+      "mean_f1_by_leaves": {
+        "31": 0.620933,
+        "63": 0.625069,
+        "127": 0.628035
+      },
+      "max_abs_delta_vs_63": 0.004135,
+      "spread": 0.007102
+    },
+    {
+      "dataset": "edge_iiot",
+      "task": "binary",
+      "mean_f1_by_leaves": {
+        "31": 0.970117,
+        "63": 0.969464,
+        "127": 0.970289
+      },
+      "max_abs_delta_vs_63": 0.000825,
+      "spread": 0.000825
+    },
+    {
+      "dataset": "edge_iiot",
+      "task": "multiclass",
+      "mean_f1_by_leaves": {
+        "31": 0.85283,
+        "63": 0.84799,
+        "127": 0.846308
+      },
+      "max_abs_delta_vs_63": 0.00484,
+      "spread": 0.006522
+    }
+  ]
+}

@@ -4,31 +4,31 @@ TreeSHAP returns one attribution per class. The all-class column is what a singl
 
 | Dataset / task | K | Inference (ms) | SHAP all classes (ms) | SHAP predicted (ms) | x inference (all) | x inference (pred) |
 |---|---:|---:|---:|---:|---:|---:|
-| edge_iiot / binary | 1 | 0.0145 | 2.87 +/- 1.18 | 2.87 +/- 1.18 | 194.4 | 194.4 |
-| edge_iiot / multiclass | 15 | 0.4133 | 38.00 +/- 16.67 | 2.18 +/- 0.36 | 92.4 | 5.3 |
-| ton_iot / binary | 1 | 0.0249 | 3.56 +/- 0.44 | 3.56 +/- 0.44 | 146.7 | 146.7 |
-| ton_iot / multiclass | 10 | 0.3228 | 30.18 +/- 3.13 | 2.81 +/- 0.34 | 95.5 | 8.8 |
-| unsw_nb15 / binary | 1 | 0.0148 | 4.67 +/- 1.42 | 4.67 +/- 1.42 | 312.5 | 312.5 |
-| unsw_nb15 / multiclass | 10 | 0.2412 | 49.91 +/- 12.13 | 4.74 +/- 0.75 | 205.1 | 19.6 |
+| edge_iiot / binary | 1 | 0.0126 | 2.15 +/- 0.15 | 2.15 +/- 0.15 | 172.1 | 172.1 |
+| edge_iiot / multiclass | 15 | 0.3575 | 27.49 +/- 2.29 | 1.87 +/- 0.13 | 77.4 | 5.3 |
+| ton_iot / binary | 1 | 0.0264 | 4.68 +/- 1.46 | 4.68 +/- 1.46 | 181.7 | 181.7 |
+| ton_iot / multiclass | 10 | 0.4710 | 38.11 +/- 7.60 | 2.98 +/- 0.24 | 83.5 | 6.6 |
+| unsw_nb15 / binary | 1 | 0.0154 | 4.78 +/- 0.77 | 4.78 +/- 0.77 | 313.9 | 313.9 |
+| unsw_nb15 / multiclass | 10 | 0.3462 | 54.50 +/- 13.22 | 5.05 +/- 1.07 | 166.9 | 15.6 |
 
 ## Alert-rate budget (single thread)
 
 | Dataset / task | max alerts/s (all) | max alerts/s (pred) | CPU fraction at 10 alerts/s (all) | at 10 alerts/s (pred) |
 |---|---:|---:|---:|---:|
-| edge_iiot / binary | 348.1 | 348.1 | 0.03 | 0.03 |
-| edge_iiot / multiclass | 26.3 | 459.5 | 0.38 | 0.02 |
-| ton_iot / binary | 281.2 | 281.2 | 0.04 | 0.04 |
-| ton_iot / multiclass | 33.1 | 355.8 | 0.30 | 0.03 |
-| unsw_nb15 / binary | 214.1 | 214.1 | 0.05 | 0.05 |
-| unsw_nb15 / multiclass | 20.0 | 211.1 | 0.50 | 0.05 |
+| edge_iiot / binary | 465.8 | 465.8 | 0.02 | 0.02 |
+| edge_iiot / multiclass | 36.4 | 533.5 | 0.27 | 0.02 |
+| ton_iot / binary | 213.7 | 213.7 | 0.05 | 0.05 |
+| ton_iot / multiclass | 26.2 | 335.4 | 0.38 | 0.03 |
+| unsw_nb15 / binary | 209.1 | 209.1 | 0.05 | 0.05 |
+| unsw_nb15 / multiclass | 18.4 | 198.2 | 0.54 | 0.05 |
 
 ## Per-seed spread (predicted class)
 
 | Dataset / task | median | min | max |
 |---|---:|---:|---:|
-| edge_iiot / binary | 2.50 | 2.01 | 5.63 |
-| edge_iiot / multiclass | 2.07 | 1.86 | 2.93 |
-| ton_iot / binary | 3.53 | 3.07 | 4.29 |
-| ton_iot / multiclass | 2.79 | 2.39 | 3.28 |
-| unsw_nb15 / binary | 4.12 | 3.65 | 7.89 |
-| unsw_nb15 / multiclass | 4.61 | 3.85 | 6.22 |
+| edge_iiot / binary | 2.15 | 1.99 | 2.42 |
+| edge_iiot / multiclass | 1.84 | 1.74 | 2.12 |
+| ton_iot / binary | 4.60 | 3.38 | 7.97 |
+| ton_iot / multiclass | 2.90 | 2.67 | 3.40 |
+| unsw_nb15 / binary | 4.83 | 3.60 | 5.89 |
+| unsw_nb15 / multiclass | 4.79 | 3.82 | 6.70 |

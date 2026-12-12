@@ -1,0 +1,29 @@
+{
+  "added_after_frozen_plan": true,
+  "checks": [
+    "post_drop_duplicate_groups",
+    "duplicate_label_conflicts",
+    "per_seed_test_train_straddle",
+    "expanded_numeric_and_categorical_sentinel"
+  ],
+  "created_utc": "2026-12-11T00:00:00Z",
+  "decision_rule": "If mean test-row straddle is material, add a group-aware split and rerun the main benchmark under a new hashed plan; otherwise report the measured rate as a limitation and keep the primary results.",
+  "frozen_plan": "writing/preanalysis.json",
+  "no_model_retraining": true,
+  "outputs": [
+    "results/split_validity.json",
+    "results/split_validity.md"
+  ],
+  "plan_sha256": "897b617908c08fb74b913d59fddf76a2f4365c3766df5e2bb52e5578b1bd35e4",
+  "reason": "Reviewer blocker 6: raw-row dedupe happens before identifier/leakage columns are dropped, so feature-identical rows can straddle a random split; the leakage sentinel only covers numeric features.",
+  "seeds": [
+    42,
+    123,
+    2024,
+    7,
+    13,
+    19,
+    2025,
+    2026
+  ]
+}

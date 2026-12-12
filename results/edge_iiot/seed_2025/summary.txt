@@ -1,15 +1,15 @@
 ========================================================================
-Edge-IIoTset | seed 2025 | 2026-11-25T07:54:29Z
+Edge-IIoTset | seed 2025 | 2026-12-11T18:30:28Z
 ========================================================================
-rows: raw=157,800 dedup=156,986 (-814) train=125,588 test=31,398
+rows: raw=157,800 dedup=156,986 (-814) train=125,800 test=31,186
 features=42 classes=15
 
-binary      RandomForest acc=0.9662 macroF1=0.9335 f1=0.9801 size=98.4MB infer=0.0189ms
-binary      LightGBM     acc=0.9500 macroF1=0.9108 f1=0.9700 size=2.0MB infer=0.0152ms
-multiclass  RandomForest acc=0.8589 macroF1=0.8296 f1=0.8296 size=1043.7MB infer=0.0258ms
-multiclass  LightGBM     acc=0.8594 macroF1=0.8301 f1=0.8301 size=35.8MB infer=0.3960ms
+binary      RandomForest acc=0.9675 macroF1=0.9363 f1=0.9808 size=99.0MB infer=0.0118ms
+binary      LightGBM     acc=0.9487 macroF1=0.9095 f1=0.9691 size=2.0MB infer=0.0162ms
+multiclass  RandomForest acc=0.8786 macroF1=0.8709 f1=0.8709 size=1029.6MB infer=0.0225ms
+multiclass  LightGBM     acc=0.8789 macroF1=0.8495 f1=0.8495 size=35.8MB infer=0.5413ms
 
-XAI binary: 2.428021500018076 ms/alert (200 alerts)
-XAI multiclass: 27.861621333310417 ms/alert (200 alerts)
+XAI binary: 4.6904358333343525 ms/alert (200 alerts)
+XAI multiclass: 31.33377350000197 ms/alert (200 alerts)
 
 Full detail: C:\Users\YourName\Documents\Papers\paper 6\XAI-PQC-IoT-IDS\results\edge_iiot\seed_2025\seed_metrics.json

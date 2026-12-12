@@ -1,0 +1,50 @@
+{
+  "added_after_frozen_plan": true,
+  "checks": [
+    "straddle_rate_zero",
+    "duplicate_label_conflicts_reported",
+    "expanded_sentinel",
+    "num_leaves_sensitivity",
+    "honest_interval_language"
+  ],
+  "created_utc": "2026-12-11T00:00:00Z",
+  "frozen_plan": "writing/preanalysis.json",
+  "hyperparameter_provenance": "Fixed before the multi-seed run in the hashed plan at 2026-11-24; no test-set tuning. Add a num_leaves sensitivity check (31/63/127) on three seeds to show conclusions do not hinge on 63.",
+  "method": {
+    "fold_selection": "test fold = argmin |fold row fraction - 0.20|; deterministic and label-blind",
+    "group_key": "stable hash of the leakage-filtered, harness-coerced feature vector before imputation and encoding",
+    "population": "unchanged",
+    "split": "Greedy grouped stratified 5-fold assignment: whole feature-vector-hash groups are placed largest-first into the fold holding the fewest rows of that group majority class; the fold closest to 20% of rows is the test set; all rows retained",
+    "why_greedy": "A library StratifiedGroupKFold is equivalent in guarantee but takes ~45 s per split on 190k rows and is recomputed by every downstream script; the greedy assignment preserves the same no-straddle guarantee, balances class mass, and runs in ~1 s",
+    "why_grouped": "identical feature vectors are one unit, so no test row can share a feature vector with a training row"
+  },
+  "no_overwrite": {
+    "existing": "results/ and artifacts/ moved to C:/Users/YourName/Documents/Papers/paper 6/_pre_grouped_archive/ before rerun",
+    "split_independent_reused": [
+      "pqc_benchmarks.csv",
+      "native_pqc_benchmarks.csv",
+      "native_pqc_benchmarks_meta.json",
+      "pqc_backend_comparison.md",
+      "pqc_backend_path.json",
+      "pqc_backend_path.md",
+      "split_validity.json",
+      "split_validity.md"
+    ]
+  },
+  "outputs": [
+    "results/",
+    "figures/",
+    "Neurocomputing_Manuscript_revised_jbw.docx"
+  ],
+  "plan_sha256": "1165260ba8e76934794efb3d87557ef1f6186f0e76378f5e37552a68c76fb1b5",
+  "reason": "Reviewer blocker 6: raw-row dedupe precedes identifier/leakage-column drops, so feature-identical rows straddle the random split (measured 53.7% of ToN-IoT and 45.3% of UNSW-NB15 test rows have a train twin). The leakage sentinel covered numeric features only.",
+  "seed_provenance": "Original seeds {42,123,2024} were extended by {7,13,19,2025,2026} after inspecting three-seed variance; disclosed in writing/preanalysis_extension.json and Section 4.4, all runs kept.",
+  "sentinel_expansion": {
+    "duplicate_probe": "report the fraction of test rows whose feature vector also occurs in train (expected 0 under grouping)",
+    "features": "numeric and ordinal-encoded categorical columns, |single-feature AUC| > 0.995"
+  },
+  "statistics": {
+    "intervals": "reported as split-to-split variability on the shared dataset, not population 95% confidence; the eight resamples reuse one dataset and are not independent",
+    "paired_differences": "per-seed paired difference, sign count, and range retained"
+  }
+}

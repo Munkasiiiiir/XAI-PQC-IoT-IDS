@@ -46,14 +46,13 @@ Mean +/- SD over seeds 42, 123, 2024, 7, 13, 19, 2025 and 2026. Full ledger: `re
 
 | Dataset | Binary F1 (LGBM) | Multi macro-F1 (LGBM) | LGBM size | TreeSHAP binary | TreeSHAP multi |
 |---|---|---|---|---|---|
-| ToN-IoT | 0.9987 +/- 0.0001 | 0.9543 +/- 0.0016 | 25.5 MB | 3.50 ms/alert | 30.34 ms/alert |
-| UNSW-NB15 | 0.9577 +/- 0.0008 | 0.5927 +/- 0.0077 | 26.4 MB | 4.40 ms/alert | 44.45 ms/alert |
-| Edge-IIoTset | 0.9695 +/- 0.0008 | 0.8312 +/- 0.0015 | 35.9 MB | 2.59 ms/alert | 30.27 ms/alert |
+| ToN-IoT | 0.9976 +/- 0.0004 | 0.8192 +/- 0.0016 | 25.4 MB | 2.80 ms/alert | 24.08 ms/alert |
+| UNSW-NB15 | 0.9559 +/- 0.0004 | 0.6238 +/- 0.0054 | 26.4 MB | 4.15 ms/alert | 53.41 ms/alert |
+| Edge-IIoTset | 0.9696 +/- 0.0008 | 0.8488 +/- 0.0018 | 35.8 MB | 3.43 ms/alert | 29.35 ms/alert |
 
 - Cryptography (host-PC software only): ML-KEM-512 operations < 0.1 ms; ML-DSA-44 sign ~6.9 ms. See `results/pqc_benchmarks.csv`.
 - Random Forest binaries are not committed; their sizes and every metric are in `results/runs.csv`.
 - TreeSHAP faithfulness results are in `results/xai_faithfulness/`.
-- Reproducibility artifact map (outputs, hashes, deposit steps): `ARTIFACT_README.md`.
 
 See `results/MULTISEED_SUMMARY.md` and `results/findings_all.json`.
 

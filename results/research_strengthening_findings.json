@@ -2,291 +2,291 @@
   "binary_operational": {
     "ton_iot": {
       "roc_auc": {
-        "mean": 0.999938,
-        "sd": 3e-05,
-        "min": 0.999902,
-        "max": 0.999982
+        "mean": 0.999896,
+        "sd": 5e-05,
+        "min": 0.99983,
+        "max": 0.999954
       },
       "pr_auc": {
-        "mean": 0.999981,
-        "sd": 9e-06,
-        "min": 0.999971,
-        "max": 0.999995
+        "mean": 0.999969,
+        "sd": 1.5e-05,
+        "min": 0.99995,
+        "max": 0.999987
       },
       "ece": {
-        "mean": 0.000956,
-        "sd": 0.00021,
-        "min": 0.000761,
-        "max": 0.001434
+        "mean": 0.002496,
+        "sd": 0.000482,
+        "min": 0.001839,
+        "max": 0.003059
       },
       "tpr_at_fpr_0.1pct": {
-        "mean": 0.991339,
-        "sd": 0.003748,
-        "min": 0.985617,
-        "max": 0.996699
+        "mean": 0.991855,
+        "sd": 0.001588,
+        "min": 0.988672,
+        "max": 0.993362
       },
       "tpr_at_fpr_1pct": {
-        "mean": 0.999773,
-        "sd": 9e-05,
-        "min": 0.999663,
-        "max": 0.999933
+        "mean": 0.997653,
+        "sd": 0.000564,
+        "min": 0.996695,
+        "max": 0.998281
       }
     },
     "unsw_nb15": {
       "roc_auc": {
-        "mean": 0.992312,
-        "sd": 0.000255,
-        "min": 0.991929,
-        "max": 0.992721
+        "mean": 0.991646,
+        "sd": 0.000134,
+        "min": 0.991401,
+        "max": 0.991805
       },
       "pr_auc": {
-        "mean": 0.995799,
-        "sd": 0.000141,
-        "min": 0.995584,
-        "max": 0.996023
+        "mean": 0.995446,
+        "sd": 6.8e-05,
+        "min": 0.995315,
+        "max": 0.995523
       },
       "ece": {
-        "mean": 0.017854,
-        "sd": 0.000853,
-        "min": 0.016379,
-        "max": 0.018796
+        "mean": 0.018374,
+        "sd": 0.000807,
+        "min": 0.017326,
+        "max": 0.019603
       },
       "tpr_at_fpr_0.1pct": {
-        "mean": 0.821861,
-        "sd": 0.015193,
-        "min": 0.8,
-        "max": 0.83768
+        "mean": 0.823323,
+        "sd": 0.010363,
+        "min": 0.807894,
+        "max": 0.837464
       },
       "tpr_at_fpr_1pct": {
-        "mean": 0.904877,
-        "sd": 0.002302,
-        "min": 0.902049,
-        "max": 0.908001
+        "mean": 0.900039,
+        "sd": 0.001527,
+        "min": 0.898467,
+        "max": 0.90197
       }
     },
     "edge_iiot": {
       "roc_auc": {
-        "mean": 0.992261,
-        "sd": 0.00031,
-        "min": 0.991625,
-        "max": 0.992592
+        "mean": 0.99248,
+        "sd": 0.000244,
+        "min": 0.992208,
+        "max": 0.992892
       },
       "pr_auc": {
-        "mean": 0.998531,
-        "sd": 5.5e-05,
-        "min": 0.998424,
-        "max": 0.998598
+        "mean": 0.998557,
+        "sd": 7.7e-05,
+        "min": 0.998441,
+        "max": 0.998641
       },
       "ece": {
-        "mean": 0.040508,
-        "sd": 0.001135,
-        "min": 0.038719,
-        "max": 0.041595
+        "mean": 0.038377,
+        "sd": 0.000821,
+        "min": 0.037188,
+        "max": 0.039521
       },
       "tpr_at_fpr_0.1pct": {
-        "mean": 0.860233,
-        "sd": 0.001575,
-        "min": 0.858731,
-        "max": 0.863102
+        "mean": 0.883095,
+        "sd": 0.001247,
+        "min": 0.881225,
+        "max": 0.884769
       },
       "tpr_at_fpr_1pct": {
-        "mean": 0.889767,
-        "sd": 0.001976,
-        "min": 0.88654,
-        "max": 0.892117
+        "mean": 0.892745,
+        "sd": 0.001912,
+        "min": 0.889943,
+        "max": 0.895434
       }
     }
   },
   "confusions": {
     "ton_iot": {
       "mitm": {
-        "recall": 0.868389,
+        "recall": 0.871191,
         "top_confusions": [
           {
             "predicted": "dos",
-            "rate": 0.042067
+            "rate": 0.044547
           },
           {
             "predicted": "password",
-            "rate": 0.027644
+            "rate": 0.023475
           },
           {
             "predicted": "normal",
-            "rate": 0.022236
+            "rate": 0.019269
           }
         ]
       },
       "xss": {
-        "recall": 0.926123,
+        "recall": 0.001922,
         "top_confusions": [
           {
             "predicted": "ransomware",
-            "rate": 0.058309
+            "rate": 0.996642
           },
           {
             "predicted": "injection",
-            "rate": 0.011067
+            "rate": 0.00095
           },
           {
             "predicted": "ddos",
-            "rate": 0.003675
+            "rate": 0.000417
           }
         ]
       },
       "ransomware": {
-        "recall": 0.975102,
+        "recall": 0.993611,
         "top_confusions": [
           {
+            "predicted": "normal",
+            "rate": 0.006244
+          },
+          {
             "predicted": "xss",
-            "rate": 0.024813
+            "rate": 7.3e-05
           },
           {
             "predicted": "injection",
-            "rate": 8.5e-05
-          },
-          {
-            "predicted": "scanning",
-            "rate": 0.0
+            "rate": 7.2e-05
           }
         ]
       }
     },
     "unsw_nb15": {
       "backdoor": {
-        "recall": 0.180794,
+        "recall": 0.45401,
         "top_confusions": [
           {
             "predicted": "dos",
-            "rate": 0.407994
-          },
-          {
-            "predicted": "analysis",
-            "rate": 0.362393
+            "rate": 0.471973
           },
           {
             "predicted": "exploits",
-            "rate": 0.023873
+            "rate": 0.027961
+          },
+          {
+            "predicted": "analysis",
+            "rate": 0.022228
           }
         ]
       },
       "analysis": {
-        "recall": 0.144626,
+        "recall": 0.098575,
         "top_confusions": [
           {
-            "predicted": "backdoor",
-            "rate": 0.468692
+            "predicted": "dos",
+            "rate": 0.471768
           },
           {
-            "predicted": "dos",
-            "rate": 0.293458
+            "predicted": "backdoor",
+            "rate": 0.274373
           },
           {
             "predicted": "normal",
-            "rate": 0.081075
+            "rate": 0.135649
           }
         ]
       },
       "dos": {
-        "recall": 0.34332,
+        "recall": 0.667881,
         "top_confusions": [
           {
             "predicted": "backdoor",
-            "rate": 0.384515
-          },
-          {
-            "predicted": "analysis",
-            "rate": 0.147012
+            "rate": 0.180392
           },
           {
             "predicted": "exploits",
-            "rate": 0.096186
+            "rate": 0.101281
+          },
+          {
+            "predicted": "analysis",
+            "rate": 0.018609
           }
         ]
       },
       "worms": {
-        "recall": 0.682143,
+        "recall": 0.65033,
         "top_confusions": [
           {
             "predicted": "exploits",
-            "rate": 0.221429
+            "rate": 0.212349
+          },
+          {
+            "predicted": "dos",
+            "rate": 0.043206
           },
           {
             "predicted": "shellcode",
-            "rate": 0.028571
-          },
-          {
-            "predicted": "generic",
-            "rate": 0.025
+            "rate": 0.029372
           }
         ]
       }
     },
     "edge_iiot": {
       "fingerprinting": {
-        "recall": 0.771875,
+        "recall": 0.752563,
         "top_confusions": [
           {
             "predicted": "port_scanning",
-            "rate": 0.1275
+            "rate": 0.13655
           },
           {
             "predicted": "ddos_http",
-            "rate": 0.080625
+            "rate": 0.097669
           },
           {
             "predicted": "uploading",
-            "rate": 0.019375
+            "rate": 0.012487
           }
         ]
       },
       "uploading": {
-        "recall": 0.630477,
+        "recall": 0.631437,
         "top_confusions": [
           {
             "predicted": "ddos_http",
-            "rate": 0.128286
+            "rate": 0.137348
           },
           {
             "predicted": "port_scanning",
-            "rate": 0.070472
+            "rate": 0.067761
           },
           {
             "predicted": "fingerprinting",
-            "rate": 0.050146
+            "rate": 0.046447
           }
         ]
       },
       "ddos_http": {
-        "recall": 0.811139,
+        "recall": 0.814646,
         "top_confusions": [
           {
             "predicted": "fingerprinting",
-            "rate": 0.064098
+            "rate": 0.065352
           },
           {
             "predicted": "sql_injection",
-            "rate": 0.052083
+            "rate": 0.048321
           },
           {
             "predicted": "uploading",
-            "rate": 0.029179
+            "rate": 0.030282
           }
         ]
       },
       "sql_injection": {
-        "recall": 0.748788,
+        "recall": 0.742236,
         "top_confusions": [
           {
             "predicted": "ddos_http",
-            "rate": 0.096023
+            "rate": 0.103566
           },
           {
             "predicted": "password",
-            "rate": 0.055892
+            "rate": 0.055189
           },
           {
             "predicted": "xss",
-            "rate": 0.030977
+            "rate": 0.029963
           }
         ]
       }
@@ -295,62 +295,62 @@
   "alert_path_budget": {
     "ton_iot": {
       "binary": {
-        "inference_ms": 0.02485,
-        "shap_ms": 3.500748,
+        "inference_ms": 0.020025,
+        "shap_ms": 2.800311,
         "sign_ms": 12.4438,
         "verify_ms": 0.2388,
-        "total_detect_explain_sign_ms": 15.969398,
-        "shap_share_percent": 21.92,
-        "sign_share_percent": 77.92
+        "total_detect_explain_sign_ms": 15.264136,
+        "shap_share_percent": 18.35,
+        "sign_share_percent": 81.52
       },
       "multiclass": {
-        "inference_ms": 0.321275,
-        "shap_ms": 30.34136,
+        "inference_ms": 0.232737,
+        "shap_ms": 24.075807,
         "sign_ms": 12.4438,
         "verify_ms": 0.2388,
-        "total_detect_explain_sign_ms": 43.106435,
-        "shap_share_percent": 70.39,
-        "sign_share_percent": 28.87
+        "total_detect_explain_sign_ms": 36.752344,
+        "shap_share_percent": 65.51,
+        "sign_share_percent": 33.86
       }
     },
     "unsw_nb15": {
       "binary": {
-        "inference_ms": 0.01325,
-        "shap_ms": 4.39965,
+        "inference_ms": 0.013937,
+        "shap_ms": 4.148495,
         "sign_ms": 12.4438,
         "verify_ms": 0.2388,
-        "total_detect_explain_sign_ms": 16.8567,
-        "shap_share_percent": 26.1,
-        "sign_share_percent": 73.82
+        "total_detect_explain_sign_ms": 16.606232,
+        "shap_share_percent": 24.98,
+        "sign_share_percent": 74.93
       },
       "multiclass": {
-        "inference_ms": 0.242,
-        "shap_ms": 44.446174,
+        "inference_ms": 0.244125,
+        "shap_ms": 53.412027,
         "sign_ms": 12.4438,
         "verify_ms": 0.2388,
-        "total_detect_explain_sign_ms": 57.131974,
-        "shap_share_percent": 77.8,
-        "sign_share_percent": 21.78
+        "total_detect_explain_sign_ms": 66.099952,
+        "shap_share_percent": 80.8,
+        "sign_share_percent": 18.83
       }
     },
     "edge_iiot": {
       "binary": {
-        "inference_ms": 0.013137,
-        "shap_ms": 2.588647,
+        "inference_ms": 0.013975,
+        "shap_ms": 3.432383,
         "sign_ms": 12.4438,
         "verify_ms": 0.2388,
-        "total_detect_explain_sign_ms": 15.045584,
-        "shap_share_percent": 17.21,
-        "sign_share_percent": 82.71
+        "total_detect_explain_sign_ms": 15.890158,
+        "shap_share_percent": 21.6,
+        "sign_share_percent": 78.31
       },
       "multiclass": {
-        "inference_ms": 0.369225,
-        "shap_ms": 30.272789,
+        "inference_ms": 0.420937,
+        "shap_ms": 29.346863,
         "sign_ms": 12.4438,
         "verify_ms": 0.2388,
-        "total_detect_explain_sign_ms": 43.085814,
-        "shap_share_percent": 70.26,
-        "sign_share_percent": 28.88
+        "total_detect_explain_sign_ms": 42.2116,
+        "shap_share_percent": 69.52,
+        "sign_share_percent": 29.48
       }
     }
   }

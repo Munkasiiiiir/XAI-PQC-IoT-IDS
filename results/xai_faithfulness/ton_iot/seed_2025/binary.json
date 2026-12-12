@@ -3,16 +3,16 @@
   "seed": 2025,
   "task": "binary",
   "n_alerts": 200,
-  "spearman_model_randomisation": 0.9461,
-  "spearman_data_randomisation": 0.8577,
+  "spearman_model_randomisation": 0.9363,
+  "spearman_data_randomisation": 0.853,
   "occlusion_top_k": 5,
   "occlusion_top_features": [
     "proto",
     "src_pkts",
     "conn_state",
-    "duration",
-    "dst_pkts"
+    "dst_pkts",
+    "src_ip_bytes"
   ],
-  "occlusion_mean_probability_drop": 0.000461,
-  "occlusion_flip_rate": 0.0
+  "occlusion_mean_probability_drop": 0.014091,
+  "occlusion_flip_rate": 0.01
 }

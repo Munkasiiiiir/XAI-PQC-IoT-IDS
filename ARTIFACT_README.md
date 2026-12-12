@@ -92,7 +92,7 @@ python src/10_build_revised_manuscript.py
 python src/18_build_jbw_manuscript.py
 ```
 
-**Measured runtime (this host):** 24 dataset-seed runs, mean 5.8 min/run, total 138 min sequential for the main benchmark. Faithfulness passes add further time; budget roughly double for a full rerun.
+**Measured runtime (this host):** 24 dataset-seed runs, mean 5.1 min/run, total 122 min sequential for the main benchmark. Faithfulness passes add further time; budget roughly double for a full rerun.
 
 ## Manuscript map
 

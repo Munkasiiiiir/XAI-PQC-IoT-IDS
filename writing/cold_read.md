@@ -1,6 +1,38 @@
 # Cold read — revised manuscript PDF
 
-**Verdict:** FIX-THEN-SUBMIT (both copies; remaining blockers are T1 metadata, IEEE template conversion and the Zenodo DOI)
+**Verdict:** FIX-THEN-SUBMIT (content blockers resolved; remaining are T1 metadata, IEEE template conversion and the Zenodo DOI)
+
+## v3 copy — grouped split (blocker 6), 2026-12-13
+
+**Built PDF:** `Neurocomputing_Manuscript_revised_jbw.pdf` (23 pages, paper 6 folder)
+**Source:** `Neurocomputing_Manuscript_revised_jbw.docx`, built by `src/18_build_jbw_manuscript.py`
+**Hashes:** PDF `41f2e210d31ae011cb0dae61471f3f01650ccb2a5650052de30863665a9e1202`; DOCX `9682360b2d51160d5d5a5fa20e8c47f88453d19759e700de7abc824dfea08ab1`
+**Method:** audit script over PDF text (`cold_read_audit.py`) plus a full rerun of every split-dependent pipeline stage under the grouped split.
+
+### What changed
+
+- The split is now grouped on a stable hash of each leakage-filtered feature vector: identical vectors stay on one side, all rows are kept, and the test fold is the one closest to 20% of rows. Measured on the old split, 53.7% of ToN-IoT and 45.3% of UNSW-NB15 test rows shared a feature vector with training (4.1% on Edge-IIoTset); the grouped split reports zero.
+- Every split-dependent result was regenerated: 24 benchmark runs, paired differences, operation analysis, XAI cost protocol, alert protocol, faithfulness, local faithfulness, deletion curves, capacity-matched baselines, sensitivity check and figures.
+- ToN-IoT multi-class LightGBM drops from 0.9543 to 0.8192 ± 0.0016; xss falls from 0.929 to 0.004 and ransomware from 0.948 to 0.558, so the random-split score was substantially duplicate-driven.
+- H1 is falsified as stated (LightGBM does not match the forest everywhere): Edge multi −0.0216 (0/8 wins), ToN multi −0.0831 (3/8, Random Forest bimodal 0.818/0.953), UNSW multi +0.0139 (8/8). H2 holds on UNSW-NB15 only.
+- XGBoost is non-dominated in all six settings at 0.7–12.2 MB and beats LightGBM on both multi-class tasks where LightGBM is off the Pareto front (Edge 0.8602 vs 0.8488, ToN 0.8333 vs 0.8192).
+- Alerted-class TreeSHAP costs 1.9–5.1 ms; all-class 27.5–54.5 ms (11–15×). Corrected alert-path budget: portable 16.1–18.9 ms (crypto 69–89%), native 3.7–7.0 ms (crypto 22–42%).
+- Abstract trimmed to 248 words.
+
+### Findings
+
+- No stale pre-grouped values remain: `0.9987`, `0.9533`, `0.5927`, `0.8312`, `161.7`, `1039.2`, `30.2 ms`, `38.0 ms`, `49.9 ms`, `92 to 205`, `10.5 to 17.4`, `5.3 to 19.6`, `26.6 to 76.2`, `211 to 460`, `20 to 33`, `2.2 to 4.7` all absent; the stale scan is clean.
+- Must-have numbers all present (28 checks), including 0.9543 (the cited pre-fix value), 0.8192, 0.8488, 0.8704, 0.6238, −0.0831, 38.1/27.5/54.5 ms and Table A2.
+- BLOCKING — T1 placeholders unchanged: 2 `[Department`, 2 `[University`, 1 `[to be completed]`, 1 `[Funding statement`.
+- BLOCKING for submission format — IEEE Access template still not applied (single-column review layout).
+- New Table A2 discloses realised per-class test fractions; ToN-IoT scanning (5.8%) and xss (35.7%) depart most from nominal because a class can sit in a few large duplicate groups. This is stated in the limitations.
+
+### Counts (v3)
+
+- Pages: 23
+- Words (PDF text): 10,582
+- Tables: 9 (plus appendix Tables A1 and A2)
+- Figures: 9 embedded
 
 ## v2 copy — JBW voice and corrected cost protocol (2026-12-11)
 
