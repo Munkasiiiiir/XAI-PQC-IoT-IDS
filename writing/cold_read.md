@@ -6,7 +6,7 @@
 
 **Built PDF:** `Neurocomputing_Manuscript_revised_jbw.pdf` (23 pages, paper 6 folder)
 **Source:** `Neurocomputing_Manuscript_revised_jbw.docx`, built by `src/18_build_jbw_manuscript.py`
-**Hashes:** PDF `db8b39581a59b49bf864927f4fcaaa4ffaa21c806251b509723bbcf393865d70`; DOCX `0eca1a8e472a8debd34bd8a65692d6e48a66651b8ef2330be56f564a3cbf93a7`
+**Hashes:** PDF `8996af0b2df8574e7832d8cbd99999b1ce31e818200a9a18b3e0ce4b3bc362c6`; DOCX `70e049d08ee29294dcef5e7e305e89d9b5b78cc884d8dae1884bcc8e2848d3d8`
 **Method:** audit script over PDF text (`cold_read_audit.py`) plus a full rerun of every split-dependent pipeline stage under the grouped split.
 
 ### What changed
@@ -19,6 +19,7 @@
 - Alerted-class TreeSHAP costs 1.9–5.1 ms; all-class 27.5–54.5 ms (11–15×). Corrected alert-path budget: portable 16.1–18.9 ms (crypto 69–89%), native 3.7–7.0 ms (crypto 22–42%).
 - Abstract trimmed to 246 words; it now names the forest's binary F1 lead on Edge-IIoTset.
 - Minor review item 7 fixed: Table 1 roles are Primary/Secondary (no cross-evaluation implication), the abstract no longer says "cross-dataset", the DOCX metadata subject is neutral, dash-placeholder wording is unambiguous, PR AUC is reported, `-0.0000` is gone from the paired table, Table 3 does not repeat macro-F1 in the F1 column, and the conclusion has a no-single-winner paragraph.
+- Gap list additions: an equal-effort MLP baseline (48 fits, 0.1 MB, macro-F1 0.9783/0.5611 ToN, 0.9231/0.4544 UNSW, 0.7835/0.6122 Edge binary/multi) is in Table 4 and Fig. 2; Table 5 adds alert share and alerted-class ms per 1,000 flows (1.6-3.4 s vs 23.7-37.0 s all-class).
 
 ### Findings
 

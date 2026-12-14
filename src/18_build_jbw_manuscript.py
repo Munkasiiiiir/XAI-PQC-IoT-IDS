@@ -157,6 +157,8 @@ def main() -> None:
     proto = load(root / "alert_protocol_findings.json") if (root / "alert_protocol_findings.json").exists() else {}
     budget = load(root / "alert_path_budget.json") if (root / "alert_path_budget.json").exists() else []
     class_frac = load(root / "grouped_split_class_fractions.json") if (root / "grouped_split_class_fractions.json").exists() else {}
+    flow_cost = load(root / "flow_cost.json") if (root / "flow_cost.json").exists() else {}
+    mlp = load(root / "mlp_baseline_findings.json") if (root / "mlp_baseline_findings.json").exists() else {}
     rf_cost = {}
     for _task in ("binary", "multiclass"):
         _p = root / "rf_explainer_cost" / f"paired_ton_iot_{_task}.json"
@@ -701,10 +703,17 @@ def main() -> None:
          "probabilities are the least calibrated.")
     para(doc,
          "Table 4 adds the capacity-matched baselines: XGBoost is non-dominated in all six "
-         "settings at 0.7 to 12.2 MB, and LightGBM is on the front in four of six.")
+         "settings at 0.7 to 12.2 MB, and LightGBM is on the front in four of six. A small MLP "
+         "(one hidden layer of 64 units, 0.1 MB) is the equal-effort neural reference: it is the "
+         "smallest model in the table, with macro-F1 0.9783 on ToN-IoT binary, 0.5611 on ToN-IoT "
+         "multi-class (0.8192 for LightGBM), 0.4544 on UNSW-NB15 multi-class and 0.6122 on "
+         "Edge-IIoTset multi-class. It is competitive on binary tasks and clearly behind on "
+         "multi-class, so the compact boosting models are not merely small.")
     add_figure(doc, FIG / "fig_ids_quality_vs_size_8seed.png",
                "Fig. 2. Multi-class detection quality versus model size (eight-seed means; log size axis).")
-    add_caption(doc, "Table 4. Capacity-matched baselines (eight-seed means; joblib bytes).")
+    add_caption(doc, "Table 4. Capacity-matched baselines (eight-seed means; joblib bytes). The "
+                     "MLP is an equal-effort neural reference and is not part of the "
+                     "five-method Pareto front.")
     rows = [["Dataset", "Task", "Method", "macro-F1", "MB", "Pareto"]]
     for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]:
         for task in ["binary", "multiclass"]:
@@ -715,6 +724,12 @@ def main() -> None:
                 rows.append([DISPLAY[ds], task, m,
                              f"{vals['macro_f1']:.4f}", f"{vals['model_size_mb']:.1f}",
                              "yes" if m in entry["pareto_front"] else "no"])
+    for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]:
+        for task in ["binary", "multiclass"]:
+            e = mlp.get(ds, {}).get(task)
+            if e:
+                rows.append([DISPLAY[ds], task, "MLP", f"{e['macro_f1']:.4f}",
+                             f"{e['model_size_mb']:.1f}", "n/a"])
     add_table(doc, rows)
 
     doc.add_heading("5.2. Confusion structure on ToN-IoT", level=2)
@@ -740,6 +755,12 @@ def main() -> None:
          "shap_values call returns one attribution per class, so dividing its cost by the number "
          "of alerts prices K explanations per alert, not one; that quotient is the larger, "
          "all-class ratio, and it is not the cost of the alert path.")
+    para(doc,
+         "Per 1,000 flows, and using the share of test flows each detector actually "
+         "flags, the multi-class alerted-class cost is 1.6 to 3.4 s against 23.7 to 37.0 s for "
+         "the all-class call. Those shares (61% to 86%) are properties of the attack-heavy test "
+         "splits, not deployment base rates; the cost per flow scales with the share, so sparser "
+         "attack traffic pays proportionally less per flow.")
     para(doc,
          "H3 was registered as a class-count claim across datasets. Within a dataset, the multi-class to binary "
          "ratio of the alerted-class cost is "
@@ -791,18 +812,24 @@ def main() -> None:
              "Random Forest explanation cannot be made alert-scoped the way LightGBM's one-vs-rest "
              "trees allow. That is the explanation-side counterpart of the size result, and it is "
              "measured on one seed and 200 alerts, not averaged over eight.")
+    def flow(ds, task):
+        v = flow_cost.get(ds, {}).get(task)
+        if not v:
+            return ["\u2014", "\u2014"]
+        return [f"{v['alert_fraction']:.3f}", f"{v['alerted_ms_per_1000_flows']:.0f}"]
+
     add_caption(doc, "Table 5. TreeSHAP cost (LightGBM; up to 200 alerts; eight-seed mean \u00b1 SD). "
                       "Alerted class = the one attribution an alert needs; all classes = one "
-                      "shap_values call on the K-class booster.")
+                      "shap_values call on the K-class booster. Alert share is the fraction of test flows flagged; ms / 1k flows is the alerted-class cost times that share.")
     add_table(doc, [
         ["Dataset", "Task", "K", "Inference (ms)", "Alerted (ms/alert)", "All (ms/alert)",
-         "\u00d7 inference (alerted)", "\u00d7 inference (all)"],
-        ["ToN-IoT", "Binary", "1", "0.0264", "4.68\u00b11.46", "4.68\u00b11.46", "181.7", "181.7"],
-        ["ToN-IoT", "Multi", "10", "0.4710", "2.98\u00b10.24", "38.11\u00b17.60", "6.6", "83.5"],
-        ["UNSW-NB15", "Binary", "1", "0.0154", "4.78\u00b10.77", "4.78\u00b10.77", "313.9", "313.9"],
-        ["UNSW-NB15", "Multi", "10", "0.3462", "5.05\u00b11.07", "54.50\u00b113.22", "15.6", "166.9"],
-        ["Edge-IIoTset", "Binary", "1", "0.0126", "2.15\u00b10.15", "2.15\u00b10.15", "172.1", "172.1"],
-        ["Edge-IIoTset", "Multi", "15", "0.3575", "1.87\u00b10.13", "27.49\u00b12.29", "5.3", "77.4"],
+         "\u00d7 inference (alerted)", "\u00d7 inference (all)", "Alert share", "Alerted ms / 1k flows"],
+        ["ToN-IoT", "Binary", "1", "0.0264", "4.68\u00b11.46", "4.68\u00b11.46", "181.7", "181.7"] + flow("ton_iot", "binary"),
+        ["ToN-IoT", "Multi", "10", "0.4710", "2.98\u00b10.24", "38.11\u00b17.60", "6.6", "83.5"] + flow("ton_iot", "multiclass"),
+        ["UNSW-NB15", "Binary", "1", "0.0154", "4.78\u00b10.77", "4.78\u00b10.77", "313.9", "313.9"] + flow("unsw_nb15", "binary"),
+        ["UNSW-NB15", "Multi", "10", "0.3462", "5.05\u00b11.07", "54.50\u00b113.22", "15.6", "166.9"] + flow("unsw_nb15", "multiclass"),
+        ["Edge-IIoTset", "Binary", "1", "0.0126", "2.15\u00b10.15", "2.15\u00b10.15", "172.1", "172.1"] + flow("edge_iiot", "binary"),
+        ["Edge-IIoTset", "Multi", "15", "0.3575", "1.87\u00b10.13", "27.49\u00b12.29", "5.3", "77.4"] + flow("edge_iiot", "multiclass"),
     ])
     add_figure(doc, FIG / "fig_detect_vs_explain_cost_v3.png",
                "Fig. 4. Detection cost, alerted-class TreeSHAP and all-class TreeSHAP for multi-class "
@@ -1070,6 +1097,9 @@ def main() -> None:
          "smaller and more accurate: Edge-IIoTset 0.8602 at 12.2 MB against 0.8488 at 35.8 MB, "
          "ToN-IoT 0.8333 at 9.6 MB against 0.8192 at 25.4 MB. The defensible claim is a competitive size-quality "
          "trade-off among five methods, not a universal Pareto advantage for gradient boosting. "
+         "The MLP reference adds a neural point to that trade-off: at 0.1 MB it is the smallest "
+         "model measured, competitive on binary tasks and well behind on multi-class, which says "
+         "the multi-class signal is not a matter of raw capacity alone. "
          "The pipeline is model-agnostic; the choice of booster is a deployment decision. LightGBM "
          "is also not a measured replacement for the deep post-quantum detector of [5]: no deep "
          "model was trained here, and the two settings differ in feature representation. "

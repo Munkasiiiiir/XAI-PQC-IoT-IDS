@@ -74,6 +74,17 @@ def main() -> None:
                        color=COLORS[model], label=model if key == "ton_iot" else None)
             ax.annotate(disp, (e["model_size_mb"]["mean"], e["macro_f1"]["mean"]),
                         fontsize=8, xytext=(4, 4), textcoords="offset points")
+    mlp_path = RES / "mlp_baseline_findings.json"
+    if mlp_path.exists():
+        mlp = json.loads(mlp_path.read_text(encoding="utf-8"))
+        for key, disp in DISPLAY.items():
+            e = mlp.get(key, {}).get("multiclass")
+            if not e:
+                continue
+            ax.scatter(e["model_size_mb"], e["macro_f1"], marker="*", s=90,
+                       color="black", zorder=5, label="MLP" if key == "ton_iot" else None)
+            ax.annotate(disp + " MLP", (e["model_size_mb"], e["macro_f1"]),
+                        fontsize=8, xytext=(4, -10), textcoords="offset points")
     ax.set_xscale("log")
     ax.set_xlabel("Model size (MB, log scale)")
     ax.set_ylabel("Multi-class macro-F1")
