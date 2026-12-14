@@ -264,22 +264,22 @@ def main() -> None:
          "framework coupling gradient-boosted detection, alert-level TreeSHAP "
          "explanation and NIST post-quantum alert authentication under one measurement protocol. "
          "Detectors are trained on leakage-filtered features from "
-         "ToN-IoT, UNSW-NB15 and Edge-IIoTset under eight seeds; only predicted alerts are "
+         "ToN-IoT, UNSW-NB15 and Edge-IIoTset under eight seeds; only alerts are "
          "explained. "
          "Each alert is signed with ML-DSA-44 over a canonical envelope carrying the model hash "
          "and top-5 local SHAP values, with an ML-KEM-768 session key. Grouped evaluation, "
          "keeping duplicate feature vectors on one side of the split, lowers ToN-IoT multi-class "
-         "macro-F1 from 0.95 to 0.82 for LightGBM: duplicate traffic had inflated the "
-         "random-split score. Explaining the alerted class costs 3.0 ms "
+         "macro-F1 from 0.95 to 0.82 for LightGBM, while the forest leads binary F1 on "
+         "Edge-IIoTset: duplicate traffic had inflated the random-split score. Explaining the alerted class costs 3.0 ms "
          "per alert, all ten classes about 38 ms. Label permutation leaves the global SHAP "
          "ranking largely unchanged on ToN-IoT and Edge-IIoTset, so only per-alert local "
-         "relevance, against a random-5 control, is claimed. Authenticating one alert costs "
+         "relevance, against a random-5 control, is claimed. Authenticating an alert costs "
          f"{path_soft_total:.1f} ms on a portable post-quantum backend and "
-         f"{path_native_total:.1f} ms on a native provider, against {path_classical_total:.1f} ms "
-         "for the classical comparator. With detection and explanation, the full path is about "
-         "17 ms on the portable build and 5 ms natively, so a native provider moves the dominant "
+         f"{path_native_total:.1f} ms on a native provider, {path_classical_total:.1f} ms "
+         "classically. With detection and explanation, the full path is about "
+         "17 ms portably and 5 ms natively, so a native provider moves the dominant "
          "cost from signing to explanation. The results price one explained, "
-         "authenticated alert on a host PC and leave constrained-device deployment to future "
+         "authenticated alert on a host PC; constrained-device deployment needs future "
          "validation.")
 
     para(doc,
@@ -467,12 +467,13 @@ def main() -> None:
     add_table(doc, [
         ["Dataset", "Role", "Rows after dedupe", "Features", "Classes", "Reference"],
         ["ToN-IoT Network Train/Test", "Primary", "190,474", "30", "10", "[15\u201317]"],
-        ["UNSW-NB15", "Cross-evaluation", "257,673", "42", "10", "[18,19]"],
-        ["Edge-IIoTset (ML CSV)", "Cross-evaluation", "156,986", "42", "15", "[20]"],
+        ["UNSW-NB15", "Secondary", "257,673", "42", "10", "[18,19]"],
+        ["Edge-IIoTset (ML CSV)", "Secondary", "156,986", "42", "15", "[20]"],
     ])
     para(doc,
          "ToN-IoT. The Network Train/Test CSV holds 211,043 raw rows; raw-row deduplication removes "
-         "20,569 duplicates before the dash placeholders are replaced. Dropped fields include "
+         "20,569 duplicates before dash placeholders in fields are converted to missing values. "
+         "Dropped fields include "
          "src_ip, dst_ip, src_port, dst_port, dns_query, http_uri, http_user_agent, certificate "
          "subject and issuer fields, and selected MIME and weird add-ons. The targets are label "
          "(binary) and type (multi-class).")
@@ -661,21 +662,21 @@ def main() -> None:
          "A three-seed check at 31, 63 and 127 leaves moves F1 by at most 0.0048 "
          "(Edge-IIoTset multi-class) and by less than 0.001 on ToN-IoT, so the detection "
          "conclusions do not hinge on the frozen 63.")
-    add_caption(doc, "Table 3. Detection performance (eight-seed mean \u00b1 SD).")
+    add_caption(doc, "Table 3. Detection performance (eight-seed mean \u00b1 SD). Multi-class F1 equals macro-F1 and is not repeated; a dash marks a multi-class row in the F1 column.")
     add_table(doc, [
         ["Dataset", "Task", "Model", "Macro-F1", "F1", "Size (MB)", "Infer (ms/sample)"],
         ["ToN-IoT", "Binary", "LightGBM", "0.9947\u00b10.0010", "0.9976\u00b10.0004", "2.0", "0.0200"],
         ["ToN-IoT", "Binary", "Random Forest", "0.9945\u00b10.0009", "0.9975\u00b10.0004", "16.0", "0.0062"],
-        ["ToN-IoT", "Multi", "LightGBM", "0.8192\u00b10.0016", "0.8192\u00b10.0016", "25.4", "0.2327"],
-        ["ToN-IoT", "Multi", "Random Forest", "0.9023\u00b10.0701", "0.9023\u00b10.0701", "164.3", "0.0124"],
+        ["ToN-IoT", "Multi", "LightGBM", "0.8192\u00b10.0016", "\u2014", "25.4", "0.2327"],
+        ["ToN-IoT", "Multi", "Random Forest", "0.9023\u00b10.0701", "\u2014", "164.3", "0.0124"],
         ["UNSW-NB15", "Binary", "LightGBM", "0.9416\u00b10.0005", "0.9559\u00b10.0004", "2.0", "0.0139"],
         ["UNSW-NB15", "Binary", "Random Forest", "0.9413\u00b10.0008", "0.9574\u00b10.0006", "272.8", "0.0105"],
-        ["UNSW-NB15", "Multi", "LightGBM", "0.6238\u00b10.0054", "0.6238\u00b10.0054", "26.4", "0.2441"],
-        ["UNSW-NB15", "Multi", "Random Forest", "0.6099\u00b10.0073", "0.6099\u00b10.0073", "1077.7", "0.0224"],
+        ["UNSW-NB15", "Multi", "LightGBM", "0.6238\u00b10.0054", "\u2014", "26.4", "0.2441"],
+        ["UNSW-NB15", "Multi", "Random Forest", "0.6099\u00b10.0073", "\u2014", "1077.7", "0.0224"],
         ["Edge-IIoTset", "Binary", "LightGBM", "0.9106\u00b10.0021", "0.9696\u00b10.0008", "2.0", "0.0140"],
         ["Edge-IIoTset", "Binary", "Random Forest", "0.9343\u00b10.0017", "0.9802\u00b10.0005", "98.3", "0.0096"],
-        ["Edge-IIoTset", "Multi", "LightGBM", "0.8488\u00b10.0018", "0.8488\u00b10.0018", "35.8", "0.4209"],
-        ["Edge-IIoTset", "Multi", "Random Forest", "0.8704\u00b10.0025", "0.8704\u00b10.0025", "1029.7", "0.0311"],
+        ["Edge-IIoTset", "Multi", "LightGBM", "0.8488\u00b10.0018", "\u2014", "35.8", "0.4209"],
+        ["Edge-IIoTset", "Multi", "Random Forest", "0.8704\u00b10.0025", "\u2014", "1029.7", "0.0311"],
     ])
     para(doc,
          "Fig. 2 plots quality against log model size. LightGBM is 6.5 to 41 times smaller than "
@@ -695,9 +696,9 @@ def main() -> None:
          "(0.0124\u20130.0311 ms) than LightGBM (0.2327\u20130.4209 ms).")
     para(doc,
          "The binary operational view agrees: ROC AUC is 0.9999 on ToN-IoT, 0.9916 on "
-         "UNSW-NB15 and 0.9925 on Edge-IIoTset, TPR at 1% FPR is 0.998, 0.900 and 0.893, and "
-         "ECE is 0.0025, 0.0184 and 0.0384, so Edge-IIoTset probabilities are the least "
-         "calibrated.")
+         "UNSW-NB15 and 0.9925 on Edge-IIoTset, PR AUC is 1.000, 0.995 and 0.999, TPR at 1% FPR "
+         "is 0.998, 0.900 and 0.893, and ECE is 0.0025, 0.0184 and 0.0384, so Edge-IIoTset "
+         "probabilities are the least calibrated.")
     para(doc,
          "Table 4 adds the capacity-matched baselines: XGBoost is non-dominated in all six "
          "settings at 0.7 to 12.2 MB, and LightGBM is on the front in four of six.")
@@ -1149,6 +1150,11 @@ def main() -> None:
          "sanity checks well enough to carry a story; the local, per-alert attribution survives a "
          "random-5 control in all six settings, and that is all we ask it to do.")
     para(doc,
+         "That the detector comparison has no single winner is part of the same lesson: under "
+         "the grouped split the forest keeps the higher binary F1 on Edge-IIoTset and UNSW-NB15, "
+         "LightGBM leads UNSW-NB15 multi-class at a fraction of the size, and the ToN-IoT forest "
+         "mean swings with the seed.")
+    para(doc,
          "The framework says something larger about the design point. A resource-aware detector is "
          "not one that is merely small or fast. It is one whose explanation can be afforded and "
          "trusted, and whose alerts can be authenticated on the path they travel, at a cost the "
@@ -1262,7 +1268,7 @@ def main() -> None:
     core.author = "Munkasir; Abdullah Mahmood; Ahasan"
     core.last_modified_by = "Munkasir"
     core.keywords = "Gradient boosting; LightGBM; TreeSHAP; IoT intrusion detection; Post-quantum cryptography"
-    core.subject = "Neurocomputing manuscript (JBW voice)"
+    core.subject = "IoT intrusion detection, explanation and post-quantum alert authentication"
 
     doc.save(str(OUT))
     print(f"wrote {OUT}")

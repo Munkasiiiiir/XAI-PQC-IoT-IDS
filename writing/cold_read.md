@@ -6,7 +6,7 @@
 
 **Built PDF:** `Neurocomputing_Manuscript_revised_jbw.pdf` (23 pages, paper 6 folder)
 **Source:** `Neurocomputing_Manuscript_revised_jbw.docx`, built by `src/18_build_jbw_manuscript.py`
-**Hashes:** PDF `41f2e210d31ae011cb0dae61471f3f01650ccb2a5650052de30863665a9e1202`; DOCX `9682360b2d51160d5d5a5fa20e8c47f88453d19759e700de7abc824dfea08ab1`
+**Hashes:** PDF `db8b39581a59b49bf864927f4fcaaa4ffaa21c806251b509723bbcf393865d70`; DOCX `0eca1a8e472a8debd34bd8a65692d6e48a66651b8ef2330be56f564a3cbf93a7`
 **Method:** audit script over PDF text (`cold_read_audit.py`) plus a full rerun of every split-dependent pipeline stage under the grouped split.
 
 ### What changed
@@ -17,7 +17,8 @@
 - H1 is falsified as stated (LightGBM does not match the forest everywhere): Edge multi −0.0216 (0/8 wins), ToN multi −0.0831 (3/8, Random Forest bimodal 0.818/0.953), UNSW multi +0.0139 (8/8). H2 holds on UNSW-NB15 only.
 - XGBoost is non-dominated in all six settings at 0.7–12.2 MB and beats LightGBM on both multi-class tasks where LightGBM is off the Pareto front (Edge 0.8602 vs 0.8488, ToN 0.8333 vs 0.8192).
 - Alerted-class TreeSHAP costs 1.9–5.1 ms; all-class 27.5–54.5 ms (11–15×). Corrected alert-path budget: portable 16.1–18.9 ms (crypto 69–89%), native 3.7–7.0 ms (crypto 22–42%).
-- Abstract trimmed to 248 words.
+- Abstract trimmed to 246 words; it now names the forest's binary F1 lead on Edge-IIoTset.
+- Minor review item 7 fixed: Table 1 roles are Primary/Secondary (no cross-evaluation implication), the abstract no longer says "cross-dataset", the DOCX metadata subject is neutral, dash-placeholder wording is unambiguous, PR AUC is reported, `-0.0000` is gone from the paired table, Table 3 does not repeat macro-F1 in the F1 column, and the conclusion has a no-single-winner paragraph.
 
 ### Findings
 

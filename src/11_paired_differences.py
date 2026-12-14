@@ -75,11 +75,17 @@ def main() -> None:
         "| Dataset | Task | Metric | Mean diff | SD diff | Split interval | LGBM wins |",
         "|---|---|---|---:|---:|---|---:|",
     ]
+    def signed(v: float, nd: int = 4) -> str:
+        # Avoid "-0.0000": a value that rounds to zero is shown without a sign.
+        if abs(v) < 0.5 * 10 ** -nd:
+            v = 0.0
+        return f"{v:+.{nd}f}"
+
     for _, r in df.iterrows():
         lines.append(
             f"| {DISPLAY.get(r['dataset'], r['dataset'])} | {r['task']} | {r['metric']} | "
-            f"{r['mean_diff']:+.4f} | {r['sd_diff']:.4f} | "
-            f"[{r['ci95_low']:+.4f}, {r['ci95_high']:+.4f}] | {r['lgbm_wins']}/8 |"
+            f"{signed(r['mean_diff'])} | {r['sd_diff']:.4f} | "
+            f"[{signed(r['ci95_low'])}, {signed(r['ci95_high'])}] | {r['lgbm_wins']}/8 |"
         )
     lines += [
         "",

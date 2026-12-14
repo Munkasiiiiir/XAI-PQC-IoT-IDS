@@ -8,7 +8,7 @@ Eight paired seeds per dataset/task. Diff = LightGBM - Random Forest on the same
 | Edge-IIoTset | binary | macro_f1 | -0.0237 | 0.0026 | [-0.0258, -0.0215] | 0/8 |
 | Edge-IIoTset | multiclass | macro_f1 | -0.0216 | 0.0020 | [-0.0233, -0.0199] | 0/8 |
 | ToN-IoT | binary | f1 | +0.0001 | 0.0001 | [+0.0000, +0.0002] | 6/8 |
-| ToN-IoT | binary | macro_f1 | +0.0002 | 0.0002 | [-0.0000, +0.0004] | 5/8 |
+| ToN-IoT | binary | macro_f1 | +0.0002 | 0.0002 | [+0.0000, +0.0004] | 5/8 |
 | ToN-IoT | multiclass | macro_f1 | -0.0831 | 0.0695 | [-0.1411, -0.0250] | 3/8 |
 | UNSW-NB15 | binary | f1 | -0.0015 | 0.0006 | [-0.0020, -0.0010] | 0/8 |
 | UNSW-NB15 | binary | macro_f1 | +0.0003 | 0.0008 | [-0.0003, +0.0010] | 4/8 |
