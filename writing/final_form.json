@@ -1,10 +1,10 @@
 {
   "built_utc": "2026-12-13",
   "pdf_file": "Neurocomputing_Manuscript_revised_jbw.pdf",
-  "pdf_sha256": "83bd129581a299b3ca2874d08a2c9d9717d5783dca5f2bee5aa7ab32ec55ede8",
-  "pdf_pages": 23,
+  "pdf_sha256": "f773da40d1186fb494a5e174bca0edb370d64b64110ab693ac61220584714082",
+  "pdf_pages": 24,
   "source_docx": "Neurocomputing_Manuscript_revised_jbw.docx",
-  "source_docx_sha256": "28ba3bfed8e8b20e299aa70826d0796dc1acde1b31030067b3f0473c6f208953",
+  "source_docx_sha256": "22866a344a1c8c9593b656218e69774470d19a7762068306cc96e9a7f744723b",
   "abstract_words": 246,
   "figures": 9,
   "tables": 9,
@@ -12,7 +12,7 @@
   "engine": "Microsoft Word export (PDF)",
   "venue": "IEEE Access (primary, per writing/venue_decision.json)",
   "template_applied": false,
-  "template_note": "Current PDF is a single-column review layout. Convert to the IEEE Access template before submission; re-check length after conversion (23 pages now).",
+  "template_note": "Current PDF is a single-column review layout. Convert to the IEEE Access template before submission; re-check length after conversion (24 pages now).",
   "cold_read_verdict": "FIX-THEN-SUBMIT",
   "provenance": {
     "v1_pdf": "Neurocomputing_Manuscript_revised.pdf",
@@ -31,7 +31,7 @@
   "reviewer_blocker_6_resolved": "Evaluation validity addressed with a grouped split on a stable hash of each leakage-filtered feature vector (all rows kept, whole groups on one side, test fold closest to 20% of rows). Measured on the old split, 53.7% of ToN-IoT and 45.3% of UNSW-NB15 test rows shared a feature vector with training (4.1% Edge-IIoTset); the grouped split reports zero twins at every seed. The leakage sentinel now covers ordinal-encoded categoricals and adds a duplicate probe. All split-dependent stages were rerun (24 benchmark runs, paired differences, operational analysis, cost protocol, alert protocol, faithfulness, local faithfulness, deletion curves, capacity-matched baselines, leaf sensitivity, figures). ToN-IoT multi-class LightGBM falls from 0.9543 to 0.8192 +/- 0.0016 (xss 0.929 to 0.004, ransomware 0.948 to 0.558), showing the random-split score was substantially duplicate-driven. H1 is falsified as stated and H2 holds only on UNSW-NB15; the Random Forest ToN-IoT multi-class mean is bimodal (0.818/0.953) and read as instability. Paired intervals are described as split-to-split variability, not population confidence. Hyperparameter provenance is stated, the 31/63/127-leaf check is reported (max F1 movement 0.0048), and Table A2 discloses realised per-class test fractions.",
   "open_blockers": [
     "T1 author metadata: affiliations a/b, corresponding email, funding statement (highlighted placeholders in the manuscript).",
-    "IEEE Access template conversion; re-check length after conversion (23 pages now).",
+    "IEEE Access template conversion; re-check length after conversion (24 pages now).",
     "Zenodo DOI minting and archive deposit (needs the author account)."
   ]
 }

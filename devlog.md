@@ -142,3 +142,11 @@ Gap list: local > fixed-global occlusion is not diagnostic without independent g
 Result: local SHAP gives the larger probability drop than both gain and permutation top-5 in all six settings, but the margin over the better global ranking is +0.008 on ToN-IoT binary and +0.040 on UNSW-NB15 multi-class, against +0.15 on ToN-IoT multi-class and +0.14 on Edge-IIoTset multi-class. On UNSW-NB15 multi-class local (0.5723) is only just above permutation (0.5325) and gain (0.5239), so the local claim there is thin and is labelled thin. Section 5.5 states this; the random-5 control is still far below every global ranking.
 
 DOCX/PDF rebuilt: 23 pages; cold read updated.
+
+## 15 Dec 2026 - Batch versus single-sample TreeSHAP timing
+
+Gap list: the cost protocol times one shap_values call on 200 alerts and divides by their number, so the per-alert cost is a batch quotient. Added src/31_batch_vs_single.py, which re-times the same all-class call and the same one-output slices one alert at a time (seed 42, all datasets and tasks; no training).
+
+Result: single-sample calls cost about ten times the batch quotient. The alerted-class call is 13.4 ms/alert on ToN-IoT, 33.8 on UNSW-NB15 and 17.2 on Edge-IIoTset (10.6 to 10.7x); the all-class call is 5.4 to 11.2x. The reported per-alert figures therefore assume alerts are explained in batches; a deployment that explains each alert as it arrives pays the single-sample cost. Section 5.3 states this, and the limitations call the figures a batching-dependent lower bound.
+
+DOCX/PDF rebuilt: 24 pages; cold read updated.

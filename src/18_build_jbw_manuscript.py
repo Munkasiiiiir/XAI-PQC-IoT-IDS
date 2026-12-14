@@ -837,6 +837,14 @@ def main() -> None:
                "LightGBM (eight-seed means, log scale; panel b shows the per-seed spread of the "
                "all-class cost).")
 
+    para(doc,
+         "Batching matters. Re-timed one alert at a time with the same slices, the alerted-class "
+         "call costs 13.4 ms per alert on ToN-IoT, 33.8 on UNSW-NB15 and 17.2 on Edge-IIoTset, "
+         "10.6 to 10.7 times the batch quotient in Table 5; the all-class call is 5.4 to 11.2 "
+         "times costlier per alert when called one row at a time. The reported per-alert costs "
+         "therefore assume alerts are explained in batches, and a deployment that explains each "
+         "alert on arrival pays the single-sample cost. Batching is a real design lever, not an "
+         "accounting detail.")
     doc.add_heading("5.4. Global attributions", level=2)
     para(doc,
          "Fig. 5 summarises global mean |SHAP| for multi-class LightGBM on all three datasets. "
@@ -1188,7 +1196,9 @@ def main() -> None:
          "node, and implements no key rotation, revocation, replay window or clock-skew handling; "
          "network transport and MCU execution are out of scope. Crypto numbers are host-PC "
          "software values from two backends measured in separate sessions; the paired path in "
-         "Table 9 is the ratio we stand behind, not cross-session absolutes.")
+         "Table 9 is the ratio we stand behind, not cross-session absolutes. The TreeSHAP "
+         "per-alert costs are batch quotients; single-sample calls are about ten times more "
+         "expensive, so those figures are a batching-dependent lower bound.")
 
     # ---- 7. Conclusion (reframe, not summary) ------------------------------
     doc.add_heading("7. Conclusion", level=1)
