@@ -1,0 +1,24 @@
+{
+  "added_after_frozen_plan": true,
+  "alerts_per_model": 200,
+  "created_utc": "2026-12-14T19:42:57Z",
+  "frozen_plan": "writing/preanalysis.json",
+  "k_occlusion": 5,
+  "models": "saved LightGBM binaries per dataset/seed/task",
+  "permutation": {
+    "random_state": "seed",
+    "repeats": 2,
+    "rows": 1000,
+    "scoring": "f1_macro"
+  },
+  "plan_sha256": "4ef4c96f78413af52ac08b4ea78e5f01bf21037af81b633840110c25f112ddd3",
+  "rankings": [
+    "local_shap_top5",
+    "gain_top5",
+    "permutation_top5",
+    "random5"
+  ],
+  "reason": "Local > fixed-global occlusion is not diagnostic: add gain and permutation importance as independent global rankings and occlude them on the same alerts.",
+  "replacement": "numeric training median; categorical training mode",
+  "selective_reporting": "none; all datasets, seeds and tasks are reported"
+}

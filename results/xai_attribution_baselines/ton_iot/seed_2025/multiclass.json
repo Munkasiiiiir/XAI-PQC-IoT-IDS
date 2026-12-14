@@ -1,0 +1,38 @@
+{
+  "dataset": "ton_iot",
+  "seed": 2025,
+  "task": "multiclass",
+  "n_alerts": 200,
+  "k_occlusion": 5,
+  "local": {
+    "mean_probability_drop": 0.941851,
+    "flip_rate": 0.99
+  },
+  "random": {
+    "mean_probability_drop": 0.22258,
+    "flip_rate": 0.215
+  },
+  "gain": {
+    "mean_probability_drop": 0.788542,
+    "flip_rate": 0.75
+  },
+  "permutation": {
+    "mean_probability_drop": 0.621607,
+    "flip_rate": 0.54
+  },
+  "gain_top_features": [
+    "src_ip_bytes",
+    "conn_state",
+    "src_bytes",
+    "duration",
+    "src_pkts"
+  ],
+  "permutation_top_features": [
+    "src_ip_bytes",
+    "conn_state",
+    "dst_ip_bytes",
+    "src_bytes",
+    "src_pkts"
+  ],
+  "measured_utc": "2026-12-14T19:57:46Z"
+}

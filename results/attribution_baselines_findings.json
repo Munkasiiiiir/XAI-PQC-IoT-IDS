@@ -1,0 +1,218 @@
+{
+  "ton_iot": {
+    "binary": {
+      "n_seeds": 8,
+      "local_mean_probability_drop": {
+        "mean": 0.014977,
+        "sd": 0.012937
+      },
+      "local_flip_rate": {
+        "mean": 0.009375,
+        "sd": 0.020605
+      },
+      "gain_mean_probability_drop": {
+        "mean": 0.006501,
+        "sd": 0.004835
+      },
+      "gain_flip_rate": {
+        "mean": 0.0025,
+        "sd": 0.00378
+      },
+      "permutation_mean_probability_drop": {
+        "mean": 0.006244,
+        "sd": 0.011202
+      },
+      "permutation_flip_rate": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "random_mean_probability_drop": {
+        "mean": 0.010574,
+        "sd": 0.005643
+      },
+      "random_flip_rate": {
+        "mean": 0.005625,
+        "sd": 0.006781
+      }
+    },
+    "multiclass": {
+      "n_seeds": 8,
+      "local_mean_probability_drop": {
+        "mean": 0.925639,
+        "sd": 0.021262
+      },
+      "local_flip_rate": {
+        "mean": 0.950625,
+        "sd": 0.030873
+      },
+      "gain_mean_probability_drop": {
+        "mean": 0.772683,
+        "sd": 0.055568
+      },
+      "gain_flip_rate": {
+        "mean": 0.77,
+        "sd": 0.043753
+      },
+      "permutation_mean_probability_drop": {
+        "mean": 0.71002,
+        "sd": 0.129934
+      },
+      "permutation_flip_rate": {
+        "mean": 0.725,
+        "sd": 0.164121
+      },
+      "random_mean_probability_drop": {
+        "mean": 0.224495,
+        "sd": 0.026317
+      },
+      "random_flip_rate": {
+        "mean": 0.229375,
+        "sd": 0.016995
+      }
+    }
+  },
+  "unsw_nb15": {
+    "binary": {
+      "n_seeds": 8,
+      "local_mean_probability_drop": {
+        "mean": 0.107458,
+        "sd": 0.046311
+      },
+      "local_flip_rate": {
+        "mean": 0.053125,
+        "sd": 0.041913
+      },
+      "gain_mean_probability_drop": {
+        "mean": 0.010091,
+        "sd": 0.015009
+      },
+      "gain_flip_rate": {
+        "mean": 0.015,
+        "sd": 0.013093
+      },
+      "permutation_mean_probability_drop": {
+        "mean": 0.046559,
+        "sd": 0.019392
+      },
+      "permutation_flip_rate": {
+        "mean": 0.041875,
+        "sd": 0.026718
+      },
+      "random_mean_probability_drop": {
+        "mean": 0.008414,
+        "sd": 0.006213
+      },
+      "random_flip_rate": {
+        "mean": 0.010625,
+        "sd": 0.009797
+      }
+    },
+    "multiclass": {
+      "n_seeds": 8,
+      "local_mean_probability_drop": {
+        "mean": 0.572284,
+        "sd": 0.033073
+      },
+      "local_flip_rate": {
+        "mean": 0.76375,
+        "sd": 0.034615
+      },
+      "gain_mean_probability_drop": {
+        "mean": 0.523874,
+        "sd": 0.038692
+      },
+      "gain_flip_rate": {
+        "mean": 0.68625,
+        "sd": 0.066855
+      },
+      "permutation_mean_probability_drop": {
+        "mean": 0.532533,
+        "sd": 0.029007
+      },
+      "permutation_flip_rate": {
+        "mean": 0.7175,
+        "sd": 0.037033
+      },
+      "random_mean_probability_drop": {
+        "mean": 0.078762,
+        "sd": 0.01912
+      },
+      "random_flip_rate": {
+        "mean": 0.170625,
+        "sd": 0.033106
+      }
+    }
+  },
+  "edge_iiot": {
+    "binary": {
+      "n_seeds": 8,
+      "local_mean_probability_drop": {
+        "mean": 0.47069,
+        "sd": 0.026528
+      },
+      "local_flip_rate": {
+        "mean": 0.55,
+        "sd": 0.103923
+      },
+      "gain_mean_probability_drop": {
+        "mean": 0.32309,
+        "sd": 0.036068
+      },
+      "gain_flip_rate": {
+        "mean": 0.4475,
+        "sd": 0.081984
+      },
+      "permutation_mean_probability_drop": {
+        "mean": 0.16953,
+        "sd": 0.075706
+      },
+      "permutation_flip_rate": {
+        "mean": 0.206875,
+        "sd": 0.148875
+      },
+      "random_mean_probability_drop": {
+        "mean": 0.009081,
+        "sd": 0.00529
+      },
+      "random_flip_rate": {
+        "mean": 0.013125,
+        "sd": 0.010329
+      }
+    },
+    "multiclass": {
+      "n_seeds": 8,
+      "local_mean_probability_drop": {
+        "mean": 0.842854,
+        "sd": 0.019516
+      },
+      "local_flip_rate": {
+        "mean": 0.94625,
+        "sd": 0.010938
+      },
+      "gain_mean_probability_drop": {
+        "mean": 0.639147,
+        "sd": 0.049751
+      },
+      "gain_flip_rate": {
+        "mean": 0.720625,
+        "sd": 0.043379
+      },
+      "permutation_mean_probability_drop": {
+        "mean": 0.699555,
+        "sd": 0.068616
+      },
+      "permutation_flip_rate": {
+        "mean": 0.763125,
+        "sd": 0.057504
+      },
+      "random_mean_probability_drop": {
+        "mean": 0.122929,
+        "sd": 0.029897
+      },
+      "random_flip_rate": {
+        "mean": 0.1475,
+        "sd": 0.029399
+      }
+    }
+  }
+}

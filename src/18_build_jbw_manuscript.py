@@ -159,6 +159,7 @@ def main() -> None:
     class_frac = load(root / "grouped_split_class_fractions.json") if (root / "grouped_split_class_fractions.json").exists() else {}
     flow_cost = load(root / "flow_cost.json") if (root / "flow_cost.json").exists() else {}
     mlp = load(root / "mlp_baseline_findings.json") if (root / "mlp_baseline_findings.json").exists() else {}
+    attr_base = load(root / "attribution_baselines_findings.json") if (root / "attribution_baselines_findings.json").exists() else {}
     rf_cost = {}
     for _task in ("binary", "multiclass"):
         _p = root / "rf_explainer_cost" / f"paired_ton_iot_{_task}.json"
@@ -903,6 +904,31 @@ def main() -> None:
              "the claim we keep: a per-alert attribution ranks decision-critical features above "
              "chance, which is a local, decision-level statement and nothing more. It does not "
              "repair the global ranking, and we do not present it as if it did.")
+    if attr_base:
+        margins = []
+        for ds in DISPLAY:
+            for t in ("binary", "multiclass"):
+                e = attr_base.get(ds, {}).get(t)
+                if not e:
+                    continue
+                best_global = max(e["gain_mean_probability_drop"]["mean"],
+                                  e["permutation_mean_probability_drop"]["mean"])
+                margins.append((e["local_mean_probability_drop"]["mean"] - best_global, ds, t))
+        if margins:
+            lo = min(margins)
+            hi = max(margins)
+            wins = sum(1 for m, _, _ in margins if m > 0)
+            wins_text = "all six" if wins == 6 else f"{wins} of six"
+            task_label = {"binary": "binary", "multiclass": "multi-class"}
+            thin = [f"{DISPLAY[ds]} {task_label[t]} ({m:+.3f})" for m, ds, t in margins if m < 0.05]
+            para(doc,
+                 f"Two independent global rankings sharpen that control. Against the top-5 "
+                 f"chosen by LightGBM gain importance and by permutation importance, occluded on "
+                 f"the same alerts, the local SHAP order gives the larger probability drop in "
+                 f"{wins_text} settings, with the margin over the better global ranking ranging "
+                 f"from {lo[0]:+.3f} ({DISPLAY[lo[1]]} {task_label[lo[2]]}) to {hi[0]:+.3f} "
+                 f"({DISPLAY[hi[1]]} {task_label[hi[2]]}). Margins below 0.05 are thin and are not presented "
+                 f"as decisive: {', '.join(thin) if thin else 'none'}.")
     para(doc,
          "Ordered deletion curves agree with the local, not the global, reading: against a "
          "random-order baseline the local order drops probability faster in five of six settings "

@@ -134,3 +134,11 @@ Gap list: the size-quality comparison had no neural point, and the explainer pro
 Result: the MLP is 0.1 MB, macro-F1 0.9783/0.5611 on ToN-IoT, 0.9231/0.4544 on UNSW-NB15 and 0.7835/0.6122 on Edge-IIoTset (binary/multi-class). It is the smallest model measured, competitive on binary and well behind on multi-class. Alert shares are 0.777/0.777 (ToN), 0.606/0.678 (UNSW) and 0.815/0.860 (Edge); the multi-class alerted-class cost is therefore 1.6-3.4 s per 1,000 flows against 23.7-37.0 s all-class. The shares are properties of the attack-heavy test splits, not deployment base rates, and the text says so.
 
 Manuscript: Table 4 gains the MLP rows (marked outside the five-method Pareto front), Fig. 2 gains its points, Section 5.1 and 6.1 describe it, and Table 5 gains alert-share and ms/1k-flows columns. DOCX/PDF rebuilt: 23 pages; cold read updated.
+
+## 15 Dec 2026 - Attribution baselines for the local-occlusion claim
+
+Gap list: local > fixed-global occlusion is not diagnostic without independent global rankings. Added src/30_attribution_baselines.py (plan writing/attribution_baselines_plan.json): for every dataset/seed/task it occludes the top-5 by local SHAP, LightGBM gain importance, permutation importance (1,000 rows, two repeats, macro-F1) and the random-5 control on the same 200 alerts. Output in results/xai_attribution_baselines/, findings in results/attribution_baselines_findings.json.
+
+Result: local SHAP gives the larger probability drop than both gain and permutation top-5 in all six settings, but the margin over the better global ranking is +0.008 on ToN-IoT binary and +0.040 on UNSW-NB15 multi-class, against +0.15 on ToN-IoT multi-class and +0.14 on Edge-IIoTset multi-class. On UNSW-NB15 multi-class local (0.5723) is only just above permutation (0.5325) and gain (0.5239), so the local claim there is thin and is labelled thin. Section 5.5 states this; the random-5 control is still far below every global ranking.
+
+DOCX/PDF rebuilt: 23 pages; cold read updated.

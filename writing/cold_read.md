@@ -6,7 +6,7 @@
 
 **Built PDF:** `Neurocomputing_Manuscript_revised_jbw.pdf` (23 pages, paper 6 folder)
 **Source:** `Neurocomputing_Manuscript_revised_jbw.docx`, built by `src/18_build_jbw_manuscript.py`
-**Hashes:** PDF `8996af0b2df8574e7832d8cbd99999b1ce31e818200a9a18b3e0ce4b3bc362c6`; DOCX `70e049d08ee29294dcef5e7e305e89d9b5b78cc884d8dae1884bcc8e2848d3d8`
+**Hashes:** PDF `83bd129581a299b3ca2874d08a2c9d9717d5783dca5f2bee5aa7ab32ec55ede8`; DOCX `28ba3bfed8e8b20e299aa70826d0796dc1acde1b31030067b3f0473c6f208953`
 **Method:** audit script over PDF text (`cold_read_audit.py`) plus a full rerun of every split-dependent pipeline stage under the grouped split.
 
 ### What changed
@@ -20,6 +20,7 @@
 - Abstract trimmed to 246 words; it now names the forest's binary F1 lead on Edge-IIoTset.
 - Minor review item 7 fixed: Table 1 roles are Primary/Secondary (no cross-evaluation implication), the abstract no longer says "cross-dataset", the DOCX metadata subject is neutral, dash-placeholder wording is unambiguous, PR AUC is reported, `-0.0000` is gone from the paired table, Table 3 does not repeat macro-F1 in the F1 column, and the conclusion has a no-single-winner paragraph.
 - Gap list additions: an equal-effort MLP baseline (48 fits, 0.1 MB, macro-F1 0.9783/0.5611 ToN, 0.9231/0.4544 UNSW, 0.7835/0.6122 Edge binary/multi) is in Table 4 and Fig. 2; Table 5 adds alert share and alerted-class ms per 1,000 flows (1.6-3.4 s vs 23.7-37.0 s all-class).
+- Attribution baselines (src/30): local SHAP gives the larger occlusion drop than both gain and permutation top-5 in all six settings, but the margin is thin on UNSW-NB15 multi-class (+0.040) and ToN-IoT binary (+0.008), stated as thin in §5.5.
 
 ### Findings
 
