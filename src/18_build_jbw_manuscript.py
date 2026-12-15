@@ -541,7 +541,8 @@ def main() -> None:
          "inspecting three-seed variance, especially on UNSW. The extension carries its own hash; "
          "the frozen learner plan is unchanged and no runs are dropped. Each master seed drives "
          "both the split and every model's random_state. We report mean \u00b1 SD, paired per-seed "
-         "differences with their range and sign count, and no p-values. Because all eight seeds "
+         "differences with their range and sign count, and the Nadeau-Bengio corrected resampled "
+         "t-test. Because all eight seeds "
          "reuse the same dataset, the resamples are not independent: the intervals describe "
          "split-to-split variability on that dataset, not population uncertainty.")
     doc.add_heading("4.5. Alert-level TreeSHAP", level=2)
@@ -707,7 +708,10 @@ def main() -> None:
          "stated: LightGBM does not match or exceed the forest on every dataset. H2 holds on "
          "UNSW-NB15, where LightGBM is about 41 times smaller and 0.0139 macro-F1 ahead, but not "
          "on Edge-IIoTset, where the forest is about 29 times larger and 0.0216 ahead; on ToN-IoT "
-         "the forest's higher mean is the unstable one described above. The footprint advantage "
+         "the forest's higher mean is the unstable one described above. A Nadeau-Bengio "
+         "corrected resampled t-test, which accounts for the overlapping seeds, makes every one "
+         "of those differences significant at p < 0.05 except the UNSW-NB15 binary macro-F1 "
+         "difference (+0.0003, p = 0.084). The footprint advantage "
          "also costs latency: multi-class Random Forest inference is faster per sample "
          "(0.0124\u20130.0311 ms) than LightGBM (0.2327\u20130.4209 ms).")
     para(doc,

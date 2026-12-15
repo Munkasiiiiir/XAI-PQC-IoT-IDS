@@ -182,3 +182,11 @@ Reviewer questions answered from the current artifacts, and two clarifications a
 The remaining questions are answered by existing text or data: no re-dedupe is done because identical post-drop vectors are grouped (§4.2); no timestamp or port field remains in the 30 ToN-IoT features; the all-class cost does cover K outputs (Table 5 separates it from the alerted class); the 6.9 ms ML-DSA figure came from a removed build and both current backends are named in Table 7; pruned RF at 8.0 MB is 0.042 macro-F1 behind LightGBM on ToN-IoT multi-class, so no; hyperparameters were frozen before the campaign with no test tuning (§4.3); and Table 6's global and Section 5.5's local occlusion do use the same 200 alerts per model (same sampling code and seed), differing only in ranking.
 
 DOCX/PDF rebuilt: 24 pages; cold read updated.
+
+## 15 Dec 2026 - Nadeau-Bengio corrected paired test
+
+Fix list (statistics): the paired intervals were naive t intervals over eight overlapping resamples of one dataset. src/11_paired_differences.py now applies the Nadeau-Bengio correction (variance scaled by 1/k + n_test/n_train, df = k-1) and writes the corrected interval and p-value beside the mean difference and sign count; the naive interval is kept in the CSV for comparison. Section 4.4 names the test and Section 5.1 reports the outcome.
+
+Result: every paired difference is significant at p < 0.05 under the correction except UNSW-NB15 binary macro-F1 (+0.0003, p = 0.084). Edge binary p < 0.001, ToN multi-class p = 0.0009 (despite the bimodal forest), UNSW multi-class p < 0.001.
+
+DOCX/PDF rebuilt: 24 pages; cold read updated.

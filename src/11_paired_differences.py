@@ -3,8 +3,10 @@
 
 Reads results/runs.csv only. For each dataset and task it reports, for the
 primary metric (binary F1; multi-class macro-F1) and for macro-F1 in both
-tasks: mean paired difference, SD of the difference, 95% t interval and wins.
-Effect sizes lead; no p-values are reported.
+tasks: mean paired difference, SD of the difference, wins, and a
+Nadeau-Bengio corrected resampled t statistic with its interval and p-value.
+The correction accounts for the k resamples sharing one dataset; a naive t
+interval over the same differences is optimistic. Effect sizes lead.
 """
 
 from __future__ import annotations
@@ -27,12 +29,29 @@ def paired(g: pd.DataFrame, metric: str) -> dict:
     sd = float(diff.std(ddof=1)) if len(diff) > 1 else 0.0
     se = sd / np.sqrt(len(diff)) if len(diff) > 1 else 0.0
     lo, hi = stats.t.interval(0.95, len(diff) - 1, loc=mean, scale=se)
+    k = len(diff)
+    n_train = float(g["n_train"].iloc[0])
+    n_test = float(g["n_test"].iloc[0])
+    if k > 1 and sd > 0:
+        # Nadeau-Bengio: var of the mean with k overlapping resamples of one dataset.
+        se_nb = float(np.sqrt((1.0 / k + n_test / n_train) * sd ** 2 / k))
+        t_nb = mean / se_nb
+        p_nb = float(2 * (1 - stats.t.cdf(abs(t_nb), k - 1)))
+        lo_nb, hi_nb = stats.t.interval(0.95, k - 1, loc=mean, scale=se_nb)
+    else:
+        se_nb = t_nb = p_nb = float("nan")
+        lo_nb = hi_nb = float("nan")
     return {
         "n_seeds": int(len(diff)),
         "mean_diff": round(mean, 6),
         "sd_diff": round(sd, 6),
         "ci95_low": round(float(lo), 6),
         "ci95_high": round(float(hi), 6),
+        "nb_se": round(se_nb, 6),
+        "t_nb": round(t_nb, 4),
+        "p_nb": round(p_nb, 6),
+        "ci95_nb_low": round(float(lo_nb), 6),
+        "ci95_nb_high": round(float(hi_nb), 6),
         "lgbm_wins": int((diff > 0).sum()),
         "ties": int((diff == 0).sum()),
     }
@@ -72,8 +91,8 @@ def main() -> None:
         "",
         "Eight paired seeds per dataset/task. Diff = LightGBM - Random Forest on the same seed.",
         "",
-        "| Dataset | Task | Metric | Mean diff | SD diff | Split interval | LGBM wins |",
-        "|---|---|---|---:|---:|---|---:|",
+        "| Dataset | Task | Metric | Mean diff | SD diff | NB interval | p (NB) | LGBM wins |",
+        "|---|---|---|---:|---:|---|---:|---:|",
     ]
     def signed(v: float, nd: int = 4) -> str:
         # Avoid "-0.0000": a value that rounds to zero is shown without a sign.
@@ -85,12 +104,13 @@ def main() -> None:
         lines.append(
             f"| {DISPLAY.get(r['dataset'], r['dataset'])} | {r['task']} | {r['metric']} | "
             f"{signed(r['mean_diff'])} | {r['sd_diff']:.4f} | "
-            f"[{signed(r['ci95_low'])}, {signed(r['ci95_high'])}] | {r['lgbm_wins']}/8 |"
+            f"[{signed(r['ci95_nb_low'])}, {signed(r['ci95_nb_high'])}] | {r['p_nb']:.4f} | {r['lgbm_wins']}/8 |"
         )
     lines += [
         "",
-        "Reading: the interval is split-to-split variability on one shared dataset, not a "
-        "population confidence interval; the eight resamples are not independent. A sign count "
+        "Reading: the interval and p-value use the Nadeau-Bengio correction for eight "
+        "overlapping resamples of one shared dataset, so they are not population confidence "
+        "intervals; a naive t interval over the same differences is narrower. A sign count "
         "of 8/8 or 0/8 means the ordering held on every seed.",
         "",
     ]
