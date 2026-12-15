@@ -9,11 +9,11 @@
     "full_path_ms": 18.930271018106023,
     "crypto_share": 0.8859302639650182,
     "sign_share": 0.8613875619849128,
-    "crypto_ms_native": 1.5549,
-    "sign_ms_native": 1.2395,
-    "full_path_ms_native": 3.7142710181060195,
-    "crypto_share_native": 0.4186285794494539,
-    "sign_share_native": 0.3337128588511147
+    "crypto_ms_native": 1.3191,
+    "sign_ms_native": 1.0646,
+    "full_path_ms_native": 3.4784710181060197,
+    "crypto_share_native": 0.37921833849811176,
+    "sign_share_native": 0.30605400891902795
   },
   {
     "dataset": "edge_iiot",
@@ -25,11 +25,11 @@
     "full_path_ms": 17.509016926399354,
     "crypto_share": 0.8725161477778993,
     "sign_share": 0.8477117854413034,
-    "crypto_ms_native": 1.5549,
-    "sign_ms_native": 1.2395,
-    "full_path_ms_native": 3.787016926399355,
-    "crypto_share_native": 0.41058702145236464,
-    "sign_share_native": 0.32730247159959225
+    "crypto_ms_native": 1.3191,
+    "sign_ms_native": 1.0646,
+    "full_path_ms_native": 3.5512169263993547,
+    "crypto_share_native": 0.37145013310619135,
+    "sign_share_native": 0.2997845589453804
   },
   {
     "dataset": "ton_iot",
@@ -41,11 +41,11 @@
     "full_path_ms": 17.00597090833044,
     "crypto_share": 0.7233282984139622,
     "sign_share": 0.7030001441519401,
-    "crypto_ms_native": 1.5549,
-    "sign_ms_native": 1.2395,
-    "full_path_ms_native": 6.259970908330438,
-    "crypto_share_native": 0.24838773578497328,
-    "sign_share_native": 0.19800411505915133
+    "crypto_ms_native": 1.3191,
+    "sign_ms_native": 1.0646,
+    "full_path_ms_native": 6.024170908330438,
+    "crypto_share_native": 0.2189678911957663,
+    "sign_share_native": 0.17672141381776424
   },
   {
     "dataset": "ton_iot",
@@ -57,11 +57,11 @@
     "full_path_ms": 16.065109143791364,
     "crypto_share": 0.7850864807149048,
     "sign_share": 0.7630573742312572,
-    "crypto_ms_native": 1.5549,
-    "sign_ms_native": 1.2395,
-    "full_path_ms_native": 5.0075091437913635,
-    "crypto_share_native": 0.3105136616530928,
-    "sign_share_native": 0.2475282549482337
+    "crypto_ms_native": 1.3191,
+    "sign_ms_native": 1.0646,
+    "full_path_ms_native": 4.771709143791362,
+    "crypto_share_native": 0.2764418283365672,
+    "sign_share_native": 0.22310664123046733
   },
   {
     "dataset": "unsw_nb15",
@@ -73,11 +73,11 @@
     "full_path_ms": 16.897144165498784,
     "crypto_share": 0.7160440771230674,
     "sign_share": 0.6960229423865388,
-    "crypto_ms_native": 1.5549,
-    "sign_ms_native": 1.2395,
-    "full_path_ms_native": 6.3529441654987835,
-    "crypto_share_native": 0.24475266262283,
-    "sign_share_native": 0.19510638968486577
+    "crypto_ms_native": 1.3191,
+    "sign_ms_native": 1.0646,
+    "full_path_ms_native": 6.117144165498783,
+    "crypto_share_native": 0.21563984178104495,
+    "sign_share_native": 0.17403546020779356
   },
   {
     "dataset": "unsw_nb15",
@@ -89,10 +89,10 @@
     "full_path_ms": 17.5458929980881,
     "crypto_share": 0.6926749183597738,
     "sign_share": 0.6735422358547237,
-    "crypto_ms_native": 1.5549,
-    "sign_ms_native": 1.2395,
-    "full_path_ms_native": 6.947192998088097,
-    "crypto_share_native": 0.22381701507758836,
-    "sign_share_native": 0.1784173838759218
+    "crypto_ms_native": 1.3191,
+    "sign_ms_native": 1.0646,
+    "full_path_ms_native": 6.711392998088097,
+    "crypto_share_native": 0.19654638021879775,
+    "sign_share_native": 0.15862578756798731
   }
 ]

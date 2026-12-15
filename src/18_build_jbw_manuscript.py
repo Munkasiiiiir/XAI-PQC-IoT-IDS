@@ -1224,8 +1224,8 @@ def main() -> None:
          "Reporting ML-KEM and ML-DSA next to boosting detection costs clarifies that signing, "
          "not encapsulation, is the cryptographic bottleneck on this host, on either backend. The "
          "backend then decides whether cryptography or explanation bounds the path: the portable "
-         "soft backend signs at about 13 ms and dominates, while the native provider signs at "
-         "about 1 ms and explanation leads. We do not claim side-channel hardness or a complete "
+         "soft backend's signing dominates the path, while the native provider signs an order of "
+         "magnitude faster and explanation leads. We do not claim side-channel hardness or a complete "
          "quantum-safe gateway.")
     doc.add_heading("6.5. Limitations", level=2)
     para(doc,
@@ -1257,8 +1257,8 @@ def main() -> None:
          "sits after the classifier: explaining the alert, deciding whether "
          "the explanation means anything, and authenticating the record so the gateway can act on "
          "it. Across eight seeds and three datasets, explaining the alerted class costs a few "
-         "milliseconds. With the portable post-quantum backend signing costs about thirteen and "
-         "dominates the path; with a native provider it costs about one, and the explanation, not "
+         "milliseconds. With the portable post-quantum backend signing dominates the path; with "
+         "a native provider it is an order of magnitude cheaper, and the explanation, not "
          "the signature, is the largest stage. Which of the two binds is an engineering choice, "
          "and naming it is part of the price. The "
          "global SHAP ranking, which the field has learned to display first, does not survive the "

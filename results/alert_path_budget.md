@@ -17,9 +17,9 @@ Native crypto term is the paired per-alert authentication path from results/pqc_
 
 | Dataset / task | Full path (ms) | Crypto share | Sign share |
 |---|---:|---:|---:|
-| edge_iiot / binary | 3.71 | 42% | 33% |
-| edge_iiot / multiclass | 3.79 | 41% | 33% |
-| ton_iot / binary | 6.26 | 25% | 20% |
-| ton_iot / multiclass | 5.01 | 31% | 25% |
-| unsw_nb15 / binary | 6.35 | 24% | 20% |
-| unsw_nb15 / multiclass | 6.95 | 22% | 18% |
+| edge_iiot / binary | 3.48 | 38% | 31% |
+| edge_iiot / multiclass | 3.55 | 37% | 30% |
+| ton_iot / binary | 6.02 | 22% | 18% |
+| ton_iot / multiclass | 4.77 | 28% | 22% |
+| unsw_nb15 / binary | 6.12 | 22% | 17% |
+| unsw_nb15 / multiclass | 6.71 | 20% | 16% |

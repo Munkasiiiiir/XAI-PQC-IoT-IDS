@@ -1,0 +1,28 @@
+{
+  "added_after_frozen_plan": true,
+  "created_utc": "2026-12-15T00:00:00Z",
+  "frozen_plan": "writing/preanalysis.json",
+  "native": {
+    "iterations": 1000,
+    "path_alerts": 500,
+    "script": "src/22_native_pqc_benchmark.py",
+    "warmup": 30
+  },
+  "no_overwrite": "the 500-iteration files are archived before the rerun",
+  "outputs": [
+    "results/pqc_benchmarks.csv",
+    "results/native_pqc_benchmarks.csv",
+    "results/native_pqc_benchmarks_meta.json",
+    "results/pqc_backend_comparison.md",
+    "results/pqc_backend_path.json",
+    "results/pqc_backend_path.md"
+  ],
+  "paired_path": "src/22 reruns the 500-alert paired authentication path in the same session; its backend order is alternated per alert",
+  "plan_sha256": "ef93f4c32d9783687349839ef392d76b8184de8c450ac0eb61a553af078beed6",
+  "portable": {
+    "iterations": 1000,
+    "script": "src/05_pqc_benchmark.py"
+  },
+  "reason": "Fix list item 2 asked for at least 1,000 iterations with median, p95 and SD. The 500-iteration outputs are archived at _pqc_500_archive/ (outside the repository) before this rerun.",
+  "selective_reporting": "none"
+}

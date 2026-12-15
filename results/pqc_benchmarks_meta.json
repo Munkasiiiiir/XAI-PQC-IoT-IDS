@@ -2,7 +2,7 @@
   "environment": "host_pc_software_only",
   "hardware_claims": "none",
   "library": "pqcrypto 1.0.0 + cryptography",
-  "iterations": 500,
+  "iterations": 1000,
   "warmup": 30,
   "estimator": "mean of per-operation wall-clock times",
   "variance_note": "Host-PC timings vary across sessions; treat differences below roughly 30% as noise.",

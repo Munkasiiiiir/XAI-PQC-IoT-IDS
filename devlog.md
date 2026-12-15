@@ -190,3 +190,11 @@ Fix list (statistics): the paired intervals were naive t intervals over eight ov
 Result: every paired difference is significant at p < 0.05 under the correction except UNSW-NB15 binary macro-F1 (+0.0003, p = 0.084). Edge binary p < 0.001, ToN multi-class p = 0.0009 (despite the bimodal forest), UNSW multi-class p < 0.001.
 
 DOCX/PDF rebuilt: 24 pages; cold read updated.
+
+## 15 Dec 2026 - PQC benchmark at 1,000 iterations
+
+Fix list item 2: the component benchmark used 500 iterations. The 500-iteration outputs were archived at `_pqc_500_archive/` and a hashed plan (writing/pqc_benchmark_iters1000_plan.json) records the change; src/05_pqc_benchmark.py now defaults to 1,000 iterations and src/22_native_pqc_benchmark.py was run with --iters 1000.
+
+Result: portable ML-DSA-44 sign 12.44 ms unchanged in order, native ML-DSA-44 sign 0.94 +/- 0.65 ms (median 0.72, p95 2.23), verify 0.17 ms; ML-KEM-768 encaps 0.11 ms, decaps 0.06 ms. The paired path is now portable 10.89 ms, native 1.32 ms, classical 0.24 ms per alert (portable/native 8.25x, portable/classical 45.8x, native/classical 5.55x). Because the absolute values move between sessions, Sections 6.4 and 7 now state the sign ordering and the ratio rather than a specific portable signing millisecond value.
+
+DOCX/PDF rebuilt: 24 pages; cold read updated.

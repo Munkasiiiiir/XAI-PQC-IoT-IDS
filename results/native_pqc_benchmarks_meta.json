@@ -13,7 +13,7 @@
   "logical_processors": 8,
   "platform": "Windows-10-10.0.26100-SP0",
   "python": "3.11.9",
-  "iterations": 500,
+  "iterations": 1000,
   "warmup": 30,
   "estimator": "mean of per-operation wall-clock times; fresh EVP context per operation",
   "binding": "ctypes EVP_PKEY_* one-shot sign/verify, encapsulate/decapsulate",

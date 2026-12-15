@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULT_DIR = ROOT / "results"
 RESULT_DIR.mkdir(parents=True, exist_ok=True)
 
-N_ITERS = 500
+N_ITERS = 1000
 WARMUP = 30
 
 
