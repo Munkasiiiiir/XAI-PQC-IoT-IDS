@@ -166,3 +166,11 @@ Reviewer list of nine assumptions. Seven were already stated where they arise: t
 Three additions: Section 4.6 now says occlusion is off-manifold by construction but that every compared ranking uses the same replacement, so ranking comparisons are unaffected while absolute drops are not deployment effects; Section 4.7 argues the detect-explain-sign order from the envelope itself (the signed payload contains the explanation, so it must precede the signature, and the signature covers both decision and reason); and Section 6.5 states that the grouped split is not a temporal split because the released CSVs carry no usable timestamp. Section 5.4 also cites the interventional result (global top-5 overlap 0.00) as estimator dependence.
 
 DOCX/PDF rebuilt: 24 pages; cold read updated.
+
+## 15 Dec 2026 - Internal-contradiction pass
+
+Reviewer list of four contradictions. Two quoted text that no longer exists in the current build: there is no "locked multi-seed protocol" sentence (Section 4.4 discloses the seed extension and Section 2.1 says only that no post-hoc hyperparameter search was run), and the occlusion numbers 0.48465/0.589 and 0.816/0.625 predate the grouped rerun.
+
+Fixed: the fourth highlight now says the global ranking barely moves under label permutation, which is a failed sanity check, instead of framing it as survival; Section 6.3 says a stable ranking is the failing outcome, not a pass; Table 6's caption states that its occlusion figures are the fixed global top-5 while Section 5.5 reports the per-alert local and random-5 values; and Section 5.3 adds that model size does not order the costs either (all binary LightGBM models are 2.0 MB but range 2.15-4.78 ms, and Edge-IIoTset multi-class is both the largest model and the cheapest at 1.87 ms).
+
+DOCX/PDF rebuilt: 24 pages; cold read updated.

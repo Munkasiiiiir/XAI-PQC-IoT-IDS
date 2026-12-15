@@ -294,7 +294,7 @@ def main() -> None:
         "Size compared against capacity-matched baselines, not only an unconstrained forest",
         "Eight seeds over three datasets separate split variance from model variance",
         "Alerted-class TreeSHAP costs 2\u20135 ms per alert, all-class 11\u201315 times more",
-        "Global |SHAP| rankings survive label permutation on two datasets, so only local relevance is claimed",
+        "Global |SHAP| rankings barely move under label permutation on two datasets - a failed sanity check - so only local relevance is claimed",
         f"Alert authentication is {path_native_total:.1f} ms on a native PQC provider and {path_soft_total:.1f} ms on a portable backend",
     ]:
         para(doc, bullet, style="List Bullet")
@@ -781,7 +781,11 @@ def main() -> None:
          "deployed path. It also explains why a cross-dataset comparison misleads: 15-class "
          "Edge-IIoTset need not be costlier than 10-class UNSW-NB15, because per-tree cost differs "
          "between the two models. Class count enters only through the number of outputs requested, "
-         "and the alert path requests one.")
+         "and the alert path requests one. Model size does not order these costs either: the "
+         "binary LightGBM models are all 2.0 MB yet range from 2.15 to 4.78 ms per alerted-class "
+         "attribution, and Edge-IIoTset multi-class has the largest multi-class model (35.8 MB) "
+         "and the cheapest one (1.87 ms). Per-tree structure and trees per output, not serialized "
+         "size, set the cost.")
     para(doc,
          "Aggregates hide the spread. Edge-IIoTset all-class cost ranges from 24.7 to 30.1 ms "
          "across the eight seeds (mean 27.5, SD 2.3), while its alerted-class cost ranges only "
@@ -979,7 +983,9 @@ def main() -> None:
                "Fig. 6. Faithfulness sanity checks (eight-seed means): ranking correlation after "
                "randomisation and decision change after top-5 occlusion.")
     if faith:
-        add_caption(doc, "Table 6. Faithfulness metrics (eight-seed mean; LightGBM).")
+        add_caption(doc, "Table 6. Faithfulness metrics (eight-seed mean; LightGBM). Occlusion "
+                         "drop and flip rate use the fixed global top-5; Section 5.5 reports the "
+                         "per-alert local and random-5 values.")
         rows = [["Setting", "Model rand. \u03c1", "Data rand. \u03c1", "Occlusion drop", "Flip rate"]]
         for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]:
             if ds not in faith:
@@ -1196,7 +1202,8 @@ def main() -> None:
          "leads the alerted-class path, so an all-class policy would make it the only cost that "
          "matters. The faithfulness results counsel "
          "humility: a "
-         "stable ranking under leaf randomisation is not proof of correctness, and the "
+         "stable ranking under leaf randomisation is the failing outcome, not a pass; "
+         "insensitivity is not correctness, and the "
          "data-randomisation column shows that on ToN-IoT and Edge-IIoTset the global ranking is "
          "insensitive to the labels. Weak binary occlusion shows that the top five features may "
          "not be decision-critical when many weak signals exist. Against the random-5 control, "
