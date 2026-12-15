@@ -479,7 +479,9 @@ def main() -> None:
          "20,569 duplicates before dash placeholders in fields are converted to missing values. "
          "Dropped fields include "
          "src_ip, dst_ip, src_port, dst_port, dns_query, http_uri, http_user_agent, certificate "
-         "subject and issuer fields, and selected MIME and weird add-ons. The targets are label "
+         "subject and issuer fields, and selected MIME and weird add-ons. proto and service are "
+         "kept: they are protocol and Zeek service labels, not identifiers or port proxies. "
+         "The targets are label "
          "(binary) and type (multi-class).")
     para(doc,
          "UNSW-NB15. Train and test CSVs are concatenated, deduplicated on the union and re-split. "
@@ -547,7 +549,9 @@ def main() -> None:
          "Cost is measured in one process on one host PC (Intel Core i7-7700HQ, eight hardware "
          "threads, Windows, Python 3.11, LightGBM 4.7.0, SHAP 0.51.0), with no other measurement "
          "running. Detection latency is the harness protocol: a warmup pass over 1000 rows, then "
-         "five passes over the full test set, reported as mean milliseconds per sample. For each "
+         "five passes over the full test set, reported as mean milliseconds per sample; inference "
+         "is therefore one vectorised batch predict divided by the row count, not a per-row loop. "
+         "For each "
          "LightGBM model we predict on the test set, keep predicted alerts only, and sample 200 of "
          "them uniformly without replacement under the master seed, so the same alerts feed every "
          "cost measurement.")

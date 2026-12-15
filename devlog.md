@@ -174,3 +174,11 @@ Reviewer list of four contradictions. Two quoted text that no longer exists in t
 Fixed: the fourth highlight now says the global ranking barely moves under label permutation, which is a failed sanity check, instead of framing it as survival; Section 6.3 says a stable ranking is the failing outcome, not a pass; Table 6's caption states that its occlusion figures are the fixed global top-5 while Section 5.5 reports the per-alert local and random-5 values; and Section 5.3 adds that model size does not order the costs either (all binary LightGBM models are 2.0 MB but range 2.15-4.78 ms, and Edge-IIoTset multi-class is both the largest model and the cheapest at 1.87 ms).
 
 DOCX/PDF rebuilt: 24 pages; cold read updated.
+
+## 15 Dec 2026 - Author-question pass
+
+Reviewer questions answered from the current artifacts, and two clarifications added where the paper left a question open. Section 4.5 now says inference is one vectorised batch predict over the test set divided by its row count, not a per-row loop. Section 4.2 now says proto and service are kept because they are protocol and Zeek service labels, not identifiers or port proxies.
+
+The remaining questions are answered by existing text or data: no re-dedupe is done because identical post-drop vectors are grouped (§4.2); no timestamp or port field remains in the 30 ToN-IoT features; the all-class cost does cover K outputs (Table 5 separates it from the alerted class); the 6.9 ms ML-DSA figure came from a removed build and both current backends are named in Table 7; pruned RF at 8.0 MB is 0.042 macro-F1 behind LightGBM on ToN-IoT multi-class, so no; hyperparameters were frozen before the campaign with no test tuning (§4.3); and Table 6's global and Section 5.5's local occlusion do use the same 200 alerts per model (same sampling code and seed), differing only in ranking.
+
+DOCX/PDF rebuilt: 24 pages; cold read updated.

@@ -1,10 +1,10 @@
 {
   "built_utc": "2026-12-13",
   "pdf_file": "Neurocomputing_Manuscript_revised_jbw.pdf",
-  "pdf_sha256": "3b5dea5d99335fcc50e87e96e0d7af59e41eb80516b4d583f9e17464cc99ce4a",
+  "pdf_sha256": "2b8da5662daf4e4febfe6d409dc017ce1290a9a5fe77bb0ac083057e0f9c9ea9",
   "pdf_pages": 24,
   "source_docx": "Neurocomputing_Manuscript_revised_jbw.docx",
-  "source_docx_sha256": "9a0b5f777655a4548df9a40f12dbf6d8e8816280e40d8d2ae14eb8e8a62abe17",
+  "source_docx_sha256": "1cff5c265b1580dfb0437e21f338537a8d0fd6d59d24fcd9766c67f2565fa91f",
   "abstract_words": 246,
   "figures": 9,
   "tables": 9,
