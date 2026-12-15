@@ -782,7 +782,8 @@ def main() -> None:
     para(doc,
          "H3 was registered as a class-count claim across datasets. Within a dataset, the multi-class to binary "
          "ratio of the alerted-class cost is "
-         "0.87 on Edge-IIoTset, 0.64 on ToN-IoT and 1.06 on UNSW-NB15, so class count does not "
+         "0.87 on Edge-IIoTset, 0.64 on ToN-IoT and 1.06 on UNSW-NB15, all below the "
+         "tree-count ratio of 1.33 (400 against 300 trees), so class count does not "
          "raise the cost of the alert path at all. The all-class ratio is 8.1 to 12.8 at K = 10 to "
          "15, the order of K times the 400/300 tree-count ratio, which is what a call returning K "
          "outputs should cost. H3 therefore holds for all-class batch attribution and not for the "
@@ -793,7 +794,9 @@ def main() -> None:
          "binary LightGBM models are all 2.0 MB yet range from 2.15 to 4.78 ms per alerted-class "
          "attribution, and Edge-IIoTset multi-class has the largest multi-class model (35.8 MB) "
          "and the cheapest one (1.87 ms). Per-tree structure and trees per output, not serialized "
-         "size, set the cost.")
+         "size, set the cost. Normalised by trees per output, the alerted-class cost is 4.7 to "
+         "15.9 ms per 1,000 trees, so the differences between models are not a tree-count "
+         "artefact.")
     para(doc,
          "Aggregates hide the spread. Edge-IIoTset all-class cost ranges from 24.7 to 30.1 ms "
          "across the eight seeds (mean 27.5, SD 2.3), while its alerted-class cost ranges only "
