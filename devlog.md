@@ -158,3 +158,11 @@ Gap list: interventional SHAP was the last missing attribution baseline. Added s
 Result: the per-alert top-5 sets overlap 0.81 to 0.93 between the two estimators and the occlusion drops are of the same order (Edge-IIoTset multi-class 0.804 against 0.843), but the global top-5 sets overlap 0.00 in all six settings. The two estimators therefore agree per alert and disagree entirely on global importance, which supports the paper's choice to claim only the local result. Section 5.5 states it.
 
 DOCX/PDF rebuilt: 24 pages; cold read updated.
+
+## 15 Dec 2026 - Assumptions and fragility pass
+
+Reviewer list of nine assumptions. Seven were already stated where they arise: the grouped split and the dedup step order (Sections 4.2 and 5.1), seed non-independence (4.4), joblib serialization (4.8), host-PC scope (4.5, 4.7, 6.5), hyperparameter provenance (4.3) and the refusal to read the global |SHAP| ranking as meaningful (5.4, 6.3).
+
+Three additions: Section 4.6 now says occlusion is off-manifold by construction but that every compared ranking uses the same replacement, so ranking comparisons are unaffected while absolute drops are not deployment effects; Section 4.7 argues the detect-explain-sign order from the envelope itself (the signed payload contains the explanation, so it must precede the signature, and the signature covers both decision and reason); and Section 6.5 states that the grouped split is not a temporal split because the released CSVs carry no usable timestamp. Section 5.4 also cites the interventional result (global top-5 overlap 0.00) as estimator dependence.
+
+DOCX/PDF rebuilt: 24 pages; cold read updated.
