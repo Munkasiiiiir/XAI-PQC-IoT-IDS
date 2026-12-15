@@ -150,3 +150,11 @@ Gap list: the cost protocol times one shap_values call on 200 alerts and divides
 Result: single-sample calls cost about ten times the batch quotient. The alerted-class call is 13.4 ms/alert on ToN-IoT, 33.8 on UNSW-NB15 and 17.2 on Edge-IIoTset (10.6 to 10.7x); the all-class call is 5.4 to 11.2x. The reported per-alert figures therefore assume alerts are explained in batches; a deployment that explains each alert as it arrives pays the single-sample cost. Section 5.3 states this, and the limitations call the figures a batching-dependent lower bound.
 
 DOCX/PDF rebuilt: 24 pages; cold read updated.
+
+## 15 Dec 2026 - Interventional SHAP comparison
+
+Gap list: interventional SHAP was the last missing attribution baseline. Added src/32_interventional_shap.py (plan writing/interventional_shap_plan.json): for seed 42 it attributes with a background sample of 100 training rows, occludes the per-alert and global top-5, and measures the top-5 overlap with path-dependent SHAP. Binary settings use 200 alerts, multi-class 50, because the interventional call is one to two orders of magnitude slower. The additivity assertion is disabled: the interventional estimator is not additive to LightGBM's predict output and SHAP raises on it.
+
+Result: the per-alert top-5 sets overlap 0.81 to 0.93 between the two estimators and the occlusion drops are of the same order (Edge-IIoTset multi-class 0.804 against 0.843), but the global top-5 sets overlap 0.00 in all six settings. The two estimators therefore agree per alert and disagree entirely on global importance, which supports the paper's choice to claim only the local result. Section 5.5 states it.
+
+DOCX/PDF rebuilt: 24 pages; cold read updated.

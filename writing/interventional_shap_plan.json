@@ -1,0 +1,16 @@
+{
+  "added_after_frozen_plan": true,
+  "additivity_check": "disabled; the interventional estimator is not additive to model.predict on LightGBM and SHAP raises on it",
+  "background": "100 random training rows",
+  "created_utc": "2026-12-15T00:00:00Z",
+  "frozen_plan": "writing/preanalysis.json",
+  "k_occlusion": 5,
+  "no_overwrite": "new file; no existing result is replaced",
+  "outputs": "results/interventional_shap.json",
+  "plan_sha256": "197bd08b2e79142ab7fd78c9caa15a99c6a67a21a7b54b15af3b487f2ac27f4d",
+  "reason": "The reviewer asked for interventional SHAP as an attribution baseline: path-dependent SHAP attributes with the tree cover distribution, interventional SHAP breaks feature dependence with a background sample.",
+  "replacement": "numeric training median; categorical training mode",
+  "script": "src/32_interventional_shap.py",
+  "selective_reporting": "none; every setting is written to the JSON",
+  "settings": "seed 42, all datasets and tasks (binary 200 alerts, multi-class 50 alerts)"
+}

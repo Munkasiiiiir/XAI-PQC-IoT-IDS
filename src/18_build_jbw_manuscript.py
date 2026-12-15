@@ -160,6 +160,7 @@ def main() -> None:
     flow_cost = load(root / "flow_cost.json") if (root / "flow_cost.json").exists() else {}
     mlp = load(root / "mlp_baseline_findings.json") if (root / "mlp_baseline_findings.json").exists() else {}
     attr_base = load(root / "attribution_baselines_findings.json") if (root / "attribution_baselines_findings.json").exists() else {}
+    inter = load(root / "interventional_shap.json") if (root / "interventional_shap.json").exists() else {}
     rf_cost = {}
     for _task in ("binary", "multiclass"):
         _p = root / "rf_explainer_cost" / f"paired_ton_iot_{_task}.json"
@@ -937,6 +938,28 @@ def main() -> None:
                  f"from {lo[0]:+.3f} ({DISPLAY[lo[1]]} {task_label[lo[2]]}) to {hi[0]:+.3f} "
                  f"({DISPLAY[hi[1]]} {task_label[hi[2]]}). Margins below 0.05 are thin and are not presented "
                  f"as decisive: {', '.join(thin) if thin else 'none'}.")
+    if inter:
+        inter_rows = [(ds, t, inter[ds][t]) for ds in DISPLAY for t in ("binary", "multiclass")
+                      if inter.get(ds, {}).get(t)]
+        if inter_rows:
+            ov = [e["per_alert_top5_overlap_with_path"] for _, _, e in inter_rows]
+            gov = [e["global_top5_overlap_with_path"] for _, _, e in inter_rows]
+            gov_text = ("0.00 in all six settings" if max(gov) == 0
+                        else f"{min(gov):.2f} to {max(gov):.2f} across the six settings")
+            ed = inter["edge_iiot"]["multiclass"]
+            ed_path = attr_base["edge_iiot"]["multiclass"]["local_mean_probability_drop"]["mean"]
+            para(doc,
+                 f"Interventional TreeSHAP, which breaks feature dependence with a background "
+                 f"sample instead of the tree cover distribution, agrees with the path-dependent "
+                 f"per-alert rankings: their top-5 sets overlap by {min(ov):.2f} to {max(ov):.2f} "
+                 f"per alert, and the occlusion drops are of the same order (Edge-IIoTset "
+                 f"multi-class {ed['per_alert_interventional']['mean_probability_drop']:.3f} "
+                 f"against {ed_path:.3f}). The global top-5 sets agree nowhere: their overlap is "
+                 f"{gov_text}. Two defensible "
+                 f"estimators therefore disagree about which features matter globally but agree "
+                 f"about which features matter for a given alert, which is exactly the "
+                 f"distinction this paper draws. Binary settings use 200 alerts and multi-class "
+                 f"settings 50, because the interventional call is far slower.")
     para(doc,
          "Ordered deletion curves agree with the local, not the global, reading: against a "
          "random-order baseline the local order drops probability faster in five of six settings "
