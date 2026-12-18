@@ -273,8 +273,8 @@ def main() -> None:
          "Each alert is signed with ML-DSA-44 over a canonical envelope carrying the model hash "
          "and top-5 local SHAP values, with an ML-KEM-768 session key. Grouped evaluation, "
          "keeping duplicate feature vectors on one side of the split, lowers ToN-IoT multi-class "
-         "macro-F1 from 0.95 to 0.82 for LightGBM, while the forest leads binary F1 on "
-         "Edge-IIoTset: duplicate traffic had inflated the random-split score. Explaining the alerted class costs 3.0 ms "
+         "macro-F1 from 0.95 to 0.82 for LightGBM, while UNSW-NB15 and Edge-IIoTset rise; binary "
+         "scores barely move, and the forest leads binary F1 on Edge-IIoTset under both splits. Explaining the alerted class costs 3.0 ms "
          "per alert, all ten classes about 38 ms. Label permutation leaves the global SHAP "
          "ranking largely unchanged on ToN-IoT and Edge-IIoTset, so only per-alert local "
          "relevance, against a random-5 control, is claimed. Authenticating an alert costs "
@@ -302,14 +302,13 @@ def main() -> None:
     # ---- 1. Introduction (public-intellectual register) --------------------
     doc.add_heading("1. Introduction", level=1)
     para(doc,
-         "Canberra, 2020. At the University of New South Wales, Nour Moustafa and his colleagues "
-         "brought a purpose-built testbed of sensors, gateways and industrial controllers online "
-         "and began recording what ordinary devices do when they are attacked [15]. The telemetry "
-         "that came out of it, ToN-IoT, and its companions UNSW-NB15 and Edge-IIoTset, gave the "
-         "field something it had long lacked: labelled traffic from instruments that were not "
-         "laptops dressed up as fridges. Detection could now be measured.")
+         "Labelled IoT traffic from real instruments made intrusion detection measurable: "
+         "ToN-IoT, UNSW-NB15 and Edge-IIoTset provide flows from sensors, gateways and "
+         "industrial controllers under attack [15]. Detection is now the tractable part; "
+         "what an operator needs next is an alert that is explained, costed and "
+         "authenticated.")
     para(doc,
-         "Everything around detection remained unmeasured. A security operator who receives an "
+         "To our knowledge, the cost around detection has not been measured as one unit. A security operator who receives an "
          "alert does not only need the classifier to be right. She needs to know why it fired, "
          "whether the reason can be trusted, how much the explanation costs, and whether the alert "
          "can be authenticated to the gateway without trusting every hop in between. These are not "
@@ -329,8 +328,8 @@ def main() -> None:
          "detector for consumer electronics and report device-oriented cryptographic timings. Li "
          "and colleagues [6] combine a graph neural network with XGBoost, TreeSHAP and ML-KEM in a "
          "software-defined network. That both exist is important; it means novelty cannot rest on "
-         "stacking the three themes. What each leaves open is the unit of accounting. Neither "
-         "prices one authenticated, explained alert, and neither asks whether the explanation it "
+         "stacking the three themes. What each leaves open is the unit of accounting: to our "
+         "knowledge, neither prices one authenticated, explained alert, and neither asks whether the explanation it "
          "ships can survive a sanity check. This paper asks that question. It studies a "
          "learning-systems design point, leakage-aware gradient boosting against Random Forest, "
          "alert-scoped TreeSHAP with explicit faithfulness disclosure, and host-PC post-quantum "
@@ -405,17 +404,19 @@ def main() -> None:
          "sanity checks that vision researchers imposed on saliency maps [12,13]. That is the "
          "question this paper puts first.")
     para(doc,
-         "Relative to [5], we replace the deep detector with a compact boosting learner, add "
+         "Relative to [5], we use a compact boosting learner rather than a deep detector (not as "
+         "a measured replacement: no deep model was trained here), add "
          "explanation latency and a faithfulness disclosure, and make the authenticated unit an "
          "explicit alert envelope whose signing and verification are measured rather than "
-         "inferred. Relative to [6], we avoid SDN and GNN assumptions, centre ToN-IoT with UNSW and "
-         "Edge cross-evaluation, and publish an eight-seed ledger. Relative to the SHAP-only "
+         "inferred. Relative to [6], we avoid SDN and GNN assumptions, centre ToN-IoT with UNSW-NB15 "
+         "and Edge-IIoTset as additional datasets (no cross-dataset transfer is run), and publish "
+         "an eight-seed ledger. Relative to the SHAP-only "
          "papers [8\u201311], we tie explanation cost to measured post-quantum alert authentication "
          "under one resource narrative. The novelty is the specified envelope and its measured "
          "end-to-end cost, not a new detector-crypto architecture.")
     para(doc,
-         "There is an irony worth stating plainly. The cryptographic primitive that is cheapest to "
-         "run here, ECDSA at 0.04 ms, is the one a quantum adversary is expected to retire; the "
+         "The cryptographic trade-off is the same in every deployment: the primitive that is "
+         "cheapest to run here, ECDSA, is the one a quantum adversary is expected to retire; the "
          "one that costs about 1 ms with a native provider, and 12 ms with a portable backend, is "
          "built to survive that adversary. Cheapness and durability point in opposite directions, "
          "and a cost study that reports only the cheap number, or only the portable one, tells "
@@ -1255,8 +1256,7 @@ def main() -> None:
     # ---- 7. Conclusion (reframe, not summary) ------------------------------
     doc.add_heading("7. Conclusion", level=1)
     para(doc,
-         "Return to Canberra and the testbed. What that dataset made possible was the measurement "
-         "of detection, and detection turned out to be the tractable part. The trust-bearing work "
+         "Detection turned out to be the tractable part. The trust-bearing work "
          "sits after the classifier: explaining the alert, deciding whether "
          "the explanation means anything, and authenticating the record so the gateway can act on "
          "it. Across eight seeds and three datasets, explaining the alerted class costs a few "
