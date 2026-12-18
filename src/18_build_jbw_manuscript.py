@@ -1251,7 +1251,12 @@ def main() -> None:
          "software values from two backends measured in separate sessions; the paired path in "
          "Table 9 is the ratio we stand behind, not cross-session absolutes. The TreeSHAP "
          "per-alert costs are batch quotients; single-sample calls are about ten times more "
-         "expensive, so those figures are a batching-dependent lower bound.")
+         "expensive, so those figures are a batching-dependent lower bound. Timing the whole "
+         "loop in one process - predict, TreeSHAP for the predicted class, envelope, sign, "
+         "encrypt, decrypt, verify - gives 31 to 50 ms per alert when prediction and attribution "
+         "are batched and 59 to 203 ms when each alert is explained on arrival (100 alerts per "
+         "setting, seed 42, portable backend), with single-sample TreeSHAP (19 to 187 ms) "
+         "dominating the on-arrival case and signing varying between 11 and 32 ms in a session.")
 
     # ---- 7. Conclusion (reframe, not summary) ------------------------------
     doc.add_heading("7. Conclusion", level=1)
