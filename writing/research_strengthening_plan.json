@@ -1,0 +1,13 @@
+{
+  "added_after_frozen_plan": true,
+  "analyses": [
+    "R2 binary operational: AUC, PR AUC, ECE, TPR at FPR 0.1% and 1%",
+    "R3 confusion: seed-averaged row-normalised matrices, top confusions for weak classes",
+    "R4 alert-path budget: inference + TreeSHAP + ML-DSA-44 sign per dataset/task"
+  ],
+  "created_utc": "2026-12-07T17:38:55Z",
+  "frozen_plan": "writing/preanalysis.json",
+  "plan_sha256": "a376995b6b2f033e7a45572a174b774e8b1a8339159751a0307a42c5ebc38607",
+  "reason": "User-directed research strengthening after the first manuscript build. No retraining; saved models and ledgers only.",
+  "selective_reporting": "none; all datasets and seeds reported"
+}

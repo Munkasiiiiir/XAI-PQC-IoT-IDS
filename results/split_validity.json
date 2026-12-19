@@ -1,0 +1,299 @@
+[
+  {
+    "dataset": "ton_iot",
+    "display": "ToN-IoT",
+    "rows_after_adapter_dedupe": 190474,
+    "raw_rows": 211043,
+    "post_drop_duplicate_groups": 6945,
+    "post_drop_rows_in_duplicate_groups": 103951,
+    "post_drop_duplicate_row_fraction": 0.545749,
+    "largest_duplicate_group": 15344,
+    "duplicate_groups_with_conflicting_binary_label": 13,
+    "duplicate_groups_with_conflicting_multiclass_label": 169,
+    "rows_if_dedupe_after_drop": 93468,
+    "rows_removed_by_post_drop_dedupe": 97006,
+    "straddle": [
+      {
+        "seed": 42,
+        "test_rows": 38095,
+        "straddle_rows": 20463,
+        "straddle_fraction": 0.537157
+      },
+      {
+        "seed": 123,
+        "test_rows": 38095,
+        "straddle_rows": 20585,
+        "straddle_fraction": 0.54036
+      },
+      {
+        "seed": 2024,
+        "test_rows": 38095,
+        "straddle_rows": 20450,
+        "straddle_fraction": 0.536816
+      },
+      {
+        "seed": 7,
+        "test_rows": 38095,
+        "straddle_rows": 20497,
+        "straddle_fraction": 0.53805
+      },
+      {
+        "seed": 13,
+        "test_rows": 38095,
+        "straddle_rows": 20440,
+        "straddle_fraction": 0.536553
+      },
+      {
+        "seed": 19,
+        "test_rows": 38095,
+        "straddle_rows": 20401,
+        "straddle_fraction": 0.53553
+      },
+      {
+        "seed": 2025,
+        "test_rows": 38095,
+        "straddle_rows": 20457,
+        "straddle_fraction": 0.537
+      },
+      {
+        "seed": 2026,
+        "test_rows": 38095,
+        "straddle_rows": 20494,
+        "straddle_fraction": 0.537971
+      }
+    ],
+    "mean_straddle_fraction": 0.53743,
+    "leakage_sentinel_train_seed42": [
+      {
+        "feature": "proto",
+        "auc": 0.8267
+      },
+      {
+        "feature": "dns_qtype",
+        "auc": 0.75663
+      },
+      {
+        "feature": "dst_pkts",
+        "auc": 0.75399
+      },
+      {
+        "feature": "dns_AA",
+        "auc": 0.74909
+      },
+      {
+        "feature": "dns_qclass",
+        "auc": 0.74892
+      },
+      {
+        "feature": "dns_RD",
+        "auc": 0.74289
+      },
+      {
+        "feature": "dns_RA",
+        "auc": 0.74142
+      },
+      {
+        "feature": "dns_rejected",
+        "auc": 0.73648
+      }
+    ]
+  },
+  {
+    "dataset": "unsw_nb15",
+    "display": "UNSW-NB15",
+    "rows_after_adapter_dedupe": 257673,
+    "raw_rows": 257673,
+    "post_drop_duplicate_groups": 15712,
+    "post_drop_rows_in_duplicate_groups": 119701,
+    "post_drop_duplicate_row_fraction": 0.464546,
+    "largest_duplicate_group": 483,
+    "duplicate_groups_with_conflicting_binary_label": 414,
+    "duplicate_groups_with_conflicting_multiclass_label": 2445,
+    "rows_if_dedupe_after_drop": 153684,
+    "rows_removed_by_post_drop_dedupe": 103989,
+    "straddle": [
+      {
+        "seed": 42,
+        "test_rows": 51535,
+        "straddle_rows": 23369,
+        "straddle_fraction": 0.453459
+      },
+      {
+        "seed": 123,
+        "test_rows": 51535,
+        "straddle_rows": 23289,
+        "straddle_fraction": 0.451906
+      },
+      {
+        "seed": 2024,
+        "test_rows": 51535,
+        "straddle_rows": 23426,
+        "straddle_fraction": 0.454565
+      },
+      {
+        "seed": 7,
+        "test_rows": 51535,
+        "straddle_rows": 23269,
+        "straddle_fraction": 0.451518
+      },
+      {
+        "seed": 13,
+        "test_rows": 51535,
+        "straddle_rows": 23215,
+        "straddle_fraction": 0.450471
+      },
+      {
+        "seed": 19,
+        "test_rows": 51535,
+        "straddle_rows": 23324,
+        "straddle_fraction": 0.452586
+      },
+      {
+        "seed": 2025,
+        "test_rows": 51535,
+        "straddle_rows": 23307,
+        "straddle_fraction": 0.452256
+      },
+      {
+        "seed": 2026,
+        "test_rows": 51535,
+        "straddle_rows": 23387,
+        "straddle_fraction": 0.453808
+      }
+    ],
+    "mean_straddle_fraction": 0.452571,
+    "leakage_sentinel_train_seed42": [
+      {
+        "feature": "sttl",
+        "auc": 0.8339
+      },
+      {
+        "feature": "dload",
+        "auc": 0.83288
+      },
+      {
+        "feature": "ct_state_ttl",
+        "auc": 0.8288
+      },
+      {
+        "feature": "dmean",
+        "auc": 0.79417
+      },
+      {
+        "feature": "state",
+        "auc": 0.77909
+      },
+      {
+        "feature": "dbytes",
+        "auc": 0.76598
+      },
+      {
+        "feature": "dpkts",
+        "auc": 0.76404
+      },
+      {
+        "feature": "ct_dst_sport_ltm",
+        "auc": 0.74009
+      }
+    ]
+  },
+  {
+    "dataset": "edge_iiot",
+    "display": "Edge-IIoTset",
+    "rows_after_adapter_dedupe": 156986,
+    "raw_rows": 157800,
+    "post_drop_duplicate_groups": 1771,
+    "post_drop_rows_in_duplicate_groups": 7153,
+    "post_drop_duplicate_row_fraction": 0.045565,
+    "largest_duplicate_group": 3507,
+    "duplicate_groups_with_conflicting_binary_label": 149,
+    "duplicate_groups_with_conflicting_multiclass_label": 542,
+    "rows_if_dedupe_after_drop": 151604,
+    "rows_removed_by_post_drop_dedupe": 5382,
+    "straddle": [
+      {
+        "seed": 42,
+        "test_rows": 31398,
+        "straddle_rows": 1284,
+        "straddle_fraction": 0.040894
+      },
+      {
+        "seed": 123,
+        "test_rows": 31398,
+        "straddle_rows": 1251,
+        "straddle_fraction": 0.039843
+      },
+      {
+        "seed": 2024,
+        "test_rows": 31398,
+        "straddle_rows": 1317,
+        "straddle_fraction": 0.041945
+      },
+      {
+        "seed": 7,
+        "test_rows": 31398,
+        "straddle_rows": 1298,
+        "straddle_fraction": 0.04134
+      },
+      {
+        "seed": 13,
+        "test_rows": 31398,
+        "straddle_rows": 1282,
+        "straddle_fraction": 0.040831
+      },
+      {
+        "seed": 19,
+        "test_rows": 31398,
+        "straddle_rows": 1271,
+        "straddle_fraction": 0.04048
+      },
+      {
+        "seed": 2025,
+        "test_rows": 31398,
+        "straddle_rows": 1272,
+        "straddle_fraction": 0.040512
+      },
+      {
+        "seed": 2026,
+        "test_rows": 31398,
+        "straddle_rows": 1277,
+        "straddle_fraction": 0.040671
+      }
+    ],
+    "mean_straddle_fraction": 0.040815,
+    "leakage_sentinel_train_seed42": [
+      {
+        "feature": "tcp.seq",
+        "auc": 0.66526
+      },
+      {
+        "feature": "tcp.flags.ack",
+        "auc": 0.62341
+      },
+      {
+        "feature": "tcp.checksum",
+        "auc": 0.61985
+      },
+      {
+        "feature": "tcp.flags",
+        "auc": 0.61711
+      },
+      {
+        "feature": "tcp.ack_raw",
+        "auc": 0.61597
+      },
+      {
+        "feature": "mqtt.hdrflags",
+        "auc": 0.60303
+      },
+      {
+        "feature": "mqtt.msgtype",
+        "auc": 0.60303
+      },
+      {
+        "feature": "mqtt.len",
+        "auc": 0.57695
+      }
+    ]
+  }
+]

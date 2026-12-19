@@ -3,67 +3,67 @@
     "binary": {
       "n_seeds": 8,
       "spearman_model_randomisation": {
-        "mean": 0.953125,
-        "sd": 0.012364,
-        "min": 0.9328,
-        "max": 0.9719
+        "mean": 0.941825,
+        "sd": 0.010108,
+        "min": 0.9292,
+        "max": 0.9563
       },
       "spearman_data_randomisation": {
-        "mean": 0.832325,
-        "sd": 0.036536,
-        "min": 0.7602,
-        "max": 0.8768
+        "mean": 0.851888,
+        "sd": 0.017432,
+        "min": 0.8314,
+        "max": 0.8755
       },
       "occlusion_mean_probability_drop": {
-        "mean": 0.007526,
-        "sd": 0.020659,
-        "min": -0.001709,
-        "max": 0.058509
+        "mean": 0.002453,
+        "sd": 0.004776,
+        "min": -0.000913,
+        "max": 0.014091
       },
       "occlusion_flip_rate": {
-        "mean": 0.0,
-        "sd": 0.0,
+        "mean": 0.00125,
+        "sd": 0.003536,
         "min": 0.0,
-        "max": 0.0
+        "max": 0.01
       },
       "top_features_frequency": {
         "proto": 8,
         "src_pkts": 8,
         "conn_state": 8,
-        "duration": 8,
-        "src_ip_bytes": 1,
-        "dst_pkts": 7
+        "dst_pkts": 8,
+        "duration": 7,
+        "src_ip_bytes": 1
       }
     },
     "multiclass": {
       "n_seeds": 8,
       "spearman_model_randomisation": {
-        "mean": 0.988425,
-        "sd": 0.004054,
-        "min": 0.9804,
-        "max": 0.9929
+        "mean": 0.98625,
+        "sd": 0.005703,
+        "min": 0.9755,
+        "max": 0.9938
       },
       "spearman_data_randomisation": {
-        "mean": 0.933462,
-        "sd": 0.016697,
-        "min": 0.9054,
-        "max": 0.9543
+        "mean": 0.934775,
+        "sd": 0.011214,
+        "min": 0.9146,
+        "max": 0.9485
       },
       "occlusion_mean_probability_drop": {
-        "mean": 0.887969,
-        "sd": 0.030213,
-        "min": 0.846259,
-        "max": 0.920945
+        "mean": 0.873763,
+        "sd": 0.021918,
+        "min": 0.839164,
+        "max": 0.902947
       },
       "occlusion_flip_rate": {
-        "mean": 0.913125,
-        "sd": 0.037411,
-        "min": 0.855,
-        "max": 0.965
+        "mean": 0.890625,
+        "sd": 0.034376,
+        "min": 0.825,
+        "max": 0.93
       },
       "top_features_frequency": {
-        "src_ip_bytes": 8,
         "conn_state": 8,
+        "src_ip_bytes": 8,
         "duration": 8,
         "src_bytes": 8,
         "dst_ip_bytes": 8
@@ -74,28 +74,28 @@
     "binary": {
       "n_seeds": 8,
       "spearman_model_randomisation": {
-        "mean": 0.798687,
-        "sd": 0.028632,
-        "min": 0.766,
-        "max": 0.8511
+        "mean": 0.7644,
+        "sd": 0.020738,
+        "min": 0.7423,
+        "max": 0.7977
       },
       "spearman_data_randomisation": {
-        "mean": 0.217925,
-        "sd": 0.057648,
-        "min": 0.1251,
-        "max": 0.2766
+        "mean": 0.183963,
+        "sd": 0.073075,
+        "min": 0.09,
+        "max": 0.3217
       },
       "occlusion_mean_probability_drop": {
-        "mean": 0.094713,
-        "sd": 0.03799,
-        "min": 0.031987,
-        "max": 0.125073
+        "mean": 0.097514,
+        "sd": 0.031965,
+        "min": 0.048508,
+        "max": 0.128366
       },
       "occlusion_flip_rate": {
-        "mean": 0.0175,
-        "sd": 0.011019,
-        "min": 0.005,
-        "max": 0.035
+        "mean": 0.025625,
+        "sd": 0.021454,
+        "min": 0.0,
+        "max": 0.06
       },
       "top_features_frequency": {
         "sttl": 8,
@@ -109,35 +109,36 @@
     "multiclass": {
       "n_seeds": 8,
       "spearman_model_randomisation": {
-        "mean": 0.938612,
-        "sd": 0.012563,
-        "min": 0.9156,
-        "max": 0.9574
+        "mean": 0.921375,
+        "sd": 0.015914,
+        "min": 0.889,
+        "max": 0.9366
       },
       "spearman_data_randomisation": {
-        "mean": 0.531438,
-        "sd": 0.032899,
-        "min": 0.4623,
-        "max": 0.5701
+        "mean": 0.536288,
+        "sd": 0.027437,
+        "min": 0.4983,
+        "max": 0.5872
       },
       "occlusion_mean_probability_drop": {
-        "mean": 0.525662,
-        "sd": 0.026476,
-        "min": 0.50543,
-        "max": 0.589492
+        "mean": 0.543025,
+        "sd": 0.032342,
+        "min": 0.496421,
+        "max": 0.601102
       },
       "occlusion_flip_rate": {
-        "mean": 0.71,
-        "sd": 0.037225,
-        "min": 0.665,
-        "max": 0.77
+        "mean": 0.73125,
+        "sd": 0.03533,
+        "min": 0.675,
+        "max": 0.785
       },
       "top_features_frequency": {
         "service": 8,
         "smean": 8,
         "sbytes": 8,
         "sttl": 8,
-        "proto": 8
+        "proto": 7,
+        "ct_srv_dst": 1
       }
     }
   },
@@ -145,69 +146,70 @@
     "binary": {
       "n_seeds": 8,
       "spearman_model_randomisation": {
-        "mean": 0.981612,
-        "sd": 0.003643,
-        "min": 0.9759,
-        "max": 0.9873
+        "mean": 0.980137,
+        "sd": 0.005127,
+        "min": 0.9707,
+        "max": 0.9875
       },
       "spearman_data_randomisation": {
-        "mean": 0.91765,
-        "sd": 0.021131,
-        "min": 0.873,
-        "max": 0.9472
+        "mean": 0.919663,
+        "sd": 0.013603,
+        "min": 0.9039,
+        "max": 0.9364
       },
       "occlusion_mean_probability_drop": {
-        "mean": 0.329755,
-        "sd": 0.033284,
-        "min": 0.24965,
-        "max": 0.353578
+        "mean": 0.32626,
+        "sd": 0.035132,
+        "min": 0.27986,
+        "max": 0.376949
       },
       "occlusion_flip_rate": {
-        "mean": 0.38,
-        "sd": 0.055356,
-        "min": 0.25,
-        "max": 0.425
+        "mean": 0.381875,
+        "sd": 0.073918,
+        "min": 0.31,
+        "max": 0.52
       },
       "top_features_frequency": {
         "tcp.ack": 8,
         "tcp.seq": 8,
+        "udp.stream": 8,
         "tcp.flags": 8,
-        "tcp.len": 8,
-        "udp.stream": 8
+        "tcp.len": 8
       }
     },
     "multiclass": {
       "n_seeds": 8,
       "spearman_model_randomisation": {
-        "mean": 0.995613,
-        "sd": 0.000979,
-        "min": 0.9938,
-        "max": 0.9969
+        "mean": 0.99495,
+        "sd": 0.000977,
+        "min": 0.9932,
+        "max": 0.996
       },
       "spearman_data_randomisation": {
-        "mean": 0.96235,
-        "sd": 0.004507,
-        "min": 0.9541,
-        "max": 0.9688
+        "mean": 0.9629,
+        "sd": 0.004364,
+        "min": 0.9568,
+        "max": 0.9721
       },
       "occlusion_mean_probability_drop": {
-        "mean": 0.484647,
-        "sd": 0.030274,
-        "min": 0.446196,
-        "max": 0.546823
+        "mean": 0.500426,
+        "sd": 0.032929,
+        "min": 0.443129,
+        "max": 0.55131
       },
       "occlusion_flip_rate": {
-        "mean": 0.58875,
-        "sd": 0.024749,
-        "min": 0.555,
-        "max": 0.62
+        "mean": 0.573125,
+        "sd": 0.051265,
+        "min": 0.5,
+        "max": 0.66
       },
       "top_features_frequency": {
         "tcp.ack": 8,
         "tcp.checksum": 8,
-        "tcp.ack_raw": 8,
         "tcp.flags": 8,
-        "tcp.seq": 8
+        "tcp.ack_raw": 8,
+        "tcp.seq": 7,
+        "udp.stream": 1
       }
     }
   }

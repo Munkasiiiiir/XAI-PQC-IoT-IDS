@@ -1,0 +1,128 @@
+{
+  "ton_iot": {
+    "binary": {
+      "per_alert_interventional": {
+        "mean_probability_drop": 0.004712,
+        "flip_rate": 0.005
+      },
+      "global_interventional": {
+        "mean_probability_drop": 0.000566,
+        "flip_rate": 0.0
+      },
+      "global_interventional_top_features": [
+        "proto",
+        "src_pkts",
+        "dst_pkts",
+        "duration",
+        "conn_state"
+      ],
+      "per_alert_top5_overlap_with_path": 0.866,
+      "global_top5_overlap_with_path": 0.0,
+      "n_alerts": 200
+    },
+    "multiclass": {
+      "per_alert_interventional": {
+        "mean_probability_drop": 0.961216,
+        "flip_rate": 0.98
+      },
+      "global_interventional": {
+        "mean_probability_drop": 0.915239,
+        "flip_rate": 0.92
+      },
+      "global_interventional_top_features": [
+        "src_ip_bytes",
+        "conn_state",
+        "duration",
+        "dst_ip_bytes",
+        "src_bytes"
+      ],
+      "per_alert_top5_overlap_with_path": 0.848,
+      "global_top5_overlap_with_path": 0.0,
+      "n_alerts": 50
+    }
+  },
+  "unsw_nb15": {
+    "binary": {
+      "per_alert_interventional": {
+        "mean_probability_drop": 0.115937,
+        "flip_rate": 0.05
+      },
+      "global_interventional": {
+        "mean_probability_drop": 0.125642,
+        "flip_rate": 0.025
+      },
+      "global_interventional_top_features": [
+        "sttl",
+        "service",
+        "proto",
+        "ct_state_ttl",
+        "ct_dst_sport_ltm"
+      ],
+      "per_alert_top5_overlap_with_path": 0.868,
+      "global_top5_overlap_with_path": 0.0,
+      "n_alerts": 200
+    },
+    "multiclass": {
+      "per_alert_interventional": {
+        "mean_probability_drop": 0.566758,
+        "flip_rate": 0.7
+      },
+      "global_interventional": {
+        "mean_probability_drop": 0.515936,
+        "flip_rate": 0.66
+      },
+      "global_interventional_top_features": [
+        "service",
+        "sbytes",
+        "smean",
+        "sttl",
+        "ct_dst_src_ltm"
+      ],
+      "per_alert_top5_overlap_with_path": 0.808,
+      "global_top5_overlap_with_path": 0.0,
+      "n_alerts": 50
+    }
+  },
+  "edge_iiot": {
+    "binary": {
+      "per_alert_interventional": {
+        "mean_probability_drop": 0.43013,
+        "flip_rate": 0.45
+      },
+      "global_interventional": {
+        "mean_probability_drop": 0.304699,
+        "flip_rate": 0.315
+      },
+      "global_interventional_top_features": [
+        "tcp.ack",
+        "tcp.seq",
+        "udp.stream",
+        "tcp.flags",
+        "tcp.len"
+      ],
+      "per_alert_top5_overlap_with_path": 0.884,
+      "global_top5_overlap_with_path": 0.0,
+      "n_alerts": 200
+    },
+    "multiclass": {
+      "per_alert_interventional": {
+        "mean_probability_drop": 0.804291,
+        "flip_rate": 0.94
+      },
+      "global_interventional": {
+        "mean_probability_drop": 0.563906,
+        "flip_rate": 0.68
+      },
+      "global_interventional_top_features": [
+        "udp.stream",
+        "tcp.ack",
+        "tcp.seq",
+        "tcp.ack_raw",
+        "tcp.checksum"
+      ],
+      "per_alert_top5_overlap_with_path": 0.932,
+      "global_top5_overlap_with_path": 0.0,
+      "n_alerts": 50
+    }
+  }
+}

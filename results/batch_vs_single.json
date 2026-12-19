@@ -1,0 +1,53 @@
+{
+  "ton_iot": {
+    "binary": {
+      "n_alerts": 200,
+      "n_classes": 1,
+      "all_batch_ms": 2.3287,
+      "all_single_ms": 26.0705
+    },
+    "multiclass": {
+      "n_alerts": 200,
+      "n_classes": 10,
+      "all_batch_ms": 20.2066,
+      "all_single_ms": 137.0523,
+      "slice_class": 7,
+      "pred_batch_ms": 1.2532,
+      "pred_single_ms": 13.38
+    }
+  },
+  "unsw_nb15": {
+    "binary": {
+      "n_alerts": 200,
+      "n_classes": 1,
+      "all_batch_ms": 3.1088,
+      "all_single_ms": 33.8473
+    },
+    "multiclass": {
+      "n_alerts": 200,
+      "n_classes": 10,
+      "all_batch_ms": 34.8345,
+      "all_single_ms": 186.471,
+      "slice_class": 5,
+      "pred_batch_ms": 3.1807,
+      "pred_single_ms": 33.7596
+    }
+  },
+  "edge_iiot": {
+    "binary": {
+      "n_alerts": 200,
+      "n_classes": 1,
+      "all_batch_ms": 1.8528,
+      "all_single_ms": 19.8311
+    },
+    "multiclass": {
+      "n_alerts": 200,
+      "n_classes": 15,
+      "all_batch_ms": 21.8307,
+      "all_single_ms": 138.8027,
+      "slice_class": 8,
+      "pred_batch_ms": 1.6182,
+      "pred_single_ms": 17.1852
+    }
+  }
+}

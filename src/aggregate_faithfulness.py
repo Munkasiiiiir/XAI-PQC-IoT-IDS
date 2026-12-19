@@ -66,9 +66,12 @@ def main() -> None:
         "The model-randomisation test shuffles leaf values while preserving tree "
         "structure. If the global |SHAP| ranking stays almost identical, the "
         "importance map is not strongly model-dependent. The data-randomisation "
-        "test refits on permuted labels. The occlusion test replaces the top five "
-        "features with training medians and measures the change in predicted-class "
-        "probability and the class-flip rate.",
+        "test refits on permuted labels; a high Spearman there means the ranking "
+        "survives label permutation and is therefore insensitive, which under "
+        "Adebayo et al. is a failure of the sanity check, not a pass. The "
+        "occlusion test replaces the top five features with the training median "
+        "(numeric) or training mode (ordinal-encoded categorical) and measures "
+        "the change in predicted-class probability and the class-flip rate.",
         "",
         "Report these values as measured. Do not describe TreeSHAP as validated "
         "by these tests if the ranking barely changes or occlusion does not move "

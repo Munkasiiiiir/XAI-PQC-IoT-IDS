@@ -1,0 +1,38 @@
+{
+  "dataset": "edge_iiot",
+  "seed": 2025,
+  "task": "multiclass",
+  "n_alerts": 200,
+  "k_occlusion": 5,
+  "local": {
+    "mean_probability_drop": 0.86367,
+    "flip_rate": 0.935
+  },
+  "random": {
+    "mean_probability_drop": 0.182483,
+    "flip_rate": 0.205
+  },
+  "gain": {
+    "mean_probability_drop": 0.610792,
+    "flip_rate": 0.675
+  },
+  "permutation": {
+    "mean_probability_drop": 0.610792,
+    "flip_rate": 0.675
+  },
+  "gain_top_features": [
+    "tcp.ack",
+    "tcp.len",
+    "tcp.seq",
+    "tcp.ack_raw",
+    "udp.stream"
+  ],
+  "permutation_top_features": [
+    "tcp.ack",
+    "tcp.seq",
+    "udp.stream",
+    "tcp.ack_raw",
+    "tcp.len"
+  ],
+  "measured_utc": "2026-12-14T20:08:42Z"
+}

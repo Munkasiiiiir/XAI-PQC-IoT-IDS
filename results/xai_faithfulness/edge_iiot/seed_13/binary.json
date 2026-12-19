@@ -3,8 +3,8 @@
   "seed": 13,
   "task": "binary",
   "n_alerts": 200,
-  "spearman_model_randomisation": 0.9791,
-  "spearman_data_randomisation": 0.9289,
+  "spearman_model_randomisation": 0.9788,
+  "spearman_data_randomisation": 0.9351,
   "occlusion_top_k": 5,
   "occlusion_top_features": [
     "tcp.ack",
@@ -13,6 +13,6 @@
     "tcp.flags",
     "tcp.len"
   ],
-  "occlusion_mean_probability_drop": 0.344503,
-  "occlusion_flip_rate": 0.395
+  "occlusion_mean_probability_drop": 0.293882,
+  "occlusion_flip_rate": 0.31
 }

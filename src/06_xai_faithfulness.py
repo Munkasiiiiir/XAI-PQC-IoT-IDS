@@ -155,10 +155,11 @@ def run_one(dataset: str, seed: int, task_key: str):
     # 3. Top-k feature occlusion on the original model.
     top_idx = np.argsort(orig_imp)[::-1][:K_OCCLUSION]
     top_features = [feature_names[i] for i in top_idx]
-    medians = data["X_train"].median()
+    repl = H.occlusion_replacement(data)
+    repl_map = dict(zip(feature_names, repl))
     X_occluded = X_alerts.copy()
     for c in top_features:
-        X_occluded[c] = float(medians[c])
+        X_occluded[c] = float(repl_map[c])
 
     baseline = model.predict_proba(X_alerts)
     perturbed = model.predict_proba(X_occluded)
@@ -190,6 +191,7 @@ def main() -> int:
     args = ap.parse_args()
 
     ensure_plan()
+    H.ensure_occlusion_revision_plan()
     result = run_one(args.dataset, args.seed, args.task)
     out_dir = H.ROOT / "results" / "xai_faithfulness" / args.dataset / f"seed_{args.seed}"
     out_dir.mkdir(parents=True, exist_ok=True)

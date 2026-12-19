@@ -1,0 +1,28 @@
+{
+  "added_after_frozen_plan": true,
+  "alert_rows": "indices predicted as an attack by the LightGBM detector; Random Forest explains the same rows",
+  "alerts": 200,
+  "amendments": "v1 measured every dataset and was stopped during ToN-IoT multi-class. v2 cut to 20 alerts and reported 178.3 ms/alert for the binary forest, twice the v1 value. v3 restored 200 alerts but ran while a TypeScript build held about 2.4 cores, and its binary forest reported 229.5 ms/alert with inference also doubled, so its absolute numbers are discarded. A scaling probe showed binary Random-Forest attribution is stable at 75-83 ms/alert for 20 to 200 alerts (74.6, 83.2, 82.0), which places the v2 and v3 values outside the batch-size explanation and inside session drift. v4 therefore measures the two explainers paired, in one process, on the same alert rows, alternating which explainer runs first between repeats, so the ratio does not depend on the session's thermal or load state. v4 is ToN-IoT only.",
+  "created_utc": "2026-12-10T08:32:04Z",
+  "datasets": [
+    "ton_iot"
+  ],
+  "design": "paired: both models fitted in one process; identical alert rows; alternated order",
+  "explainer": "shap.TreeExplainer(model, feature_perturbation='tree_path_dependent')",
+  "frozen_plan": "writing/preanalysis.json",
+  "lightgbm": "artifacts/models/ton_iot/seed_42/<task>_lgbm.joblib (the benchmark model)",
+  "lightgbm_alerted": "class-mix weighted mean of per-class one-output slices (19_explanation_cost.slice_booster)",
+  "outputs": "results/rf_explainer_cost/paired_<dataset>_<task>.json and results/rf_explainer_cost_summary.md",
+  "plan_sha256": "866854156fe40d02e20b2807078c5afe91d35bf19751374a7d7faada0e16ce3e",
+  "random_forest": "harness.build_model('rf', task, 42): 200 trees (binary) / 250 trees (multi-class), unlimited depth, balanced_subsample, eight threads",
+  "random_forest_single_class": "not measurable by slicing; trees are shared across classes",
+  "reason": "The explanation-cost comparison had no Random-Forest point. A reviewer objected that the cheaper-explainer argument for LightGBM could not be checked against the comparator.",
+  "repeats": 3,
+  "seed": 42,
+  "supersedes": [
+    "writing/rf_explainer_cost_plan.json",
+    "writing/rf_explainer_cost_plan_v2.json",
+    "writing/rf_explainer_cost_plan_v3.json"
+  ],
+  "warmup_rows": 10
+}

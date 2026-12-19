@@ -1,0 +1,35 @@
+{
+  "dataset": "edge_iiot",
+  "seed": 7,
+  "task": "binary",
+  "n_alerts": 200,
+  "n_classes": 1,
+  "n_trees_total": 300,
+  "n_trees_per_output": 300,
+  "mean_leaves": 63.0,
+  "class_mix": {
+    "single_output": 200
+  },
+  "inference_ms_per_sample": 0.01175607977683938,
+  "inference_sd_seconds": 0.007633317654906606,
+  "shap_all_classes_ms_per_alert": 2.267287166666089,
+  "shap_all_sd_seconds": 0.016015210933652366,
+  "shap_predicted_class_ms_per_alert": 2.267287166666089,
+  "shap_per_class_ms": [
+    2.267287166666089
+  ],
+  "ratio_all_to_inference": 192.86081837696142,
+  "ratio_predicted_to_inference": 192.86081837696142,
+  "all_ms_over_k": 2.267287166666089,
+  "repeats": 3,
+  "warmup_rows": 10,
+  "measured_utc": "2026-12-11T22:36:37Z",
+  "machine": {
+    "platform": "Windows-10-10.0.26100-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "threads": 8,
+    "python": "3.11.9",
+    "shap": "0.51.0",
+    "lightgbm": "4.7.0"
+  }
+}

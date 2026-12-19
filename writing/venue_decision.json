@@ -1,0 +1,57 @@
+{
+  "decision": "IEEE Access",
+  "decision_date": "2026-12-07",
+  "status": "recommended_primary_venue",
+  "fallback": "Neurocomputing only if the supervisor requires a learning-systems journal; see scope risk below.",
+  "rationale": [
+    "Scope fit: IEEE Access explicitly welcomes applied engineering articles on new experiments or measurement techniques, including negative results. This paper is a multi-seed measurement and trade-off study with a negative faithfulness result for global rankings.",
+    "Review model: binary accept/reject with constructive feedback, publisher-stated submission-to-publication time of 4 to 6 weeks, continuous publication, no page limit (under 20 pages recommended).",
+    "Reproducibility: IEEE Access runs a reproducibility initiative with Code Available / Code Reviewed badges and supplemental code/data routes (CodeOcean, IEEE DataPort), matching the existing ledger and artifact packaging in T5.",
+    "Neurocomputing risk: the study has no neural model; its contribution is classical gradient boosting plus PQC microbenchmarks. A neuro/learning-systems scope desk check is a risk that IEEE Access breadth avoids."
+  ],
+  "ieee_access": {
+    "publisher_stated_facts": {
+      "model": "Gold fully open access, binary peer review",
+      "submission_to_publication_weeks": "4 to 6 (publisher-stated)",
+      "average_acceptance_rate_percent": 20,
+      "impact_factor_at_a_glance": 4.2,
+      "apc_usd": 2160,
+      "apc_note": "Plus applicable local taxes; discounts exist but none assumed. Re-verify at submission.",
+      "page_limit": null,
+      "page_recommendation": "No page limit; keep under 20 pages for readability (publisher-stated)."
+    },
+    "format_constraints": [
+      "Submit using an IEEE Access template as Word or LaTeX, plus a PDF file.",
+      "Current draft is a 14-page single-column Word manuscript; reformat in the IEEE template during T6.",
+      "References must be converted to IEEE numbered style at reformatting.",
+      "Supplemental code/data may be submitted with the article."
+    ]
+  },
+  "neurocomputing": {
+    "publisher_stated_facts": {
+      "model": null,
+      "submission_to_publication_weeks": null,
+      "average_acceptance_rate_percent": null,
+      "impact_factor_at_a_glance": null,
+      "apc_usd": null,
+      "page_limit": null
+    },
+    "unverified_reason": "Elsevier guide-for-authors and journal pages returned HTTP 403 / bot check on access dates in Nov-Dec 2026; no values are asserted here.",
+    "scope_risk": "No neural network is proposed or evaluated. Framing as learning systems may pass, but scope fit is weaker than IEEE Access for a classical-ML measurement study."
+  },
+  "unverified_fields": [
+    "Neurocomputing: model, lead time, acceptance rate, impact factor, APC, page/word limits (guide inaccessible at check time).",
+    "IEEE Access: APC and metrics at the actual submission date; final paginated length after template conversion."
+  ],
+  "sources": [
+    {"title": "IEEE Access About (scope, review model, at-a-glance metrics)", "url": "https://ieeeaccess.ieee.org/about/", "accessed": "2026-12-07"},
+    {"title": "IEEE Access Preparing Your Article (acceptance criteria, templates, supplemental material)", "url": "https://ieeeaccess.ieee.org/authors/preparing-your-article/", "accessed": "2026-12-07"},
+    {"title": "IEEE Access Article Processing Charges", "url": "https://ieeeaccess.ieee.org/about/article-processing-charges/", "accessed": "2026-12-07"},
+    {"title": "IEEE Access Reproducibility (badges and artifact requirements)", "url": "https://ieeeaccess.ieee.org/authors/reproducibility/", "accessed": "2026-11-29"}
+  ],
+  "next_actions": [
+    "T5: package reproducibility artifact to IEEE Access expectations.",
+    "T6: reformat into the IEEE Access template, then cold-read the built PDF.",
+    "Re-verify APC and at-a-glance metrics on the submission date."
+  ]
+}

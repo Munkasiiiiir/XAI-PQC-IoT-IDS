@@ -1,0 +1,50 @@
+{
+  "ton_iot": {
+    "binary": {
+      "alert_fraction": 0.7767,
+      "alerted_ms": 4.679,
+      "all_ms": 4.679,
+      "alerted_ms_per_1000_flows": 3634.2,
+      "all_ms_per_1000_flows": 3634.2
+    },
+    "multiclass": {
+      "alert_fraction": 0.777,
+      "alerted_ms": 2.982,
+      "all_ms": 38.114,
+      "alerted_ms_per_1000_flows": 2316.7,
+      "all_ms_per_1000_flows": 29614.3
+    }
+  },
+  "unsw_nb15": {
+    "binary": {
+      "alert_fraction": 0.606,
+      "alerted_ms": 4.783,
+      "all_ms": 4.783,
+      "alerted_ms_per_1000_flows": 2898.3,
+      "all_ms_per_1000_flows": 2898.3
+    },
+    "multiclass": {
+      "alert_fraction": 0.6782,
+      "alerted_ms": 5.046,
+      "all_ms": 54.495,
+      "alerted_ms_per_1000_flows": 3422.4,
+      "all_ms_per_1000_flows": 36959.8
+    }
+  },
+  "edge_iiot": {
+    "binary": {
+      "alert_fraction": 0.8146,
+      "alerted_ms": 2.147,
+      "all_ms": 2.147,
+      "alerted_ms_per_1000_flows": 1748.9,
+      "all_ms_per_1000_flows": 1748.9
+    },
+    "multiclass": {
+      "alert_fraction": 0.8603,
+      "alerted_ms": 1.875,
+      "all_ms": 27.491,
+      "alerted_ms_per_1000_flows": 1612.8,
+      "all_ms_per_1000_flows": 23652.2
+    }
+  }
+}

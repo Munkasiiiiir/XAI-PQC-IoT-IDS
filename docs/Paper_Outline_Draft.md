@@ -213,3 +213,15 @@ Insert Fig: `figures/fig_joint_cost_components.png`
 1. Expand Related Work into full paragraphs with citations.
 2. Write Results around eight-seed figures and `results/MULTISEED_SUMMARY.md`.
 3. Explicitly discuss UNSW rare-class macro-F1, binary H1 soft miss on Edge, and faithfulness caveats.
+
+---
+
+## Updated float versions (8 seeds)
+
+- `figures/fig_ids_quality_vs_size_8seed.png`
+- `figures/fig_detect_vs_explain_cost_8seed.png`
+- `figures/shap_global_multiclass_lightgbm_8seed.png`
+- `figures/fig_cm_multiclass_lightgbm_8seed.png`
+- `results/faithfulness_summary.md` (TreeSHAP sanity checks)
+
+Use these instead of the original single-seed figures. Numbers come from `results/findings_all.json`.

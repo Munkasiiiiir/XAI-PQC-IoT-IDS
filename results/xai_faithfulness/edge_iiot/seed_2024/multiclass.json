@@ -3,16 +3,16 @@
   "seed": 2024,
   "task": "multiclass",
   "n_alerts": 200,
-  "spearman_model_randomisation": 0.9955,
-  "spearman_data_randomisation": 0.9635,
+  "spearman_model_randomisation": 0.996,
+  "spearman_data_randomisation": 0.9625,
   "occlusion_top_k": 5,
   "occlusion_top_features": [
     "tcp.ack",
     "tcp.checksum",
+    "tcp.ack_raw",
     "tcp.flags",
-    "tcp.seq",
-    "tcp.ack_raw"
+    "tcp.seq"
   ],
-  "occlusion_mean_probability_drop": 0.492673,
-  "occlusion_flip_rate": 0.61
+  "occlusion_mean_probability_drop": 0.50922,
+  "occlusion_flip_rate": 0.595
 }

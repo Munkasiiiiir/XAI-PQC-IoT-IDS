@@ -1,0 +1,38 @@
+{
+  "dataset": "edge_iiot",
+  "seed": 123,
+  "task": "binary",
+  "n_alerts": 200,
+  "k_occlusion": 5,
+  "local": {
+    "mean_probability_drop": 0.449824,
+    "flip_rate": 0.475
+  },
+  "random": {
+    "mean_probability_drop": 0.011993,
+    "flip_rate": 0.025
+  },
+  "gain": {
+    "mean_probability_drop": 0.289183,
+    "flip_rate": 0.425
+  },
+  "permutation": {
+    "mean_probability_drop": 0.114957,
+    "flip_rate": 0.125
+  },
+  "gain_top_features": [
+    "tcp.seq",
+    "tcp.ack",
+    "tcp.flags",
+    "tcp.len",
+    "tcp.ack_raw"
+  ],
+  "permutation_top_features": [
+    "tcp.ack",
+    "tcp.seq",
+    "tcp.connection.synack",
+    "mqtt.hdrflags",
+    "mqtt.conflag.cleansess"
+  ],
+  "measured_utc": "2026-12-14T19:50:18Z"
+}

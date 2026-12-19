@@ -1,0 +1,351 @@
+{
+  "plan": {
+    "seed": 42,
+    "n_alerts": 100,
+    "backend": "portable_pqc",
+    "alerts": "random sample of test rows, rng 7",
+    "session": "KEM session established once, excluded from per-alert totals"
+  },
+  "ton_iot": {
+    "binary": {
+      "n_alerts": 100,
+      "n_classes": 1,
+      "session_ms": 1.7701,
+      "predict": {
+        "mean": 4.6323,
+        "sd": 0.2705,
+        "median": 4.6428,
+        "p95": 4.9901
+      },
+      "shap": {
+        "mean": 24.728,
+        "sd": 2.4453,
+        "median": 25.8049,
+        "p95": 27.0774
+      },
+      "envelope": {
+        "mean": 0.6756,
+        "sd": 0.058,
+        "median": 0.6839,
+        "p95": 0.7424
+      },
+      "sign": {
+        "mean": 32.2037,
+        "sd": 2.354,
+        "median": 33.1251,
+        "p95": 34.5745
+      },
+      "encrypt": {
+        "mean": 0.0778,
+        "sd": 0.1314,
+        "median": 0.0658,
+        "p95": 0.0835
+      },
+      "decrypt": {
+        "mean": 0.0208,
+        "sd": 0.0041,
+        "median": 0.0206,
+        "p95": 0.0246
+      },
+      "verify": {
+        "mean": 0.689,
+        "sd": 0.0784,
+        "median": 0.7174,
+        "p95": 0.7647
+      },
+      "total_single_ms": {
+        "mean": 63.0273,
+        "sd": 4.5497,
+        "median": 64.7872,
+        "p95": 67.5104
+      },
+      "batched_predict_ms_per_alert": 0.0574,
+      "batched_shap_ms_per_alert": 2.4176,
+      "batched_total_ms_per_alert": 36.1419
+    },
+    "multiclass": {
+      "n_alerts": 100,
+      "n_classes": 10,
+      "session_ms": 0.7788,
+      "predict": {
+        "mean": 3.795,
+        "sd": 0.358,
+        "median": 3.7048,
+        "p95": 4.3604
+      },
+      "shap": {
+        "mean": 133.4344,
+        "sd": 4.7096,
+        "median": 134.0382,
+        "p95": 140.0337
+      },
+      "envelope": {
+        "mean": 0.2588,
+        "sd": 0.0266,
+        "median": 0.249,
+        "p95": 0.3155
+      },
+      "sign": {
+        "mean": 11.1662,
+        "sd": 0.8777,
+        "median": 10.7365,
+        "p95": 12.7327
+      },
+      "encrypt": {
+        "mean": 0.0324,
+        "sd": 0.0081,
+        "median": 0.0305,
+        "p95": 0.0387
+      },
+      "decrypt": {
+        "mean": 0.0084,
+        "sd": 0.0015,
+        "median": 0.0081,
+        "p95": 0.0108
+      },
+      "verify": {
+        "mean": 0.241,
+        "sd": 0.027,
+        "median": 0.2274,
+        "p95": 0.2943
+      },
+      "total_single_ms": {
+        "mean": 148.9362,
+        "sd": 4.9485,
+        "median": 149.7244,
+        "p95": 155.9224
+      },
+      "batched_predict_ms_per_alert": 0.1636,
+      "batched_shap_ms_per_alert": 19.4795,
+      "batched_total_ms_per_alert": 31.3499
+    }
+  },
+  "unsw_nb15": {
+    "binary": {
+      "n_alerts": 100,
+      "n_classes": 1,
+      "session_ms": 0.7986,
+      "predict": {
+        "mean": 4.6847,
+        "sd": 0.5918,
+        "median": 4.7258,
+        "p95": 5.4597
+      },
+      "shap": {
+        "mean": 27.3761,
+        "sd": 4.1208,
+        "median": 26.6774,
+        "p95": 34.3728
+      },
+      "envelope": {
+        "mean": 0.7464,
+        "sd": 0.1111,
+        "median": 0.7893,
+        "p95": 0.8896
+      },
+      "sign": {
+        "mean": 28.7853,
+        "sd": 2.6019,
+        "median": 27.8585,
+        "p95": 33.7226
+      },
+      "encrypt": {
+        "mean": 0.0594,
+        "sd": 0.016,
+        "median": 0.0568,
+        "p95": 0.0752
+      },
+      "decrypt": {
+        "mean": 0.0195,
+        "sd": 0.008,
+        "median": 0.0187,
+        "p95": 0.0287
+      },
+      "verify": {
+        "mean": 0.6242,
+        "sd": 0.0762,
+        "median": 0.5947,
+        "p95": 0.7628
+      },
+      "total_single_ms": {
+        "mean": 62.2957,
+        "sd": 6.7998,
+        "median": 60.5277,
+        "p95": 74.0555
+      },
+      "batched_predict_ms_per_alert": 0.0599,
+      "batched_shap_ms_per_alert": 3.1784,
+      "batched_total_ms_per_alert": 33.4732
+    },
+    "multiclass": {
+      "n_alerts": 100,
+      "n_classes": 10,
+      "session_ms": 0.7731,
+      "predict": {
+        "mean": 3.8612,
+        "sd": 0.5756,
+        "median": 3.7014,
+        "p95": 4.4941
+      },
+      "shap": {
+        "mean": 187.0669,
+        "sd": 13.3569,
+        "median": 183.8545,
+        "p95": 201.7607
+      },
+      "envelope": {
+        "mean": 0.3131,
+        "sd": 0.0685,
+        "median": 0.2888,
+        "p95": 0.3985
+      },
+      "sign": {
+        "mean": 11.6348,
+        "sd": 2.2035,
+        "median": 10.7734,
+        "p95": 15.0821
+      },
+      "encrypt": {
+        "mean": 0.0342,
+        "sd": 0.0081,
+        "median": 0.0319,
+        "p95": 0.0454
+      },
+      "decrypt": {
+        "mean": 0.0088,
+        "sd": 0.0023,
+        "median": 0.0082,
+        "p95": 0.0117
+      },
+      "verify": {
+        "mean": 0.2512,
+        "sd": 0.0482,
+        "median": 0.2291,
+        "p95": 0.3176
+      },
+      "total_single_ms": {
+        "mean": 203.1702,
+        "sd": 15.043,
+        "median": 199.4891,
+        "p95": 220.3455
+      },
+      "batched_predict_ms_per_alert": 0.1522,
+      "batched_shap_ms_per_alert": 37.2167,
+      "batched_total_ms_per_alert": 49.611
+    }
+  },
+  "edge_iiot": {
+    "binary": {
+      "n_alerts": 100,
+      "n_classes": 1,
+      "session_ms": 0.7542,
+      "predict": {
+        "mean": 5.5848,
+        "sd": 0.8612,
+        "median": 5.5058,
+        "p95": 6.3818
+      },
+      "shap": {
+        "mean": 19.4935,
+        "sd": 2.2387,
+        "median": 19.7177,
+        "p95": 21.499
+      },
+      "envelope": {
+        "mean": 0.8629,
+        "sd": 0.0974,
+        "median": 0.8667,
+        "p95": 0.9826
+      },
+      "sign": {
+        "mean": 32.067,
+        "sd": 4.2902,
+        "median": 31.7568,
+        "p95": 34.9325
+      },
+      "encrypt": {
+        "mean": 0.0659,
+        "sd": 0.0146,
+        "median": 0.0645,
+        "p95": 0.0776
+      },
+      "decrypt": {
+        "mean": 0.0205,
+        "sd": 0.0042,
+        "median": 0.0202,
+        "p95": 0.0241
+      },
+      "verify": {
+        "mean": 0.6577,
+        "sd": 0.0931,
+        "median": 0.6393,
+        "p95": 0.7853
+      },
+      "total_single_ms": {
+        "mean": 58.7523,
+        "sd": 6.3471,
+        "median": 58.8128,
+        "p95": 63.0507
+      },
+      "batched_predict_ms_per_alert": 0.0729,
+      "batched_shap_ms_per_alert": 2.3406,
+      "batched_total_ms_per_alert": 36.0875
+    },
+    "multiclass": {
+      "n_alerts": 100,
+      "n_classes": 15,
+      "session_ms": 0.8558,
+      "predict": {
+        "mean": 4.5557,
+        "sd": 0.5234,
+        "median": 4.5127,
+        "p95": 5.3282
+      },
+      "shap": {
+        "mean": 137.1558,
+        "sd": 4.2343,
+        "median": 137.9169,
+        "p95": 142.7396
+      },
+      "envelope": {
+        "mean": 0.3068,
+        "sd": 0.048,
+        "median": 0.291,
+        "p95": 0.3852
+      },
+      "sign": {
+        "mean": 11.4754,
+        "sd": 1.1055,
+        "median": 10.8795,
+        "p95": 13.4226
+      },
+      "encrypt": {
+        "mean": 0.033,
+        "sd": 0.0055,
+        "median": 0.0324,
+        "p95": 0.0412
+      },
+      "decrypt": {
+        "mean": 0.0085,
+        "sd": 0.0009,
+        "median": 0.0083,
+        "p95": 0.0104
+      },
+      "verify": {
+        "mean": 0.2423,
+        "sd": 0.024,
+        "median": 0.2293,
+        "p95": 0.29
+      },
+      "total_single_ms": {
+        "mean": 153.7773,
+        "sd": 4.9216,
+        "median": 154.0634,
+        "p95": 160.7645
+      },
+      "batched_predict_ms_per_alert": 0.2257,
+      "batched_shap_ms_per_alert": 21.1723,
+      "batched_total_ms_per_alert": 33.4639
+    }
+  }
+}

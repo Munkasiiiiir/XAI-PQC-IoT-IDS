@@ -1,0 +1,38 @@
+{
+  "dataset": "unsw_nb15",
+  "seed": 7,
+  "task": "multiclass",
+  "n_alerts": 200,
+  "k_occlusion": 5,
+  "local": {
+    "mean_probability_drop": 0.599666,
+    "flip_rate": 0.775
+  },
+  "random": {
+    "mean_probability_drop": 0.078161,
+    "flip_rate": 0.135
+  },
+  "gain": {
+    "mean_probability_drop": 0.560274,
+    "flip_rate": 0.72
+  },
+  "permutation": {
+    "mean_probability_drop": 0.523182,
+    "flip_rate": 0.7
+  },
+  "gain_top_features": [
+    "sbytes",
+    "smean",
+    "service",
+    "sttl",
+    "proto"
+  ],
+  "permutation_top_features": [
+    "smean",
+    "sttl",
+    "sbytes",
+    "ct_dst_src_ltm",
+    "service"
+  ],
+  "measured_utc": "2026-12-14T19:59:56Z"
+}

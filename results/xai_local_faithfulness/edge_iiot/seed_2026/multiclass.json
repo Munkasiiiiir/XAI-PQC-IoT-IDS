@@ -1,0 +1,44 @@
+{
+  "dataset": "edge_iiot",
+  "seed": 2026,
+  "task": "multiclass",
+  "n_alerts": 200,
+  "k_occlusion": 5,
+  "local": {
+    "mean_probability_drop": 0.86322,
+    "mean_absolute_change": 0.864493,
+    "median_probability_drop": 0.998839,
+    "flip_rate": 0.945
+  },
+  "random": {
+    "mean_probability_drop": 0.129495,
+    "mean_absolute_change": 0.13287,
+    "median_probability_drop": 0.0,
+    "flip_rate": 0.16
+  },
+  "global": {
+    "mean_probability_drop": 0.678697,
+    "mean_absolute_change": 0.682697,
+    "median_probability_drop": 0.963137,
+    "flip_rate": 0.725
+  },
+  "global_top_features": [
+    "tcp.ack",
+    "udp.stream",
+    "icmp.seq_le",
+    "tcp.seq",
+    "tcp.ack_raw"
+  ],
+  "local_top_feature_counts": {
+    "tcp.ack": 159,
+    "tcp.flags": 146,
+    "tcp.seq": 145,
+    "tcp.checksum": 134,
+    "tcp.len": 83,
+    "tcp.ack_raw": 82,
+    "tcp.connection.rst": 66,
+    "icmp.checksum": 49,
+    "icmp.seq_le": 42,
+    "udp.stream": 42
+  }
+}

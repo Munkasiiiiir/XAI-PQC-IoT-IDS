@@ -3,8 +3,8 @@
   "seed": 42,
   "task": "multiclass",
   "n_alerts": 200,
-  "spearman_model_randomisation": 0.9365,
-  "spearman_data_randomisation": 0.5574,
+  "spearman_model_randomisation": 0.9324,
+  "spearman_data_randomisation": 0.4983,
   "occlusion_top_k": 5,
   "occlusion_top_features": [
     "service",
@@ -13,6 +13,6 @@
     "sttl",
     "proto"
   ],
-  "occlusion_mean_probability_drop": 0.50543,
-  "occlusion_flip_rate": 0.69
+  "occlusion_mean_probability_drop": 0.566085,
+  "occlusion_flip_rate": 0.785
 }
