@@ -530,7 +530,14 @@ def main() -> None:
     ])
     para(doc,
          "Hyperparameters were fixed in a hashed pre-analysis plan on 24 November 2026 and not "
-         "tuned on the test set; the plan records the values but not a tuning rationale. A "
+         "tuned on the test set; the plan records the values but not a tuning rationale. An "
+         "equal-budget check on ToN-IoT multi-class gives LightGBM, Random Forest and XGBoost "
+         "eight configurations each, scored on a validation fold carved from training rows: "
+         "the best LightGBM configuration scores 0.8188 on the grouped test against 0.8187 for "
+         "the frozen one, and the best XGBoost 0.8190, so tuning buys nothing measurable. The "
+         "same check shows why tuning against a random validation fold is treacherous: that "
+         "fold reads about 0.95 for every learner while the grouped test reads 0.82 for the "
+         "boosters, so a random split would select configurations on an inflated metric. A "
          "three-seed sensitivity check at 31, 63 and 127 leaves asks whether the detection "
          "conclusions depend on the frozen 63. Capacity-matched baselines were fixed before "
          "evaluation: pruned Random Forest (depth 8, minimum leaf 5), ExtraTrees (depth 12, "
