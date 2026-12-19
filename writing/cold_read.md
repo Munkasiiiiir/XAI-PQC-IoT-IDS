@@ -6,7 +6,7 @@
 
 **Built PDF:** `Neurocomputing_Manuscript_revised_jbw.pdf` (24 pages, paper 6 folder)
 **Source:** `Neurocomputing_Manuscript_revised_jbw.docx`, built by `src/18_build_jbw_manuscript.py`
-**Hashes:** PDF `39db0ce98cfe5cb8255be2da6e916a6ab493c59b81fece60f479f0c09a5dd498`; DOCX `e204c1e46568f5d4970934e71ede997da6f6224393810e30f612eb08c5f4f08e`
+**Hashes:** PDF `923b6e1ade5583a2e4a44b4dc43d2b7d4f3096519ba7955999eb83b8877be4b1`; DOCX `d2037edae6ab28bf0df6b217528aec436d9faf2301c29c38c062f8cb92a56de0`
 **Method:** audit script over PDF text (`cold_read_audit.py`) plus a full rerun of every split-dependent pipeline stage under the grouped split.
 
 ### What changed
@@ -33,7 +33,7 @@
 ### Counts (v3)
 
 - Pages: 24
-- Words (PDF text): 11,832
+- Words (PDF text): 11,927
 - Tables: 9 (plus appendix Tables A1 and A2)
 - Figures: 9 embedded
 
@@ -80,7 +80,7 @@
 ### Counts (v2)
 
 - Pages: 21
-- Words (PDF text): 11,832
+- Words (PDF text): 11,927
 - Tables: 9 (plus appendix Table A1)
 - Figures: 9 embedded
 

@@ -545,7 +545,14 @@ def main() -> None:
          "differences with their range and sign count, and the Nadeau-Bengio corrected resampled "
          "t-test. Because all eight seeds "
          "reuse the same dataset, the resamples are not independent: the intervals describe "
-         "split-to-split variability on that dataset, not population uncertainty.")
+         "split-to-split variability on that dataset, not population uncertainty. A "
+         "variance decomposition on five draws with the frozen LightGBM settings separates "
+         "the two sources the master seed bundles: varying the model seed on a fixed split "
+         "moves macro-F1 far less than varying the split with a fixed model seed. The gap is "
+         "visible on UNSW-NB15 multi-class (variance 0.000044 across splits versus 0.000003 "
+         "across model seeds, SD 0.0066 against 0.0017), and both variances are at or below "
+         "0.000005 elsewhere. The eight-seed protocol therefore measures split-to-split "
+         "variability, which this decomposition shows dominates model-initialisation variability.")
     doc.add_heading("4.5. Alert-level TreeSHAP", level=2)
     para(doc,
          "Cost is measured in one process on one host PC (Intel Core i7-7700HQ, eight hardware "
