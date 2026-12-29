@@ -36,6 +36,7 @@ This reads the stored per-seed outputs in `res/`, `pred/` and `tim/` and writes 
 | `TABLE4_TRACE.csv` | Table 4, one line per fit: split file, prediction file, their SHA-256 and the macro-F1 (`table4_trace.py`) |
 | `refit_check.py` | Refits one seed of Table 4 from the raw files and compares split and predictions with the stored ones |
 | `compare.py` | Compares all tables and the abstract of two built manuscripts |
+| `facts.py`, `facts.json`, `host.json`, `seedcap.py` | Counts, versions, settings, sizes and seed numbers stated in the supplement, collected from the stored files and the code |
 | `remeasure.py` | Repeats one timing session (Table 8) and the memory-limit runs (Table 10) and compares them with the stored values |
 | `cite_commit.sh` | After the push: checks that the commit is public and builds the manuscript that cites it |
 | `freshsplit.py` | Edge-IIoTset split regrouped without the artefact fields (Table S14) |
