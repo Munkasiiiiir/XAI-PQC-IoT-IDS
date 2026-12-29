@@ -25,3 +25,4 @@ artifacts/models/**/
 artifacts/processed/**/
 datasets/UNSW_NB15/
 datasets/Edge_IIoTset/
+revision/out/

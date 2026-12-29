@@ -1,0 +1,67 @@
+{
+ "session": 7,
+ "threads": 2,
+ "utc": "2026-12-28T14:45:33Z",
+ "s": {
+  "unsw_nb15_binary": {
+   "slice|built-in|batch": 2.6959280099981697,
+   "slice|built-in|single": 5.4409653000220715,
+   "all|shap|batch": 2.7017592700030946,
+   "all|shap|single": 5.437424600040686,
+   "all|built-in|batch": 2.6979384750029567,
+   "all|built-in|single": 5.432135499995638,
+   "slice|shap|batch": 2.7102273300079105,
+   "slice|shap|single": 5.444366250048915
+  },
+  "unsw_nb15_multi": {
+   "slice|shap|batch": 2.5306604849993164,
+   "slice|shap|single": 5.141899899990676,
+   "all|shap|batch": 28.967323130000295,
+   "all|shap|single": 58.23007669996514,
+   "slice|built-in|batch": 2.564386324993393,
+   "slice|built-in|single": 5.167317850009567,
+   "all|built-in|batch": 29.048276414996508,
+   "all|built-in|single": 58.520034499997564
+  },
+  "ton_iot_binary": {
+   "slice|shap|batch": 1.9173199500073679,
+   "slice|shap|single": 3.894601899992267,
+   "slice|built-in|batch": 1.9153096349964471,
+   "slice|built-in|single": 3.900240750044759,
+   "all|shap|batch": 1.9085082699984923,
+   "all|shap|single": 3.888370150070841,
+   "all|built-in|batch": 1.9109419300002628,
+   "all|built-in|single": 3.8967626000157907
+  },
+  "edge_iiot_multi": {
+   "all|built-in|batch": 16.68868126000234,
+   "all|built-in|single": 34.32891604998076,
+   "slice|built-in|batch": 1.1467739650015574,
+   "slice|built-in|single": 2.3684332500124583,
+   "all|shap|batch": 16.622436364996247,
+   "all|shap|single": 33.9814329499859,
+   "slice|shap|batch": 1.1543469300067954,
+   "slice|shap|single": 2.380379999976867
+  },
+  "ton_iot_multi": {
+   "slice|shap|batch": 0.8236483299970132,
+   "slice|shap|single": 1.7306017500231974,
+   "all|shap|batch": 15.62252391500806,
+   "all|shap|single": 31.871021300048596,
+   "all|built-in|batch": 15.628172465003445,
+   "all|built-in|single": 31.816854499993497,
+   "slice|built-in|batch": 0.8212054350042308,
+   "slice|built-in|single": 1.7152223999801208
+  },
+  "edge_iiot_binary": {
+   "slice|shap|batch": 1.4399254899944935,
+   "slice|shap|single": 2.952167700004793,
+   "all|built-in|batch": 1.4338033300009556,
+   "all|built-in|single": 2.9308975000276405,
+   "all|shap|batch": 1.4271465099955094,
+   "all|shap|single": 2.9262198499964143,
+   "slice|built-in|batch": 1.4369414800057712,
+   "slice|built-in|single": 2.945675699993444
+  }
+ }
+}

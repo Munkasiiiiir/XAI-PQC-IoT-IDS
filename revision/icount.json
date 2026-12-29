@@ -1,0 +1,332 @@
+{
+ "AES-256-GCM 3 kB|gcm_enc|arm": {
+  "per": 155708.111,
+  "n": 1000,
+  "sum": null
+ },
+ "AES-256-GCM 3 kB|gcm_dec|arm": {
+  "per": 311410.108,
+  "n": 1000,
+  "sum": null
+ },
+ "AES-256-GCM 3 kB|gcm_enc|x86": {
+  "per": 13028.12,
+  "n": 1000,
+  "sum": null
+ },
+ "AES-256-GCM 3 kB|gcm_dec|x86": {
+  "per": 26056.107,
+  "n": 1000,
+  "sum": null
+ },
+ "PQClean NEON ML-DSA-44|verify|arm": {
+  "per": 481997.121,
+  "n": 1000,
+  "sum": null
+ },
+ "Portable C ML-DSA-44|verify|arm": {
+  "per": 1119104.065,
+  "n": 1000,
+  "sum": null
+ },
+ "ECDSA-P256|verify|arm": {
+  "per": 623608.131,
+  "n": 1000,
+  "sum": null
+ },
+ "OpenSSL ML-DSA-44|verify|arm": {
+  "per": 1308070.553,
+  "n": 1000,
+  "sum": null
+ },
+ "Portable C ML-DSA-44|verify|x86": {
+  "per": 1540986.431,
+  "n": 1000,
+  "sum": null
+ },
+ "ECDSA-P256|verify|x86": {
+  "per": 853786.155,
+  "n": 1000,
+  "sum": null
+ },
+ "PQClean NEON ML-DSA-44|sign|arm": {
+  "per": 1315941.879,
+  "n": 1000,
+  "sum": null
+ },
+ "OpenSSL ML-DSA-44|verify|x86": {
+  "per": 1648958.023,
+  "n": 1000,
+  "sum": null
+ },
+ "ECDSA-P256|sign|arm": {
+  "per": 197183.787,
+  "n": 1000,
+  "sum": null
+ },
+ "OpenSSL ML-DSA-44|sign|arm": {
+  "per": 6789739.77,
+  "n": 1000,
+  "sum": null
+ },
+ "Portable C ML-DSA-44|sign|arm": {
+  "per": 4130063.342,
+  "n": 1000,
+  "sum": null
+ },
+ "ECDSA-P256|sign|x86": {
+  "per": 261113.746,
+  "n": 1000,
+  "sum": null
+ },
+ "OpenSSL ML-DSA-44|sign|x86": {
+  "per": 8391531.52,
+  "n": 1000,
+  "sum": null
+ },
+ "Portable C ML-DSA-44|sign|x86": {
+  "per": 5644403.605,
+  "n": 1000,
+  "sum": null
+ },
+ "unsw_nb15_multi|xgb|explain|arm": {
+  "per": 10567246.805,
+  "n": 200,
+  "sum": "0.02893072824"
+ },
+ "unsw_nb15_multi|xgb|infer|arm": {
+  "per": 1117726.195,
+  "n": 200,
+  "sum": "10.03197468"
+ },
+ "unsw_nb15_multi|xgb|infer|x86": {
+  "per": 1143988.19,
+  "n": 200,
+  "sum": "10.03197468"
+ },
+ "unsw_nb15_multi|xgb|explain|x86": {
+  "per": 10563886.31,
+  "n": 200,
+  "sum": "0.02893083272"
+ },
+ "unsw_nb15_multi|lgb|explain|arm": {
+  "per": 32490703.075,
+  "n": 200,
+  "sum": "10.38098287"
+ },
+ "unsw_nb15_multi|lgb|infer|arm": {
+  "per": 274150.945,
+  "n": 200,
+  "sum": "9.742439501"
+ },
+ "unsw_nb15_multi|lgb|explain|x86": {
+  "per": 37994289.52,
+  "n": 200,
+  "sum": "10.38098287"
+ },
+ "unsw_nb15_multi|lgb|infer|x86": {
+  "per": 553145.07,
+  "n": 200,
+  "sum": "9.742439501"
+ },
+ "unsw_nb15_binary|xgb|explain|arm": {
+  "per": 6910795.665,
+  "n": 200,
+  "sum": "13.8387698"
+ },
+ "unsw_nb15_binary|xgb|infer|arm": {
+  "per": 159082.08,
+  "n": 200,
+  "sum": "192.892373"
+ },
+ "unsw_nb15_binary|xgb|infer|x86": {
+  "per": 152794.285,
+  "n": 200,
+  "sum": "192.892373"
+ },
+ "unsw_nb15_binary|xgb|explain|x86": {
+  "per": 6898350.6,
+  "n": 200,
+  "sum": "13.83876935"
+ },
+ "unsw_nb15_binary|lgb|explain|arm": {
+  "per": 31317781.505,
+  "n": 200,
+  "sum": "0.3001926389"
+ },
+ "unsw_nb15_binary|lgb|infer|arm": {
+  "per": 207086.725,
+  "n": 200,
+  "sum": "194.004031"
+ },
+ "unsw_nb15_binary|lgb|infer|x86": {
+  "per": 89800.48,
+  "n": 200,
+  "sum": "194.004031"
+ },
+ "unsw_nb15_binary|lgb|explain|x86": {
+  "per": 36893875.785,
+  "n": 200,
+  "sum": "0.3001926389"
+ },
+ "ton_iot_multi|xgb|explain|arm": {
+  "per": 6500159.42,
+  "n": 200,
+  "sum": "3.243503669"
+ },
+ "ton_iot_multi|xgb|infer|arm": {
+  "per": 1061733.465,
+  "n": 200,
+  "sum": "39.00216383"
+ },
+ "ton_iot_multi|xgb|infer|x86": {
+  "per": 1121375.755,
+  "n": 200,
+  "sum": "39.00216383"
+ },
+ "ton_iot_multi|xgb|explain|x86": {
+  "per": 6531236.99,
+  "n": 200,
+  "sum": "3.243503845"
+ },
+ "ton_iot_multi|lgb|explain|arm": {
+  "per": 19493073.875,
+  "n": 200,
+  "sum": "18.76368062"
+ },
+ "ton_iot_multi|lgb|infer|arm": {
+  "per": 760792.845,
+  "n": 200,
+  "sum": "39.00001293"
+ },
+ "ton_iot_multi|lgb|explain|x86": {
+  "per": 22512669.275,
+  "n": 200,
+  "sum": "18.76368062"
+ },
+ "ton_iot_multi|lgb|infer|x86": {
+  "per": 728035.82,
+  "n": 200,
+  "sum": "39.00001293"
+ },
+ "ton_iot_binary|xgb|explain|arm": {
+  "per": 6555490.95,
+  "n": 200,
+  "sum": "425.0249921"
+ },
+ "ton_iot_binary|xgb|infer|arm": {
+  "per": 155414.74,
+  "n": 200,
+  "sum": "199.3476586"
+ },
+ "ton_iot_binary|xgb|infer|x86": {
+  "per": 155269.005,
+  "n": 200,
+  "sum": "199.3476586"
+ },
+ "ton_iot_binary|xgb|explain|x86": {
+  "per": 6555675.18,
+  "n": 200,
+  "sum": "425.0249835"
+ },
+ "ton_iot_binary|lgb|explain|arm": {
+  "per": 24572136.57,
+  "n": 200,
+  "sum": "326.5672411"
+ },
+ "ton_iot_binary|lgb|infer|arm": {
+  "per": 252469.88,
+  "n": 200,
+  "sum": "199.8906469"
+ },
+ "ton_iot_binary|lgb|infer|x86": {
+  "per": 120528.75,
+  "n": 200,
+  "sum": "199.8906469"
+ },
+ "ton_iot_binary|lgb|explain|x86": {
+  "per": 28785965.94,
+  "n": 200,
+  "sum": "326.5672411"
+ },
+ "edge_iiot_multi|xgb|explain|arm": {
+  "per": 6824068.14,
+  "n": 200,
+  "sum": "23.58925548"
+ },
+ "edge_iiot_multi|xgb|infer|arm": {
+  "per": 1590585.285,
+  "n": 200,
+  "sum": "20.21194294"
+ },
+ "edge_iiot_multi|xgb|explain|x86": {
+  "per": 6893833.265,
+  "n": 200,
+  "sum": "23.58925522"
+ },
+ "edge_iiot_multi|xgb|infer|x86": {
+  "per": 1590653.035,
+  "n": 200,
+  "sum": "20.21194294"
+ },
+ "edge_iiot_multi|lgb|explain|arm": {
+  "per": 16175596.79,
+  "n": 200,
+  "sum": "41.75130223"
+ },
+ "edge_iiot_multi|lgb|infer|arm": {
+  "per": 576423.375,
+  "n": 200,
+  "sum": "20.10832852"
+ },
+ "edge_iiot_multi|lgb|explain|x86": {
+  "per": 19140470.26,
+  "n": 200,
+  "sum": "41.75130223"
+ },
+ "edge_iiot_binary|xgb|explain|arm": {
+  "per": 5187108.45,
+  "n": 200,
+  "sum": "49.10180886"
+ },
+ "edge_iiot_multi|lgb|infer|x86": {
+  "per": 796184.2,
+  "n": 200,
+  "sum": "20.10832852"
+ },
+ "edge_iiot_binary|xgb|infer|arm": {
+  "per": 176074.86,
+  "n": 200,
+  "sum": "191.4059463"
+ },
+ "edge_iiot_binary|xgb|infer|x86": {
+  "per": 154101.41,
+  "n": 200,
+  "sum": "191.4059463"
+ },
+ "edge_iiot_binary|xgb|explain|x86": {
+  "per": 5201825.23,
+  "n": 200,
+  "sum": "49.10180885"
+ },
+ "edge_iiot_binary|lgb|explain|arm": {
+  "per": 20141683.73,
+  "n": 200,
+  "sum": "-9.526523412"
+ },
+ "edge_iiot_binary|lgb|infer|arm": {
+  "per": 125726.09,
+  "n": 200,
+  "sum": "193.2922105"
+ },
+ "edge_iiot_binary|lgb|infer|x86": {
+  "per": 87633.1,
+  "n": 200,
+  "sum": "193.2922105"
+ },
+ "edge_iiot_binary|lgb|explain|x86": {
+  "per": 23493430.705,
+  "n": 200,
+  "sum": "-9.526523412"
+ }
+}

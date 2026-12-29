@@ -1,0 +1,1 @@
+{"job": "P", "dataset": "ton_iot", "seed": 123, "host": "second host: 2-core Xeon, Linux", "utc": "2026-12-27T12:28:33Z", "secs": 28.0, "versions": {"python": "3.13.18", "lightgbm": "4.7.0", "xgboost": "3.5.0", "numpy": "2.5.3"}, "out": {"acc": 0.8739198956578447, "macro": 0.45649813410643886, "maj_acc": 0.3656594750285311, "maj_macro": 0.026775303925665055, "classes": 21}}

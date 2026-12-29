@@ -8,6 +8,10 @@ Software-only research pipeline extending Sharma & Rani (2025) with:
 
 **Supervisor guidance:** hardware integration (Raspberry Pi / ESP32) skipped.
 
+## Paper for *Internet of Things*
+
+The current paper, "The Price of an Alert", is built from `revision/`. Start with [ARTIFACT_README.md](ARTIFACT_README.md). The results listed further down belong to an older version and are not used in the paper.
+
 ## Repository layout
 
 ```

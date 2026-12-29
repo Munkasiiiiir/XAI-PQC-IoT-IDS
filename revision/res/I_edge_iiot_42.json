@@ -1,0 +1,1 @@
+{"job": "I", "dataset": "edge_iiot", "seed": 42, "host": "second host: 2-core Xeon, Linux", "utc": "2026-12-27T11:54:33Z", "secs": 0.2, "versions": {"python": "3.13.18", "lightgbm": "4.7.0", "xgboost": "3.5.0", "numpy": "2.5.3"}, "out": {"cat": []}}

@@ -1,0 +1,67 @@
+{
+ "session": 0,
+ "threads": 1,
+ "utc": "2026-12-28T14:25:22Z",
+ "s": {
+  "ton_iot_multi": {
+   "slice|built-in|batch": 1.5942535350040998,
+   "slice|built-in|single": 1.7368477499985602,
+   "all|shap|batch": 31.480741354998827,
+   "all|shap|single": 31.951048399969295,
+   "slice|shap|batch": 1.6786676650008303,
+   "slice|shap|single": 1.776524549950409,
+   "all|built-in|batch": 31.895157605003988,
+   "all|built-in|single": 31.414507800036517
+  },
+  "edge_iiot_binary": {
+   "all|built-in|batch": 2.824077044997466,
+   "all|built-in|single": 2.91069115000937,
+   "slice|shap|batch": 2.835761899996214,
+   "slice|shap|single": 2.9285233500559116,
+   "slice|built-in|batch": 2.84062726999764,
+   "slice|built-in|single": 2.9426710500047193,
+   "all|shap|batch": 2.8171187350017135,
+   "all|shap|single": 2.893511149977712
+  },
+  "unsw_nb15_multi": {
+   "all|shap|batch": 58.126240539995706,
+   "all|shap|single": 58.69489775004695,
+   "slice|built-in|batch": 5.062028009997448,
+   "slice|built-in|single": 5.206950149931799,
+   "slice|shap|batch": 5.06503410500045,
+   "slice|shap|single": 5.201764499997807,
+   "all|built-in|batch": 57.96899753000616,
+   "all|built-in|single": 58.29614745007348
+  },
+  "ton_iot_binary": {
+   "all|shap|batch": 3.8044695600001432,
+   "all|shap|single": 3.898950149960001,
+   "all|built-in|batch": 3.8055854599952,
+   "all|built-in|single": 3.913801899943792,
+   "slice|shap|batch": 3.8141447650014015,
+   "slice|shap|single": 3.92674659997283,
+   "slice|built-in|batch": 3.808281829997213,
+   "slice|built-in|single": 3.8895037000656885
+  },
+  "unsw_nb15_binary": {
+   "slice|shap|batch": 5.373721870000736,
+   "slice|shap|single": 5.460636199950386,
+   "slice|built-in|batch": 5.366461950006851,
+   "slice|built-in|single": 5.486200450013712,
+   "all|shap|batch": 5.295724205006991,
+   "all|shap|single": 5.374704899986682,
+   "all|built-in|batch": 5.311728595006571,
+   "all|built-in|single": 5.474942249929882
+  },
+  "edge_iiot_multi": {
+   "all|shap|batch": 33.973880385001394,
+   "all|shap|single": 34.23770669996884,
+   "slice|built-in|batch": 2.2779919449931185,
+   "slice|built-in|single": 2.3754302999805077,
+   "all|built-in|batch": 33.83544812500077,
+   "all|built-in|single": 34.050184299940156,
+   "slice|shap|batch": 2.268075920001138,
+   "slice|shap|single": 2.3755404999974417
+  }
+ }
+}

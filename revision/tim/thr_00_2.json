@@ -1,0 +1,67 @@
+{
+ "session": 0,
+ "threads": 2,
+ "utc": "2026-12-28T14:26:24Z",
+ "s": {
+  "edge_iiot_multi": {
+   "slice|built-in|batch": 1.1448019099952944,
+   "slice|built-in|single": 2.3635378000108176,
+   "all|shap|batch": 16.88782828499825,
+   "all|shap|single": 34.183929700066074,
+   "all|built-in|batch": 16.450205669998468,
+   "all|built-in|single": 33.895832049984165,
+   "slice|shap|batch": 1.1339993799992953,
+   "slice|shap|single": 2.3464240999601316
+  },
+  "unsw_nb15_binary": {
+   "slice|built-in|batch": 2.6809185199999774,
+   "slice|built-in|single": 5.404553750031482,
+   "all|built-in|batch": 2.6775632499993662,
+   "all|built-in|single": 5.400288800046837,
+   "slice|shap|batch": 2.706190170001719,
+   "slice|shap|single": 5.3895667500000854,
+   "all|shap|batch": 2.7112973099974624,
+   "all|shap|single": 5.390840250038309
+  },
+  "ton_iot_binary": {
+   "slice|shap|batch": 1.928683190008087,
+   "slice|shap|single": 3.9226996999786934,
+   "slice|built-in|batch": 1.9273883500045486,
+   "slice|built-in|single": 3.9506789999904868,
+   "all|shap|batch": 1.921816204994684,
+   "all|shap|single": 3.9085524000256555,
+   "all|built-in|batch": 1.9182797049961664,
+   "all|built-in|single": 3.916260950063588
+  },
+  "ton_iot_multi": {
+   "slice|shap|batch": 0.8190673050012265,
+   "slice|shap|single": 1.7071948000193515,
+   "all|shap|batch": 15.506681814995318,
+   "all|shap|single": 31.645889550054562,
+   "slice|built-in|batch": 0.8220253649960796,
+   "slice|built-in|single": 1.716045750072226,
+   "all|built-in|batch": 15.531729774993437,
+   "all|built-in|single": 31.632783700024447
+  },
+  "edge_iiot_binary": {
+   "all|built-in|batch": 1.4554425149981398,
+   "all|built-in|single": 2.9813168000146106,
+   "all|shap|batch": 1.453766810000161,
+   "all|shap|single": 2.9760693500065827,
+   "slice|built-in|batch": 1.44747538500269,
+   "slice|built-in|single": 2.9577773999335477,
+   "slice|shap|batch": 1.4430424049987778,
+   "slice|shap|single": 2.96228434999648
+  },
+  "unsw_nb15_multi": {
+   "all|shap|batch": 29.028709644999253,
+   "all|shap|single": 58.79497710002397,
+   "all|built-in|batch": 29.085090945000047,
+   "all|built-in|single": 58.01865950006686,
+   "slice|shap|batch": 2.5497838299997966,
+   "slice|shap|single": 5.139254100049584,
+   "slice|built-in|batch": 2.5436372400054097,
+   "slice|built-in|single": 5.186405249969539
+  }
+ }
+}

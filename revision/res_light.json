@@ -1,0 +1,870 @@
+{
+ "5": {
+  "rows": 257673,
+  "distinct": 153684,
+  "extra_dup_rows": 103989,
+  "rows_in_dup_groups": 119701,
+  "conflict_bin_groups": 414,
+  "conflict_bin_rows": 1758,
+  "conflict_multi_groups": 2445,
+  "conflict_multi_rows": 40400,
+  "test_rows_seen_in_train": 0.10373852208132925,
+  "dup_train": 74301,
+  "dup_test": 28386,
+  "attack_train": 0.6806223302022916,
+  "attack_test": 0.5506000097167566
+ },
+ "6": {
+  "groups": 44,
+  "top": [
+   40347,
+   32683,
+   14166,
+   11389,
+   7869,
+   6009,
+   5137,
+   5104,
+   4854,
+   4726
+  ],
+  "seeds": [
+   {
+    "seed": 42,
+    "frac": 0.16869657166881122,
+    "n_test_groups": 12,
+    "attack_share_test": 0.8933277951893668,
+    "attack_share_train": 0.8354367332551742,
+    "classfrac": {
+     "mitm": 0.048,
+     "fingerprinting": 0.135,
+     "ransomware": 0.054,
+     "uploading": 0.237,
+     "sql_injection": 0.104,
+     "ddos_http": 0.255,
+     "ddos_tcp": 0.414,
+     "password": 0.109,
+     "port_scanning": 0.449,
+     "vulnerability_scanner": 0.407,
+     "backdoor": 0.116,
+     "xss": 0.158,
+     "normal": 0.116,
+     "ddos_udp": 0.0,
+     "ddos_icmp": 0.0
+    },
+    "const_attack_macro": 0.4718294409764464,
+    "const_normal_macro": 0.09639006414630817
+   },
+   {
+    "seed": 123,
+    "frac": 0.16869657166881122,
+    "n_test_groups": 12,
+    "attack_share_test": 0.8933277951893668,
+    "attack_share_train": 0.8354367332551742,
+    "classfrac": {
+     "mitm": 0.048,
+     "fingerprinting": 0.135,
+     "ransomware": 0.054,
+     "uploading": 0.237,
+     "sql_injection": 0.104,
+     "ddos_http": 0.255,
+     "ddos_tcp": 0.414,
+     "password": 0.109,
+     "port_scanning": 0.449,
+     "vulnerability_scanner": 0.407,
+     "backdoor": 0.116,
+     "xss": 0.158,
+     "normal": 0.116,
+     "ddos_udp": 0.0,
+     "ddos_icmp": 0.0
+    },
+    "const_attack_macro": 0.4718294409764464,
+    "const_normal_macro": 0.09639006414630817
+   },
+   {
+    "seed": 2024,
+    "frac": 0.16869657166881122,
+    "n_test_groups": 12,
+    "attack_share_test": 0.8933277951893668,
+    "attack_share_train": 0.8354367332551742,
+    "classfrac": {
+     "mitm": 0.048,
+     "fingerprinting": 0.135,
+     "ransomware": 0.054,
+     "uploading": 0.237,
+     "sql_injection": 0.104,
+     "ddos_http": 0.255,
+     "ddos_tcp": 0.414,
+     "password": 0.109,
+     "port_scanning": 0.449,
+     "vulnerability_scanner": 0.407,
+     "backdoor": 0.116,
+     "xss": 0.158,
+     "normal": 0.116,
+     "ddos_udp": 0.0,
+     "ddos_icmp": 0.0
+    },
+    "const_attack_macro": 0.4718294409764464,
+    "const_normal_macro": 0.09639006414630817
+   },
+   {
+    "seed": 7,
+    "frac": 0.16869657166881122,
+    "n_test_groups": 12,
+    "attack_share_test": 0.8933277951893668,
+    "attack_share_train": 0.8354367332551742,
+    "classfrac": {
+     "mitm": 0.048,
+     "fingerprinting": 0.135,
+     "ransomware": 0.054,
+     "uploading": 0.237,
+     "sql_injection": 0.104,
+     "ddos_http": 0.255,
+     "ddos_tcp": 0.414,
+     "password": 0.109,
+     "port_scanning": 0.449,
+     "vulnerability_scanner": 0.407,
+     "backdoor": 0.116,
+     "xss": 0.158,
+     "normal": 0.116,
+     "ddos_udp": 0.0,
+     "ddos_icmp": 0.0
+    },
+    "const_attack_macro": 0.4718294409764464,
+    "const_normal_macro": 0.09639006414630817
+   },
+   {
+    "seed": 13,
+    "frac": 0.16869657166881122,
+    "n_test_groups": 12,
+    "attack_share_test": 0.8933277951893668,
+    "attack_share_train": 0.8354367332551742,
+    "classfrac": {
+     "mitm": 0.048,
+     "fingerprinting": 0.135,
+     "ransomware": 0.054,
+     "uploading": 0.237,
+     "sql_injection": 0.104,
+     "ddos_http": 0.255,
+     "ddos_tcp": 0.414,
+     "password": 0.109,
+     "port_scanning": 0.449,
+     "vulnerability_scanner": 0.407,
+     "backdoor": 0.116,
+     "xss": 0.158,
+     "normal": 0.116,
+     "ddos_udp": 0.0,
+     "ddos_icmp": 0.0
+    },
+    "const_attack_macro": 0.4718294409764464,
+    "const_normal_macro": 0.09639006414630817
+   },
+   {
+    "seed": 19,
+    "frac": 0.16869657166881122,
+    "n_test_groups": 12,
+    "attack_share_test": 0.8933277951893668,
+    "attack_share_train": 0.8354367332551742,
+    "classfrac": {
+     "mitm": 0.048,
+     "fingerprinting": 0.135,
+     "ransomware": 0.054,
+     "uploading": 0.237,
+     "sql_injection": 0.104,
+     "ddos_http": 0.255,
+     "ddos_tcp": 0.414,
+     "password": 0.109,
+     "port_scanning": 0.449,
+     "vulnerability_scanner": 0.407,
+     "backdoor": 0.116,
+     "xss": 0.158,
+     "normal": 0.116,
+     "ddos_udp": 0.0,
+     "ddos_icmp": 0.0
+    },
+    "const_attack_macro": 0.4718294409764464,
+    "const_normal_macro": 0.09639006414630817
+   },
+   {
+    "seed": 2025,
+    "frac": 0.16869657166881122,
+    "n_test_groups": 12,
+    "attack_share_test": 0.8933277951893668,
+    "attack_share_train": 0.8354367332551742,
+    "classfrac": {
+     "mitm": 0.048,
+     "fingerprinting": 0.135,
+     "ransomware": 0.054,
+     "uploading": 0.237,
+     "sql_injection": 0.104,
+     "ddos_http": 0.255,
+     "ddos_tcp": 0.414,
+     "password": 0.109,
+     "port_scanning": 0.449,
+     "vulnerability_scanner": 0.407,
+     "backdoor": 0.116,
+     "xss": 0.158,
+     "normal": 0.116,
+     "ddos_udp": 0.0,
+     "ddos_icmp": 0.0
+    },
+    "const_attack_macro": 0.4718294409764464,
+    "const_normal_macro": 0.09639006414630817
+   },
+   {
+    "seed": 2026,
+    "frac": 0.16869657166881122,
+    "n_test_groups": 12,
+    "attack_share_test": 0.8933277951893668,
+    "attack_share_train": 0.8354367332551742,
+    "classfrac": {
+     "mitm": 0.048,
+     "fingerprinting": 0.135,
+     "ransomware": 0.054,
+     "uploading": 0.237,
+     "sql_injection": 0.104,
+     "ddos_http": 0.255,
+     "ddos_tcp": 0.414,
+     "password": 0.109,
+     "port_scanning": 0.449,
+     "vulnerability_scanner": 0.407,
+     "backdoor": 0.116,
+     "xss": 0.158,
+     "normal": 0.116,
+     "ddos_udp": 0.0,
+     "ddos_icmp": 0.0
+    },
+    "const_attack_macro": 0.4718294409764464,
+    "const_normal_macro": 0.09639006414630817
+   }
+  ]
+ },
+ "6b": {
+  "const_attack": [
+   0.45522883042228607,
+   0.4552683896620278,
+   0.4552683896620278,
+   0.45526674275615775,
+   0.45521727912719767,
+   0.45526674275615775,
+   0.4552204432816847,
+   0.45525836201977066
+  ],
+  "majority_multi": [
+   0.018821889159986057,
+   0.018808777429467082,
+   0.018808777429467082,
+   0.01880932338683928,
+   0.01882571685889428,
+   0.01880932338683928,
+   0.018824668409332945,
+   0.01881210151027003
+  ]
+ },
+ "7_ton_iot": [
+  [
+   "proto",
+   0.1736,
+   0.8264,
+   3
+  ],
+  [
+   "service",
+   0.7642,
+   0.7642,
+   8
+  ],
+  [
+   "dns_rejected",
+   0.7602,
+   0.7602,
+   2
+  ],
+  [
+   "dns_qtype",
+   0.2427,
+   0.7573,
+   12
+  ],
+  [
+   "dns_RA",
+   0.7552,
+   0.7552,
+   2
+  ],
+  [
+   "dst_pkts",
+   0.7541,
+   0.7541,
+   203
+  ],
+  [
+   "dns_RD",
+   0.7538,
+   0.7538,
+   2
+  ],
+  [
+   "dns_qclass",
+   0.2505,
+   0.7495,
+   3
+  ],
+  [
+   "dns_AA",
+   0.7475,
+   0.7475,
+   2
+  ],
+  [
+   "dst_ip_bytes",
+   0.7158,
+   0.7158,
+   3304
+  ],
+  [
+   "src_ip_bytes",
+   0.358,
+   0.642,
+   3648
+  ],
+  [
+   "src_pkts",
+   0.4212,
+   0.5788,
+   274
+  ],
+  [
+   "duration",
+   0.4295,
+   0.5705,
+   68570
+  ],
+  [
+   "conn_state",
+   0.4348,
+   0.5652,
+   13
+  ],
+  [
+   "dst_bytes",
+   0.5597,
+   0.5597,
+   2338
+  ],
+  [
+   "src_bytes",
+   0.4426,
+   0.5574,
+   2199
+  ],
+  [
+   "dns_rcode",
+   0.4794,
+   0.5206,
+   4
+  ],
+  [
+   "missed_bytes",
+   0.506,
+   0.506,
+   694
+  ],
+  [
+   "ssl_version",
+   0.5047,
+   0.5047,
+   3
+  ],
+  [
+   "ssl_cipher",
+   0.5047,
+   0.5047,
+   5
+  ],
+  [
+   "ssl_resumed",
+   0.5047,
+   0.5047,
+   2
+  ],
+  [
+   "ssl_established",
+   0.5047,
+   0.5047,
+   2
+  ],
+  [
+   "weird_name",
+   0.5042,
+   0.5042,
+   10
+  ],
+  [
+   "weird_notice",
+   0.5042,
+   0.5042,
+   1
+  ],
+  [
+   "http_status_code",
+   0.4972,
+   0.5028,
+   8
+  ],
+  [
+   "http_response_body_len",
+   0.4973,
+   0.5027,
+   75
+  ],
+  [
+   "http_method",
+   0.5026,
+   0.5026,
+   3
+  ],
+  [
+   "http_trans_depth",
+   0.4994,
+   0.5006,
+   10
+  ],
+  [
+   "http_request_body_len",
+   0.4998,
+   0.5002,
+   6
+  ]
+ ],
+ "7_unsw_nb15": [
+  [
+   "sttl",
+   0.8334,
+   0.8334,
+   13
+  ],
+  [
+   "dload",
+   0.1669,
+   0.8331,
+   116380
+  ],
+  [
+   "ct_state_ttl",
+   0.8289,
+   0.8289,
+   7
+  ],
+  [
+   "dmean",
+   0.2054,
+   0.7946,
+   1362
+  ],
+  [
+   "state",
+   0.7792,
+   0.7792,
+   11
+  ],
+  [
+   "dbytes",
+   0.2335,
+   0.7665,
+   8653
+  ],
+  [
+   "dpkts",
+   0.2354,
+   0.7646,
+   627
+  ],
+  [
+   "ct_dst_sport_ltm",
+   0.7407,
+   0.7407,
+   35
+  ],
+  [
+   "sloss",
+   0.2841,
+   0.7159,
+   490
+  ],
+  [
+   "dloss",
+   0.2893,
+   0.7107,
+   476
+  ],
+  [
+   "sbytes",
+   0.2978,
+   0.7022,
+   9382
+  ],
+  [
+   "spkts",
+   0.2994,
+   0.7006,
+   646
+  ],
+  [
+   "ct_src_dport_ltm",
+   0.6905,
+   0.6905,
+   52
+  ],
+  [
+   "swin",
+   0.3102,
+   0.6898,
+   22
+  ],
+  [
+   "rate",
+   0.6881,
+   0.6881,
+   115763
+  ],
+  [
+   "sload",
+   0.6838,
+   0.6838,
+   121356
+  ],
+  [
+   "stcpb",
+   0.3236,
+   0.6764,
+   114473
+  ],
+  [
+   "dwin",
+   0.3238,
+   0.6762,
+   19
+  ],
+  [
+   "dtcpb",
+   0.3245,
+   0.6755,
+   114187
+  ],
+  [
+   "dinpkt",
+   0.3295,
+   0.6705,
+   110270
+  ],
+  [
+   "sinpkt",
+   0.3377,
+   0.6623,
+   114318
+  ],
+  [
+   "dur",
+   0.346,
+   0.654,
+   109945
+  ],
+  [
+   "dttl",
+   0.348,
+   0.652,
+   9
+  ],
+  [
+   "djit",
+   0.3614,
+   0.6386,
+   114861
+  ],
+  [
+   "sjit",
+   0.3663,
+   0.6337,
+   117101
+  ],
+  [
+   "proto",
+   0.628,
+   0.628,
+   133
+  ],
+  [
+   "ct_dst_src_ltm",
+   0.6271,
+   0.6271,
+   58
+  ],
+  [
+   "service",
+   0.3759,
+   0.6241,
+   12
+  ],
+  [
+   "synack",
+   0.3815,
+   0.6185,
+   57366
+  ],
+  [
+   "tcprtt",
+   0.3829,
+   0.6171,
+   63878
+  ],
+  [
+   "ackdat",
+   0.3888,
+   0.6112,
+   53248
+  ],
+  [
+   "ct_src_ltm",
+   0.5726,
+   0.5726,
+   52
+  ],
+  [
+   "ct_srv_src",
+   0.5696,
+   0.5696,
+   57
+  ],
+  [
+   "ct_srv_dst",
+   0.5573,
+   0.5573,
+   57
+  ],
+  [
+   "ct_dst_ltm",
+   0.5422,
+   0.5422,
+   52
+  ],
+  [
+   "smean",
+   0.4616,
+   0.5384,
+   1377
+  ],
+  [
+   "response_body_len",
+   0.4801,
+   0.5199,
+   2819
+  ],
+  [
+   "is_sm_ips_ports",
+   0.4802,
+   0.5198,
+   2
+  ],
+  [
+   "is_ftp_login",
+   0.4988,
+   0.5012,
+   4
+  ],
+  [
+   "ct_ftp_cmd",
+   0.4988,
+   0.5012,
+   4
+  ],
+  [
+   "ct_flw_http_mthd",
+   0.4992,
+   0.5008,
+   11
+  ],
+  [
+   "trans_depth",
+   0.4994,
+   0.5006,
+   14
+  ]
+ ],
+ "7_edge_iiot": [
+  [
+   "tcp.seq",
+   0.337,
+   0.663,
+   18199
+  ],
+  [
+   "tcp.flags.ack",
+   0.3772,
+   0.6228,
+   2
+  ],
+  [
+   "tcp.checksum",
+   0.3811,
+   0.6189,
+   55513
+  ],
+  [
+   "tcp.flags",
+   0.383,
+   0.617,
+   9
+  ],
+  [
+   "tcp.ack_raw",
+   0.3843,
+   0.6157,
+   94716
+  ],
+  [
+   "mqtt.hdrflags",
+   0.3958,
+   0.6042,
+   5
+  ],
+  [
+   "mqtt.msgtype",
+   0.3958,
+   0.6042,
+   5
+  ],
+  [
+   "mqtt.len",
+   0.4221,
+   0.5779,
+   4
+  ],
+  [
+   "icmp.seq_le",
+   0.559,
+   0.559,
+   13824
+  ],
+  [
+   "icmp.checksum",
+   0.5553,
+   0.5553,
+   13187
+  ],
+  [
+   "udp.stream",
+   0.5539,
+   0.5539,
+   14492
+  ],
+  [
+   "tcp.connection.syn",
+   0.5475,
+   0.5475,
+   2
+  ],
+  [
+   "http.content_length",
+   0.5356,
+   0.5356,
+   33
+  ],
+  [
+   "tcp.connection.fin",
+   0.4713,
+   0.5287,
+   2
+  ],
+  [
+   "tcp.ack",
+   0.4719,
+   0.5281,
+   27929
+  ],
+  [
+   "http.response",
+   0.5272,
+   0.5272,
+   2
+  ],
+  [
+   "mqtt.conflag.cleansess",
+   0.4743,
+   0.5257,
+   2
+  ],
+  [
+   "mqtt.conflags",
+   0.4743,
+   0.5257,
+   2
+  ],
+  [
+   "mqtt.proto_len",
+   0.4743,
+   0.5257,
+   2
+  ],
+  [
+   "mqtt.ver",
+   0.4743,
+   0.5257,
+   2
+  ],
+  [
+   "mqtt.topic_len",
+   0.4744,
+   0.5256,
+   2
+  ],
+  [
+   "tcp.len",
+   0.482,
+   0.518,
+   786
+  ],
+  [
+   "tcp.connection.synack",
+   0.4856,
+   0.5144,
+   2
+  ],
+  [
+   "tcp.connection.rst",
+   0.4971,
+   0.5029,
+   2
+  ],
+  [
+   "dns.qry.name.len",
+   0.5009,
+   0.5009,
+   2
+  ],
+  [
+   "udp.time_delta",
+   0.5006,
+   0.5006,
+   39
+  ],
+  [
+   "dns.retransmission",
+   0.4994,
+   0.5006,
+   4
+  ],
+  [
+   "dns.qry.qu",
+   0.5003,
+   0.5003,
+   66
+  ],
+  [
+   "dns.retransmit_request",
+   0.5,
+   0.5,
+   2
+  ]
+ ]
+}

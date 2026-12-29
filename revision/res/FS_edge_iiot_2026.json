@@ -1,0 +1,69 @@
+{
+ "job": "FS",
+ "dataset": "edge_iiot",
+ "seed": 2026,
+ "out": {
+  "seed": 2026,
+  "groups": 44,
+  "test_rows": 26483,
+  "test_groups": 12,
+  "absent": [
+   "ddos_udp",
+   "ddos_icmp"
+  ],
+  "binary|majority": 0.4718294409764464,
+  "binary|lgb": {
+   "macro": 0.301,
+   "f1": 0.602,
+   "macro_present": 0.30100034312561036
+  },
+  "binary|rf": {
+   "macro": 0.3166,
+   "f1": 0.63321,
+   "macro_present": 0.31660301403798513
+  },
+  "multi|majority": 0.012852008552841089,
+  "multi|lgb": {
+   "macro": 0.0982,
+   "pc": {
+    "backdoor": 0.0,
+    "ddos_http": 0.528,
+    "ddos_icmp": 0.0,
+    "ddos_tcp": 0.0,
+    "ddos_udp": 0.0,
+    "fingerprinting": 0.0,
+    "mitm": 0.0,
+    "normal": 0.0412,
+    "password": 0.0,
+    "port_scanning": 0.0,
+    "ransomware": 0.0,
+    "sql_injection": 0.0275,
+    "uploading": 0.2663,
+    "vulnerability_scanner": 0.61,
+    "xss": 0.0
+   },
+   "macro_present": 0.11331118247351456
+  },
+  "multi|rf": {
+   "macro": 0.19848,
+   "pc": {
+    "backdoor": 0.0,
+    "ddos_http": 0.8907,
+    "ddos_icmp": 0.0,
+    "ddos_tcp": 0.0,
+    "ddos_udp": 0.0,
+    "fingerprinting": 0.0,
+    "mitm": 1.0,
+    "normal": 0.0,
+    "password": 0.0,
+    "port_scanning": 0.0,
+    "ransomware": 0.0,
+    "sql_injection": 0.0,
+    "uploading": 0.0,
+    "vulnerability_scanner": 0.564,
+    "xss": 0.5225
+   },
+   "macro_present": 0.2290131942854112
+  }
+ }
+}

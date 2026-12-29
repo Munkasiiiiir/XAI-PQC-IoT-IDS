@@ -1,0 +1,73 @@
+{
+ "session": 0,
+ "utc": "2026-12-28T04:28:15Z",
+ "cfg": "one pinned core, one thread",
+ "s": {
+  "unsw_nb15_multi": {
+   "et|infer_test": 0.010679959367376616,
+   "et|infer_single": 8.18710940075107,
+   "mlp|infer_single": 0.19744659948628396,
+   "mlp|infer_test": 0.0002629734935645389,
+   "n_alerts": 3,
+   "rf|all_shap": 3158.118766664605,
+   "rf|infer_test": 0.029593310371690343,
+   "rf|slice_shap": 2722.145059335162,
+   "rf|infer_single": 8.201472999644466
+  },
+  "unsw_nb15_binary": {
+   "n_alerts": 3,
+   "rf|all_shap": 1421.2349923327565,
+   "rf|slice_shap": 1409.4289976686316,
+   "rf|infer_test": 0.015211965246980394,
+   "rf|infer_single": 6.598370202118531,
+   "mlp|infer_single": 0.17980780103243887,
+   "mlp|infer_test": 0.00021622254774520183,
+   "et|infer_test": 0.006224675502287347,
+   "et|infer_single": 6.379945200751536
+  },
+  "ton_iot_multi": {
+   "mlp|infer_test": 0.0002444484783589597,
+   "mlp|infer_single": 0.20103899878449738,
+   "n_alerts": 20,
+   "rf|all_shap": 156.2694852495042,
+   "rf|slice_shap": 127.32098099950235,
+   "rf|infer_test": 0.01071907836969489,
+   "rf|infer_single": 8.223703200928867,
+   "et|infer_test": 0.007324643804721469,
+   "et|infer_single": 8.006030198885128
+  },
+  "edge_iiot_binary": {
+   "mlp|infer_test": 0.0002143066151436326,
+   "mlp|infer_single": 0.19318900012876838,
+   "n_alerts": 3,
+   "rf|infer_test": 0.007810728287087793,
+   "rf|all_shap": 152.89131433625394,
+   "rf|slice_shap": 148.4042076675299,
+   "rf|infer_single": 6.358185800490901,
+   "et|infer_test": 0.005664728558030145,
+   "et|infer_single": 6.3573817984433845
+  },
+  "ton_iot_binary": {
+   "mlp|infer_single": 0.17814099846873432,
+   "mlp|infer_test": 0.00017863483662949875,
+   "et|infer_test": 0.003802097853226967,
+   "et|infer_single": 6.346510400180705,
+   "n_alerts": 20,
+   "rf|slice_shap": 30.224559750058688,
+   "rf|infer_single": 6.413082999642938,
+   "rf|infer_test": 0.005919713342376306,
+   "rf|all_shap": 31.17679035058245
+  },
+  "edge_iiot_multi": {
+   "mlp|infer_single": 0.18203719810117036,
+   "mlp|infer_test": 0.0003297111743646792,
+   "n_alerts": 3,
+   "rf|infer_test": 0.0211842521310529,
+   "rf|slice_shap": 914.7830310006005,
+   "rf|infer_single": 8.218156397924758,
+   "rf|all_shap": 1255.5874763299169,
+   "et|infer_single": 7.905183400725946,
+   "et|infer_test": 0.011254735288366253
+  }
+ }
+}

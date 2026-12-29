@@ -1,0 +1,290 @@
+{
+ "edge_iiot_binary|lgb|load": {
+  "base_mb": 176.1328125,
+  "peak_mb": 176.1328125
+ },
+ "edge_iiot_binary|lgb|predict": {
+  "base_mb": 175.99609375,
+  "peak_mb": 176.24609375
+ },
+ "edge_iiot_binary|lgb|explain": {
+  "base_mb": 175.97265625,
+  "peak_mb": 176.22265625
+ },
+ "edge_iiot_binary|xgb|load": {
+  "base_mb": 180.92578125,
+  "peak_mb": 180.92578125
+ },
+ "edge_iiot_binary|xgb|predict": {
+  "base_mb": 180.84765625,
+  "peak_mb": 191.1875
+ },
+ "edge_iiot_binary|xgb|explain": {
+  "base_mb": 180.86328125,
+  "peak_mb": 181.7421875
+ },
+ "edge_iiot_binary|prf|load": {
+  "base_mb": 168.65625,
+  "peak_mb": 168.65625
+ },
+ "edge_iiot_binary|prf|predict": {
+  "base_mb": 168.5234375,
+  "peak_mb": 174.49609375
+ },
+ "edge_iiot_binary|prf|explain": {
+  "base_mb": 168.5546875,
+  "peak_mb": 285.94140625
+ },
+ "edge_iiot_multi|lgb|load": {
+  "base_mb": 327.5078125,
+  "peak_mb": 327.5078125
+ },
+ "edge_iiot_multi|lgb|predict": {
+  "base_mb": 327.51171875,
+  "peak_mb": 327.76171875
+ },
+ "edge_iiot_multi|lgb|explain": {
+  "base_mb": 327.15234375,
+  "peak_mb": 327.52734375
+ },
+ "edge_iiot_multi|xgb|load": {
+  "base_mb": 326.83984375,
+  "peak_mb": 326.83984375
+ },
+ "edge_iiot_multi|xgb|predict": {
+  "base_mb": 326.69140625,
+  "peak_mb": 327.69921875
+ },
+ "edge_iiot_multi|xgb|explain": {
+  "base_mb": 326.9921875,
+  "peak_mb": 327.87109375
+ },
+ "edge_iiot_multi|prf|load": {
+  "base_mb": 266.48828125,
+  "peak_mb": 266.48828125
+ },
+ "edge_iiot_multi|prf|predict": {
+  "base_mb": 266.5625,
+  "peak_mb": 278.265625
+ },
+ "edge_iiot_multi|prf|explain": {
+  "base_mb": 266.3984375,
+  "peak_mb": 389.7421875
+ },
+ "ton_iot_binary|lgb|load": {
+  "base_mb": 175.6953125,
+  "peak_mb": 175.6953125
+ },
+ "ton_iot_binary|lgb|predict": {
+  "base_mb": 175.8671875,
+  "peak_mb": 176.1171875
+ },
+ "ton_iot_binary|lgb|explain": {
+  "base_mb": 175.98046875,
+  "peak_mb": 176.23046875
+ },
+ "ton_iot_binary|xgb|load": {
+  "base_mb": 181.84375,
+  "peak_mb": 181.84375
+ },
+ "ton_iot_binary|xgb|predict": {
+  "base_mb": 181.96484375,
+  "peak_mb": 191.3046875
+ },
+ "ton_iot_binary|xgb|explain": {
+  "base_mb": 181.859375,
+  "peak_mb": 182.61328125
+ },
+ "ton_iot_binary|prf|load": {
+  "base_mb": 169.890625,
+  "peak_mb": 169.890625
+ },
+ "ton_iot_binary|prf|predict": {
+  "base_mb": 169.828125,
+  "peak_mb": 175.48046875
+ },
+ "ton_iot_binary|prf|explain": {
+  "base_mb": 169.8359375,
+  "peak_mb": 287.48046875
+ },
+ "ton_iot_multi|lgb|load": {
+  "base_mb": 283.5234375,
+  "peak_mb": 283.5234375
+ },
+ "ton_iot_multi|lgb|predict": {
+  "base_mb": 283.40625,
+  "peak_mb": 283.65625
+ },
+ "ton_iot_multi|lgb|explain": {
+  "base_mb": 283.51171875,
+  "peak_mb": 283.76171875
+ },
+ "ton_iot_multi|xgb|load": {
+  "base_mb": 286.5625,
+  "peak_mb": 286.5625
+ },
+ "ton_iot_multi|xgb|predict": {
+  "base_mb": 286.6484375,
+  "peak_mb": 287.62890625
+ },
+ "ton_iot_multi|xgb|explain": {
+  "base_mb": 286.6875,
+  "peak_mb": 287.546875
+ },
+ "ton_iot_multi|prf|load": {
+  "base_mb": 244.55078125,
+  "peak_mb": 244.55078125
+ },
+ "ton_iot_multi|prf|predict": {
+  "base_mb": 244.44140625,
+  "peak_mb": 254.55078125
+ },
+ "ton_iot_multi|prf|explain": {
+  "base_mb": 244.453125,
+  "peak_mb": 368.73046875
+ },
+ "unsw_nb15_binary|lgb|load": {
+  "base_mb": 184.90234375,
+  "peak_mb": 184.90234375
+ },
+ "unsw_nb15_binary|lgb|predict": {
+  "base_mb": 185.07421875,
+  "peak_mb": 185.44921875
+ },
+ "unsw_nb15_binary|lgb|explain": {
+  "base_mb": 184.9453125,
+  "peak_mb": 185.1953125
+ },
+ "unsw_nb15_binary|xgb|load": {
+  "base_mb": 191.08203125,
+  "peak_mb": 191.08203125
+ },
+ "unsw_nb15_binary|xgb|predict": {
+  "base_mb": 190.9375,
+  "peak_mb": 208.65234375
+ },
+ "unsw_nb15_binary|xgb|explain": {
+  "base_mb": 190.94140625,
+  "peak_mb": 191.6953125
+ },
+ "unsw_nb15_binary|prf|load": {
+  "base_mb": 179.60546875,
+  "peak_mb": 179.60546875
+ },
+ "unsw_nb15_binary|prf|predict": {
+  "base_mb": 179.62109375,
+  "peak_mb": 189.90234375
+ },
+ "unsw_nb15_binary|prf|explain": {
+  "base_mb": 179.82421875,
+  "peak_mb": 298.24609375
+ },
+ "unsw_nb15_multi|lgb|load": {
+  "base_mb": 302.2734375,
+  "peak_mb": 302.2734375
+ },
+ "unsw_nb15_multi|lgb|predict": {
+  "base_mb": 302.01953125,
+  "peak_mb": 302.26953125
+ },
+ "unsw_nb15_multi|lgb|explain": {
+  "base_mb": 301.94921875,
+  "peak_mb": 302.32421875
+ },
+ "unsw_nb15_multi|xgb|load": {
+  "base_mb": 312.4453125,
+  "peak_mb": 312.4453125
+ },
+ "unsw_nb15_multi|xgb|predict": {
+  "base_mb": 312.359375,
+  "peak_mb": 329.69921875
+ },
+ "unsw_nb15_multi|xgb|explain": {
+  "base_mb": 312.265625,
+  "peak_mb": 313.14453125
+ },
+ "unsw_nb15_multi|prf|load": {
+  "base_mb": 262.734375,
+  "peak_mb": 262.734375
+ },
+ "unsw_nb15_multi|prf|predict": {
+  "base_mb": 262.46875,
+  "peak_mb": 278.84765625
+ },
+ "unsw_nb15_multi|prf|explain": {
+  "base_mb": 262.5234375,
+  "peak_mb": 388.14453125
+ },
+ "ton_iot_binary|rf|load": {
+  "base_mb": 191.61328125,
+  "peak_mb": 191.61328125
+ },
+ "ton_iot_binary|rf|predict": {
+  "base_mb": 191.21484375,
+  "peak_mb": 196.87109375
+ },
+ "ton_iot_binary|rf|explain": {
+  "base_mb": 191.51953125,
+  "peak_mb": 314.55859375
+ },
+ "ton_iot_multi|rf|load": {
+  "base_mb": 443.68359375,
+  "peak_mb": 443.68359375
+ },
+ "ton_iot_multi|rf|predict": {
+  "base_mb": 443.4296875,
+  "peak_mb": 453.1953125
+ },
+ "ton_iot_multi|rf|explain": {
+  "base_mb": 443.52734375,
+  "peak_mb": 675.96875
+ },
+ "unsw_nb15_binary|rf|load": {
+  "base_mb": 714.703125,
+  "peak_mb": 714.703125
+ },
+ "unsw_nb15_binary|rf|predict": {
+  "base_mb": 714.57421875,
+  "peak_mb": 722.8515625
+ },
+ "unsw_nb15_binary|rf|explain": {
+  "base_mb": 715.2421875,
+  "peak_mb": 1002.5390625
+ },
+ "unsw_nb15_multi|rf|load": {
+  "base_mb": 2324.98828125,
+  "peak_mb": 2324.98828125
+ },
+ "unsw_nb15_multi|rf|predict": {
+  "base_mb": 2325.07421875,
+  "peak_mb": 2333.33203125
+ },
+ "unsw_nb15_multi|rf|explain": {
+  "base_mb": 2324.94921875,
+  "peak_mb": 3349.8515625
+ },
+ "edge_iiot_binary|rf|load": {
+  "base_mb": 357.53515625,
+  "peak_mb": 357.53515625
+ },
+ "edge_iiot_binary|rf|predict": {
+  "base_mb": 357.96484375,
+  "peak_mb": 362.734375
+ },
+ "edge_iiot_binary|rf|explain": {
+  "base_mb": 357.8828125,
+  "peak_mb": 527.1953125
+ },
+ "edge_iiot_multi|rf|load": {
+  "base_mb": 2215.70703125,
+  "peak_mb": 2215.70703125
+ },
+ "edge_iiot_multi|rf|predict": {
+  "base_mb": 2215.51953125,
+  "peak_mb": 2220.28125
+ },
+ "edge_iiot_multi|rf|explain": {
+  "base_mb": 2215.71484375,
+  "peak_mb": 3302.87890625
+ }
+}

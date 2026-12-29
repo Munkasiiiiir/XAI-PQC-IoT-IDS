@@ -1,0 +1,308 @@
+{
+ "code": "a6f1a11c53257a98364718b3bc811dca904d7065",
+ "splits": {
+  "ton_iot|42": {
+   "groups_now": 6077,
+   "groups_then": 6077,
+   "same_partition": true,
+   "test_now": 36800,
+   "test_then": 36803,
+   "shared": 18378,
+   "identical": false
+  },
+  "ton_iot|123": {
+   "groups_now": 6077,
+   "groups_then": 6077,
+   "same_partition": true,
+   "test_now": 36802,
+   "test_then": 36803,
+   "shared": 19528,
+   "identical": false
+  },
+  "ton_iot|2024": {
+   "groups_now": 6077,
+   "groups_then": 6077,
+   "same_partition": true,
+   "test_now": 36803,
+   "test_then": 36803,
+   "shared": 19369,
+   "identical": false
+  },
+  "ton_iot|7": {
+   "groups_now": 6077,
+   "groups_then": 6077,
+   "same_partition": true,
+   "test_now": 36800,
+   "test_then": 36803,
+   "shared": 18552,
+   "identical": false
+  },
+  "ton_iot|13": {
+   "groups_now": 6077,
+   "groups_then": 6077,
+   "same_partition": true,
+   "test_now": 36804,
+   "test_then": 36802,
+   "shared": 18640,
+   "identical": false
+  },
+  "ton_iot|19": {
+   "groups_now": 6077,
+   "groups_then": 6077,
+   "same_partition": true,
+   "test_now": 36802,
+   "test_then": 36802,
+   "shared": 19011,
+   "identical": false
+  },
+  "ton_iot|2025": {
+   "groups_now": 6077,
+   "groups_then": 6077,
+   "same_partition": true,
+   "test_now": 36800,
+   "test_then": 36803,
+   "shared": 18959,
+   "identical": false
+  },
+  "ton_iot|2026": {
+   "groups_now": 6077,
+   "groups_then": 6077,
+   "same_partition": true,
+   "test_now": 36800,
+   "test_then": 36802,
+   "shared": 19234,
+   "identical": false
+  },
+  "unsw_nb15|42": {
+   "groups_now": 140171,
+   "groups_then": 140171,
+   "same_partition": true,
+   "test_now": 51535,
+   "test_then": 51534,
+   "shared": 7950,
+   "identical": false
+  },
+  "unsw_nb15|123": {
+   "groups_now": 140171,
+   "groups_then": 140171,
+   "same_partition": true,
+   "test_now": 51533,
+   "test_then": 51534,
+   "shared": 19443,
+   "identical": false
+  },
+  "unsw_nb15|2024": {
+   "groups_now": 140171,
+   "groups_then": 140171,
+   "same_partition": true,
+   "test_now": 51535,
+   "test_then": 51534,
+   "shared": 8429,
+   "identical": false
+  },
+  "unsw_nb15|7": {
+   "groups_now": 140171,
+   "groups_then": 140171,
+   "same_partition": true,
+   "test_now": 51535,
+   "test_then": 51534,
+   "shared": 7906,
+   "identical": false
+  },
+  "unsw_nb15|13": {
+   "groups_now": 140171,
+   "groups_then": 140171,
+   "same_partition": true,
+   "test_now": 51534,
+   "test_then": 51534,
+   "shared": 19286,
+   "identical": false
+  },
+  "unsw_nb15|19": {
+   "groups_now": 140171,
+   "groups_then": 140171,
+   "same_partition": true,
+   "test_now": 51534,
+   "test_then": 51534,
+   "shared": 9416,
+   "identical": false
+  },
+  "unsw_nb15|2025": {
+   "groups_now": 140171,
+   "groups_then": 140171,
+   "same_partition": true,
+   "test_now": 51535,
+   "test_then": 51534,
+   "shared": 18773,
+   "identical": false
+  },
+  "unsw_nb15|2026": {
+   "groups_now": 140171,
+   "groups_then": 140171,
+   "same_partition": true,
+   "test_now": 51535,
+   "test_then": 51534,
+   "shared": 8157,
+   "identical": false
+  },
+  "edge_iiot|42": {
+   "groups_now": 17824,
+   "groups_then": 17824,
+   "same_partition": true,
+   "test_now": 29568,
+   "test_then": 29589,
+   "shared": 15636,
+   "identical": false
+  },
+  "edge_iiot|123": {
+   "groups_now": 17824,
+   "groups_then": 17824,
+   "same_partition": true,
+   "test_now": 29592,
+   "test_then": 29590,
+   "shared": 18399,
+   "identical": false
+  },
+  "edge_iiot|2024": {
+   "groups_now": 17824,
+   "groups_then": 17824,
+   "same_partition": true,
+   "test_now": 29592,
+   "test_then": 29591,
+   "shared": 18634,
+   "identical": false
+  },
+  "edge_iiot|7": {
+   "groups_now": 17824,
+   "groups_then": 17824,
+   "same_partition": true,
+   "test_now": 29591,
+   "test_then": 29590,
+   "shared": 19347,
+   "identical": false
+  },
+  "edge_iiot|13": {
+   "groups_now": 17824,
+   "groups_then": 17824,
+   "same_partition": true,
+   "test_now": 29561,
+   "test_then": 29590,
+   "shared": 17966,
+   "identical": false
+  },
+  "edge_iiot|19": {
+   "groups_now": 17824,
+   "groups_then": 17824,
+   "same_partition": true,
+   "test_now": 29591,
+   "test_then": 29590,
+   "shared": 16515,
+   "identical": false
+  },
+  "edge_iiot|2025": {
+   "groups_now": 17824,
+   "groups_then": 17824,
+   "same_partition": true,
+   "test_now": 29569,
+   "test_then": 29591,
+   "shared": 18267,
+   "identical": false
+  },
+  "edge_iiot|2026": {
+   "groups_now": 17824,
+   "groups_then": 17824,
+   "same_partition": true,
+   "test_now": 29592,
+   "test_then": 29591,
+   "shared": 18633,
+   "identical": false
+  }
+ },
+ "fits": {
+  "ton_iot|multiclass|lgb|42": {
+   "refit": 0.9443,
+   "stored": 0.9443
+  },
+  "ton_iot|multiclass|lgb|123": {
+   "refit": 0.9576,
+   "stored": 0.9576
+  },
+  "ton_iot|multiclass|lgb|7": {
+   "refit": 0.9436,
+   "stored": 0.9436
+  },
+  "unsw_nb15|multiclass|lgb|42": {
+   "refit": 0.6291,
+   "stored": 0.6291
+  },
+  "unsw_nb15|multiclass|lgb|123": {
+   "refit": 0.6322,
+   "stored": 0.6322
+  },
+  "unsw_nb15|multiclass|lgb|7": {
+   "refit": 0.6111,
+   "stored": 0.6111
+  },
+  "edge_iiot|multiclass|lgb|42": {
+   "refit": 0.8204,
+   "stored": 0.8204
+  },
+  "edge_iiot|multiclass|lgb|123": {
+   "refit": 0.8177,
+   "stored": 0.8177
+  },
+  "edge_iiot|multiclass|lgb|7": {
+   "refit": 0.8191,
+   "stored": 0.8191
+  },
+  "ton_iot|binary|lgb|42": {
+   "refit": 0.9979,
+   "stored": 0.9979
+  },
+  "ton_iot|binary|lgb|123": {
+   "refit": 0.9897,
+   "stored": 0.9897
+  },
+  "ton_iot|binary|lgb|7": {
+   "refit": 0.9978,
+   "stored": 0.9978
+  },
+  "unsw_nb15|binary|lgb|42": {
+   "refit": 0.9394,
+   "stored": 0.9394
+  },
+  "unsw_nb15|binary|lgb|123": {
+   "refit": 0.9421,
+   "stored": 0.9421
+  },
+  "unsw_nb15|binary|lgb|7": {
+   "refit": 0.9419,
+   "stored": 0.9419
+  },
+  "edge_iiot|binary|lgb|42": {
+   "refit": 0.9056,
+   "stored": 0.9056
+  },
+  "edge_iiot|binary|lgb|123": {
+   "refit": 0.8973,
+   "stored": 0.8973
+  },
+  "edge_iiot|binary|lgb|7": {
+   "refit": 0.9148,
+   "stored": 0.9148
+  },
+  "ton_iot|multiclass|rf|42": {
+   "refit": 0.9323,
+   "stored": 0.9313
+  },
+  "unsw_nb15|multiclass|rf|42": {
+   "refit": 0.616,
+   "stored": 0.6177
+  },
+  "edge_iiot|multiclass|rf|42": {
+   "refit": 0.8095,
+   "stored": 0.8094
+  }
+ },
+ "n_fits": 21
+}
