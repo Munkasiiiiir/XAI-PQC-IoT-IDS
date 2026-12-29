@@ -1,0 +1,13 @@
+dataset,task,splits,n,lightgbm,random_forest,xgboost,difference,ci_low,ci_high,p,p_holm,split_files,prediction_files,result_files,script
+ToN-IoT,binary,Reported,8,0.997 ± 0.001,0.997 ± 0.001,0.996 ± 0.001,-0.000409,-0.001980,0.001162,0.557595,1.000000,pred/idx_ton_iot_*.npy,pred/A_ton_iot_*_binary_*.npy,res/A_ton_iot_*.json,"jobs.py, A_"
+ToN-IoT,binary,Random,20,0.970 ± 0.029,0.975 ± 0.026,–,-0.005579,-0.021822,0.010665,0.481017,1.000000,pred/idxr_ton_iot_*.npy,pred/D_ton_iot_*_binary_*.npy,res/D_ton_iot_*.json,"jobs.py, D_"
+ToN-IoT,multi-class,Reported,8,0.949 ± 0.007,0.935 ± 0.006,0.947 ± 0.006,0.014012,0.007314,0.020709,0.001662,0.013292,pred/idx_ton_iot_*.npy,pred/A_ton_iot_*_multi_*.npy,res/A_ton_iot_*.json,"jobs.py, A_"
+ToN-IoT,multi-class,Random,20,0.911 ± 0.033,0.901 ± 0.031,–,0.010584,-0.005495,0.026663,0.184307,0.737227,pred/idxr_ton_iot_*.npy,pred/D_ton_iot_*_multi_*.npy,res/D_ton_iot_*.json,"jobs.py, D_"
+UNSW-NB15,binary,Reported,8,0.941 ± 0.001,0.941 ± 0.001,0.937 ± 0.001,-0.000159,-0.001804,0.001486,0.825576,1.000000,pred/idx_unsw_nb15_*.npy,pred/A_unsw_nb15_*_binary_*.npy,res/A_unsw_nb15_*.json,"jobs.py, A_"
+UNSW-NB15,binary,Random,20,0.942 ± 0.002,0.941 ± 0.003,–,0.000204,-0.000831,0.001240,0.684126,1.000000,pred/idxr_unsw_nb15_*.npy,pred/D_unsw_nb15_*_binary_*.npy,res/D_unsw_nb15_*.json,"jobs.py, D_"
+UNSW-NB15,multi-class,Reported,8,0.623 ± 0.007,0.609 ± 0.010,0.606 ± 0.008,0.014543,0.004136,0.024951,0.013045,0.078268,pred/idx_unsw_nb15_*.npy,pred/A_unsw_nb15_*_multi_*.npy,res/A_unsw_nb15_*.json,"jobs.py, A_"
+UNSW-NB15,multi-class,Random,20,0.622 ± 0.006,0.609 ± 0.008,–,0.012887,0.005582,0.020191,0.001546,0.009278,pred/idxr_unsw_nb15_*.npy,pred/D_unsw_nb15_*_multi_*.npy,res/D_unsw_nb15_*.json,"jobs.py, D_"
+Edge-IIoTset,binary,Reported,8,0.902 ± 0.011,0.915 ± 0.012,0.909 ± 0.006,-0.012552,-0.036511,0.011408,0.255356,1.000000,pred/idx_edge_iiot_*.npy,pred/A_edge_iiot_*_binary_*.npy,res/A_edge_iiot_*.json,"jobs.py, A_"
+Edge-IIoTset,binary,Random,20,0.910 ± 0.016,0.933 ± 0.014,–,-0.022558,-0.044462,-0.000653,0.044165,0.220827,pred/idxr_edge_iiot_*.npy,pred/D_edge_iiot_*_binary_*.npy,res/D_edge_iiot_*.json,"jobs.py, D_"
+Edge-IIoTset,multi-class,Reported,8,0.817 ± 0.004,0.810 ± 0.004,0.823 ± 0.001,0.006473,0.004214,0.008732,0.000259,0.002328,pred/idx_edge_iiot_*.npy,pred/A_edge_iiot_*_multi_*.npy,res/A_edge_iiot_*.json,"jobs.py, A_"
+Edge-IIoTset,multi-class,Random,20,0.817 ± 0.015,0.813 ± 0.016,–,0.003769,-0.004980,0.012517,0.378535,1.000000,pred/idxr_edge_iiot_*.npy,pred/D_edge_iiot_*_multi_*.npy,res/D_edge_iiot_*.json,"jobs.py, D_"

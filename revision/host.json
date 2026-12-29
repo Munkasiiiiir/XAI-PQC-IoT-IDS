@@ -1,0 +1,12 @@
+{
+ "captured": "2026-12-30, on the measurement host",
+ "model": "Intel(R) Xeon(R) Processor",
+ "family": "6",
+ "model_no": "167",
+ "stepping": "1",
+ "cores": "2",
+ "threads_per_core": "1",
+ "arch": "x86_64",
+ "mhz": 2700.0,
+ "mem_gib": 7.84
+}
