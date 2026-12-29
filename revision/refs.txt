@@ -1,0 +1,112 @@
+
+[1] A. Alsaedi, N. Moustafa, Z. Tari, A. Mahmood, A. Anwar, TON_IoT telemetry dataset: A new generation
+dataset of IoT and IIoT for data-driven intrusion detection systems, IEEE Access 8 (2020) 165130–165150.
+DOI: 10.1109/ACCESS.2020.3022862.
+[2] N. Moustafa, J. Slay, UNSW-NB15: A comprehensive data set for network intrusion detection systems
+(UNSW-NB15 network data set), 2015 Military Communications and Information Systems Conference
+(MilCIS) (2015) 1–6. DOI: 10.1109/MILCIS.2015.7348942.
+[3] M. A. Ferrag, O. Friha, D. Hamouda, L. Maglaras, H. Janicke, Edge-IIoTset: A new comprehensive realistic
+cyber security dataset of IoT and IIoT applications for centralized and federated learning, IEEE Access 10
+(2022) 40281–40306. DOI: 10.1109/ACCESS.2022.3165809.
+[4] G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, T.-Y. Liu, LightGBM: A highly efficient
+gradient boosting decision tree, Advances in Neural Information Processing Systems 30 (2017) 3146–3154.
+[5] S. M. Lundberg, S.-I. Lee, A unified approach to interpreting model predictions, Advances in Neural
+Information Processing Systems 30 (2017) 4765–4774.
+[6] National Institute of Standards and Technology, Module-lattice-based key-encapsulation mechanism
+standard, FIPS 203, 2024. DOI: 10.6028/NIST.FIPS.203.
+[7] National Institute of Standards and Technology, Module-lattice-based digital signature standard, FIPS 204,
+2024. DOI: 10.6028/NIST.FIPS.204.
+[8] A. Sharma, S. Rani, Post-Quantum Cryptography (PQC) for IoT-Consumer Electronics Devices Integrated
+With Deep Learning, IEEE Transactions on Consumer Electronics 71(2) (2025) 4925–4933. DOI:
+10.1109/TCE.2025.3569904.
+[9] S. Li, Y. He, Y. Xu, S. Xie, Y. Wang, Hybrid post-quantum explainable AI intrusion detection with SDN for
+heterogeneous IoT networks, Scientific Reports (2026). DOI: 10.1038/s41598-026-76310-5.
+[11] H. Randika, P. Sukarno, A. A. Wardana, Attack Detection on Edge IIoT Using Ensemble Learning and XAI
+Model Transparency, 2025 International Conference on Advancement in Data Science, E-learning and
+Information System (ICADEIS) (2025) 1–6. DOI: 10.1109/ICADEIS65852.2025.10933136.
+[12] L. Breiman, Random forests, Machine Learning 45 (2001) 5–32. DOI: 10.1023/A:1010933404324.
+[13] S. M. Lundberg, G. Erion, H. Chen, A. DeGrave, J. M. Prutkin, B. Nair, R. Katz, J. Himmelfarb, N. Bansal,
+S.-I. Lee, From local explanations to global understanding with explainable AI for trees, Nature Machine
+Intelligence 2(1) (2020) 56–67. DOI: 10.1038/s42256-019-0138-9.
+[14] F. Ebrahimi, R. Javidan, R. Akbari, Y. Hosseini, Intrusion detection in the internet of things using
+convolutional neural networks: an explainable AI approach, Cybersecurity 8 (2025) 66. DOI:
+10.1186/s42400-025-00369-2.
+[15] Z. Abou El Houda, B. Brik, L. Khoukhi, “Why Should I Trust Your IDS?”: An explainable deep learning
+framework for intrusion detection systems in Internet of Things networks, IEEE Open Journal of the
+Communications Society 3 (2022) 1164–1176. DOI: 10.1109/OJCOMS.2022.3188750.
+[16] M. Al Rawajbeh, A. J. M. Soosai, L. K. Ramasamy, F. Khan, Trustworthy Adaptive AI for Real-Time
+Intrusion Detection in Industrial IoT Security, IoT 6(3) (2025) 53. DOI: 10.3390/iot6030053.
+[17] J. Adebayo, J. Gilmer, M. Muelly, I. Goodfellow, M. Hardt, B. Kim, Sanity Checks for Saliency Maps,
+Advances in Neural Information Processing Systems 31 (2018); arXiv:1810.03292.
+[18] I. E. Kumar, S. Venkatasubramanian, C. Scheidegger, S. Friedler, Problems with Shapley-value-based
+explanations as feature importance measures, Proceedings of Machine Learning Research 119 (2020) 5491–
+5500; arXiv:2002.11097.
+[19] M. M. Saeed, F. Alqahtani, AI and post-quantum cryptography powered cybersecurity approaches for IoT
+systems: a literature review, PeerJ Computer Science 12 (2026) e3502. DOI: 10.7717/peerj-cs.3502.
+[20] D. Arp, E. Quiring, F. Pendlebury, A. Warnecke, F. Pierazzi, C. Wressnegger, L. Cavallaro, K. Rieck, Dos
+and don'ts of machine learning in computer security, Proceedings of the 31st USENIX Security Symposium
+(2022) 3971–3988.
+[21] G. Engelen, V. Rimmer, W. Joosen, Troubleshooting an intrusion detection dataset: the CICIDS2017 case
+study, 2021 IEEE Security and Privacy Workshops (SPW) (2021) 7–12. DOI:
+10.1109/SPW53761.2021.00009.
+[22] L. Grinsztajn, E. Oyallon, G. Varoquaux, Why do tree-based models still outperform deep learning on
+typical tabular data?, Proceedings of the 36th Conference on Neural Information Processing Systems
+Datasets and Benchmarks Track (2022); arXiv:2207.08815.
+[23] T. M. Booij, I. Chiscop, E. Meeuwissen, N. Moustafa, F. T. H. den Hartog, ToN_IoT: The role of
+heterogeneity and the need for standardization of features and attack types in IoT network intrusion data sets,
+IEEE Internet of Things Journal 9(1) (2022) 485–496. DOI: 10.1109/JIOT.2021.3085194.
+[24] N. Moustafa, A new distributed architecture for evaluating AI-based security systems at the edge: Network
+TON_IoT datasets, Sustainable Cities and Society 72 (2021) 102994. DOI: 10.1016/j.scs.2021.102994.
+[25] N. Moustafa, J. Slay, The evaluation of Network Anomaly Detection Systems: Statistical analysis of the
+UNSW-NB15 data set and the comparison with the KDD99 data set, Information Security Journal: A Global
+Perspective 25(1–3) (2016) 18–31. DOI: 10.1080/19393555.2015.1125974.
+[26] P. Geurts, D. Ernst, L. Wehenkel, Extremely randomized trees, Machine Learning 63 (2006) 3–42. DOI:
+10.1007/s10994-006-6226-1.
+[27] C. Nadeau, Y. Bengio, Inference for the generalization error, Machine Learning 52 (2003) 239–281. DOI:
+10.1023/A:1024068626366.
+[28] M. Dworkin, Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and
+GMAC, NIST Special Publication 800-38D (2007). DOI: 10.6028/NIST.SP.800-38D.
+[29] H. Krawczyk, P. Eronen, HMAC-based Extract-and-Expand Key Derivation Function (HKDF), RFC 5869
+(2010). DOI: 10.17487/RFC5869.
+[30] T. Chen, C. Guestrin, XGBoost: A scalable tree boosting system, Proceedings of the 22nd ACM SIGKDD
+International Conference on Knowledge Discovery and Data Mining (2016) 785–794. DOI:
+10.1145/2939672.2939785.
+[31] A. Reed, L. S. Dooley, S. Kouadri Mostéfaoui, SA-IDS: A single attribute intrusion detection system for Slow DoS attacks in IoT networks, Internet of Things 30 (2025) 101512. DOI: 10.1016/j.iot.2025.101512.
+[32] M. Rodríguez, L. Mehavilla, Á. Alesanco, J. García, A rule-based label harmonization framework for cross-dataset IoT intrusion detection, Internet of Things 39 (2026) 102030. DOI: 10.1016/j.iot.2026.102030.
+[33] J. García, J. Entrena, Á. Alesanco, Empirical evaluation of feature selection methods for machine learning based intrusion detection in IoT scenarios, Internet of Things 28 (2024) 101367. DOI: 10.1016/j.iot.2024.101367.
+[34] A. Lara, A. Estepa, R. Estepa, J. E. Díaz-Verdejo, V. Mayor, Anomaly-based Intrusion Detection System for smart lighting, Internet of Things 28 (2024) 101427. DOI: 10.1016/j.iot.2024.101427.
+[35] N. Tekin, A. Acar, A. Arış, A. S. Uluagac, V. Ç. Güngör, Energy consumption of on-device machine learning models for IoT intrusion detection, Internet of Things 21 (2023) 100670. DOI: 10.1016/j.iot.2022.100670.
+[36] M. Al-Fawa'reh, M. G. Kaosar, Enhancing healthcare security: Manifold-aware machine learning for robust adversarial attack detection in IoMT networks, Internet of Things 37 (2026) 101905. DOI: 10.1016/j.iot.2026.101905.
+[37] Y. Hanna, J. Bozhko, S. Tonyalı, R. Harrilal-Parchment, M. Cebe, K. Akkaya, A comprehensive and realistic performance evaluation of post-quantum security for consumer IoT devices, Internet of Things 33 (2025) 101650. DOI: 10.1016/j.iot.2025.101650.
+[38] A. Holgado-Moreno, J. Portilla, D. López-Fernández, L. Redondo, Energy Consumption Benchmarking of Post-Quantum Cryptography on Resource-Constrained IoT Nodes, IEEE Internet of Things Journal 13(9) (2026) 19562–19573. DOI: 10.1109/JIOT.2026.3663839.
+[39] E. Sakk, G. Xu, J. Mao, S. Wang, Evaluating Post-Quantum Cryptography in IoT Networks: Communication, Fragmentation, and Reliability, Future Internet 18(6) (2026) 316. DOI: 10.3390/fi18060316.
+[40] D. Poudel, Beyond Idealized Fragmentation: Duty-Cycle-Limited Completion Time of Post-Quantum Handshakes over LoRaWAN, IEEE Networking Letters (2026). DOI: 10.1109/LNET.2026.3745920.
+[41] H. A. Sakr, B. Senapati, M. S. Janat, I. Elewah, A. A. Ibrahim, Intrusion Detection Meets Post-Quantum Cryptography: A Deployment-Aware Framework for IoT and Vehicular Edge Security, Computers 15(11) (2026) 858. DOI: 10.3390/computers15110858.
+[42] M. A. Rassam, M. S. Al-Asaly, A Four-Axis Framework for Validating Explanations in IoT Intrusion Detection: Fidelity, Stability, Cross-Dataset Consistency, and Cost, Sensors 26(24) (2026) 7919. DOI: 10.3390/s26247919.
+[43] Y. Alduwayl, A. Alessa, A. Aljughaiman, A latency-aware lightweight machine learning framework for intrusion detection in IoT network traffic: leakage-aware evaluation and ESP32 enforcement validation, Scientific Reports (2026). DOI: 10.1038/s41598-026-84391-5.
+[44] K. Kostas, M. Just, M. A. Lones, Individual Packet Features are a Risk to Model Generalization in ML-Based Intrusion Detection, IEEE Networking Letters 7(1) (2025) 66–70. DOI: 10.1109/LNET.2025.3525901.
+[45] R. Flood, G. Engelen, D. Aspinall, L. Desmet, Bad Design Smells in Benchmark NIDS Datasets, 2024 IEEE 9th European Symposium on Security and Privacy (EuroS&P) (2024) 658–675. DOI: 10.1109/EuroSP60621.2024.00042.
+[46] A. Warnecke, D. Arp, C. Wressnegger, K. Rieck, Evaluating Explanation Methods for Deep Learning in Security, 2020 IEEE European Symposium on Security and Privacy (EuroS&P) (2020) 158–174. DOI: 10.1109/EuroSP48549.2020.00018.
+[47] R. Sommer, V. Paxson, Outside the Closed World: On Using Machine Learning for Network Intrusion Detection, 2010 IEEE Symposium on Security and Privacy (2010) 305–316. DOI: 10.1109/SP.2010.25.
+[48] S. Kapoor, A. Narayanan, Leakage and the reproducibility crisis in machine-learning-based science, Patterns 4(9) (2023) 100804. DOI: 10.1016/j.patter.2023.100804.
+[49] L. D'hooge, M. Verkerken, B. Volckaert, T. Wauters, F. De Turck, Establishing the Contaminating Effect of Metadata Feature Inclusion in Machine-Learned Network Intrusion Detection Models, in: Detection of Intrusions and Malware, and Vulnerability Assessment (DIMVA 2022), Lecture Notes in Computer Science, Springer (2022) 23–41. DOI: 10.1007/978-3-031-09484-2_2.
+[50] L. Liu, G. Engelen, T. M. Lynar, D. Essam, W. Joosen, Error Prevalence in NIDS datasets: A Case Study on CIC-IDS-2017 and CSE-CIC-IDS-2018, 2022 IEEE Conference on Communications and Network Security (CNS) (2022) 254–262. DOI: 10.1109/CNS56114.2022.9947235.
+[51] G. Tasopoulos, J. Li, A. P. Fournaris, R. K. Zhao, A. Sakzad, R. Steinfeld, Performance Evaluation of Post-Quantum TLS 1.3 on Resource-Constrained Embedded Systems, in: Information Security Practice and Experience (ISPEC 2022), Lecture Notes in Computer Science, Springer (2022) 432–451. DOI: 10.1007/978-3-031-21280-2_24.
+[52] G. Tasopoulos, C. Dimopoulos, A. P. Fournaris, R. K. Zhao, A. Sakzad, R. Steinfeld, Energy Consumption Evaluation of Post-Quantum TLS 1.3 for Resource-Constrained Embedded Devices, Proceedings of the 20th ACM International Conference on Computing Frontiers (2023) 366–374. DOI: 10.1145/3587135.3592821.
+[53] A. Abdulrahman, V. Hwang, M. J. Kannwischer, A. Sprenkels, Faster Kyber and Dilithium on the Cortex-M4, in: Applied Cryptography and Network Security (ACNS 2022), Lecture Notes in Computer Science, Springer (2022) 853–871. DOI: 10.1007/978-3-031-09234-3_42.
+[54] M. J. Kannwischer, J. Rijneveld, P. Schwabe, K. Stoffelen, pqm4: Testing and Benchmarking NIST PQC on ARM Cortex-M4, Cryptology ePrint Archive, Report 2019/844 (2019). Benchmarks: https://github.com/mupq/pqm4/blob/master/benchmarks.md (copy retrieved 13 December 2026).
+[55] A. A. Yavuz, P. Ning, M. K. Reiter, BAF and FI-BAF: Efficient and Publicly Verifiable Cryptographic Schemes for Secure Logging in Resource-Constrained Systems, ACM Transactions on Information and System Security 15(2) (2012) 1–28. DOI: 10.1145/2240276.2240280.
+[56] R. C. Merkle, A Digital Signature Based on a Conventional Encryption Function, in: Advances in Cryptology – CRYPTO '87, Lecture Notes in Computer Science, Springer (1988) 369–378. DOI: 10.1007/3-540-48184-2_32.
+[57] S. Alkamali, H. Alatawi, R. A. Alfahhad, M. A. Saeed, S. Saeed, M. Al Shammari, N. Alenezi, O. Saif, D. S. Al-Shammari, Securing Resource-Constrained IoT Across Prevention and Detection: A Critical Review of Post-Quantum Protection and Explainable Intrusion Detection, 2026 18th International Conference on Security of Information and Networks (SIN) (2026) 382–387. DOI: 10.1109/SIN71704.2026.11797141.
+[58] C.-C. Chung, C.-C. Pai, F.-S. Ching, C. Wang, L.-J. Chen, When post-quantum cryptography meets the internet of things: an empirical study, Proceedings of the 20th Annual International Conference on Mobile Systems, Applications and Services (2022) 525–526. DOI: 10.1145/3498361.3538766.
+[59] G. Montenegro, N. Kushalnagar, J. Hui, D. Culler, Transmission of IPv6 Packets over IEEE 802.15.4 Networks, RFC 4944 (2007). DOI: 10.17487/RFC4944.
+[60] LoRa Alliance, LoRaWAN Regional Parameters, RP002-1.0.3 (2021). https://lora-alliance.org/wp-content/uploads/2021/05/RP002-1.0.3-FINAL-1.pdf.
+[61] Semtech Corporation, SX1272/3/6/7/8: LoRa Modem Designer's Guide, Application Note AN1200.13, Revision 1 (2013). https://www.mouser.com/pdfdocs/semtech-lora-modem-design.pdf.
+[62] H. Debar, D. Curry, B. Feinstein, The Intrusion Detection Message Exchange Format (IDMEF), RFC 4765 (2007). DOI: 10.17487/RFC4765.
+[63] C. Bormann, P. Hoffman, Concise Binary Object Representation (CBOR), RFC 8949 (2020). DOI: 10.17487/RFC8949.
+[64] J. Yang, Fast TreeSHAP: Accelerating SHAP Value Computation for Trees, arXiv:2109.09847 (2021). DOI: 10.48550/arXiv.2109.09847.
+[65] H. Cho, M. Li, Treelite: Toolbox for Decision Tree Deployment, SysML Conference (2018). https://www.amazon.science/publications/treelite-toolbox-for-decision-tree-deployment.
+[66] S. Krishna, T. Han, A. Gu, S. Jabbari, Z. S. Wu, H. Lakkaraju, The Disagreement Problem in Explainable Machine Learning: A Practitioner's Perspective, Transactions on Machine Learning Research; arXiv:2202.01602.
+[67] B. A. Alahmadi, L. Axon, I. Martinovic, 99% False Positives: A Qualitative Study of SOC Analysts' Perspectives on Security Alarms, Proceedings of the 31st USENIX Security Symposium (2022) 2783–2800.
+[68] S. Holm, A Simple Sequentially Rejective Multiple Test Procedure, Scandinavian Journal of Statistics 6 (1979) 65–70.
+[69] N. Chaabouni, M. Mosbah, A. Zemmari, C. Sauvignac, P. Faruki, Network Intrusion Detection for IoT Security Based on Learning Techniques, IEEE Communications Surveys & Tutorials 21(3) (2019) 2671–2701. DOI: 10.1109/COMST.2019.2896380.

@@ -1,0 +1,1 @@
+{"job": "N", "dataset": "unsw_nb15", "seed": 123, "host": "second host: 2-core Xeon, Linux", "utc": "2026-12-28T14:56:09Z", "secs": 208.8, "out": {"multi|xgb|9": {"macro": 0.63322, "nodes": 843262}}}

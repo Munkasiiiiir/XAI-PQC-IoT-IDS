@@ -1,0 +1,12 @@
+K9 ton_iot 13 505
+T8 edge_iiot 42 169
+FAIL K8 ton_iot 13 Traceback (most recent call last):
+  File "./jobs2.py", line 181, in work
+    try: out=FN[k](ds,sd)
+             ~~~~~^^^^^^^
+  File "./jobs5.py", line 18, in K8_
+    best=json.load(open(f'res/K_{ds}_{sd}.json'))['out']['multi|rf']['best']; m=make('rf','multi',sd,NJ).set_params(**best); m.fit(A.astype(np.float32),D['a']); m._u=np.arange(20); o['rf']=info(m,False); o['test_n']=dict(zip(D['cl'],np.bincount(D['b'],minlength=len(D['cl'])).tolist())); o['train_n']=dict(zip(D['cl'],np.bincount(D['a'],minlength=len(D['cl'])).tolist())); return o
+                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: sklearn.base.BaseEstimator.set_params() argument after ** must be a mapping, not str
+
+DONE5

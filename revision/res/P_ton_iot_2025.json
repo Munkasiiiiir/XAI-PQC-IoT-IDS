@@ -1,0 +1,1 @@
+{"job": "P", "dataset": "ton_iot", "seed": 2025, "host": "second host: 2-core Xeon, Linux", "utc": "2026-12-27T16:56:39Z", "secs": 23.7, "out": {"acc": 0.8413586956521739, "macro": 0.4325725622192097, "maj_acc": 0.3631521739130435, "maj_macro": 0.02664061877043298, "classes": 21}}

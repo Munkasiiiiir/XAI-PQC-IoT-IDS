@@ -1,0 +1,207 @@
+{
+  "_meta": {
+    "measured_utc": "2026-12-26T09:17:40Z",
+    "seeds": [
+      42,
+      123,
+      2024
+    ],
+    "note": "original grouped split kept (keys from all features); artefact columns removed only from the model matrices"
+  },
+  "summary": {
+    "binary_LightGBM": {
+      "macro_f1_mean": 0.654636,
+      "macro_f1_sd": 0.003549,
+      "baseline_macro_f1_mean": 0.901933,
+      "paired_delta_mean": -0.247297,
+      "paired_delta_min": -0.252162,
+      "paired_delta_max": -0.238671,
+      "n": 3
+    },
+    "binary_RandomForest": {
+      "macro_f1_mean": 0.655732,
+      "macro_f1_sd": 0.003673,
+      "baseline_macro_f1_mean": 0.905467,
+      "paired_delta_mean": -0.249735,
+      "paired_delta_min": -0.269582,
+      "paired_delta_max": -0.235746,
+      "n": 3
+    },
+    "multiclass_LightGBM": {
+      "macro_f1_mean": 0.452211,
+      "macro_f1_sd": 0.020878,
+      "baseline_macro_f1_mean": 0.817467,
+      "paired_delta_mean": -0.365255,
+      "paired_delta_min": -0.384069,
+      "paired_delta_max": -0.348622,
+      "n": 3
+    },
+    "multiclass_RandomForest": {
+      "macro_f1_mean": 0.454031,
+      "macro_f1_sd": 0.020755,
+      "baseline_macro_f1_mean": 0.810033,
+      "paired_delta_mean": -0.356003,
+      "paired_delta_min": -0.374806,
+      "paired_delta_max": -0.335759,
+      "n": 3
+    }
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "task": "binary",
+      "model": "LightGBM",
+      "n_features": 31,
+      "train_seconds": 5.3,
+      "accuracy": 0.709351,
+      "precision": 0.981606,
+      "recall": 0.664685,
+      "f1": 0.792641,
+      "macro_f1": 0.653438,
+      "weighted_f1": 0.746913
+    },
+    {
+      "seed": 42,
+      "task": "binary",
+      "model": "RandomForest",
+      "n_features": 31,
+      "train_seconds": 7.72,
+      "accuracy": 0.710974,
+      "precision": 0.981201,
+      "recall": 0.66695,
+      "f1": 0.794116,
+      "macro_f1": 0.654654,
+      "weighted_f1": 0.748303
+    },
+    {
+      "seed": 42,
+      "task": "multiclass",
+      "model": "LightGBM",
+      "n_features": 31,
+      "train_seconds": 73.39,
+      "accuracy": 0.510088,
+      "precision": 0.648387,
+      "recall": 0.475767,
+      "f1": 0.471778,
+      "macro_f1": 0.471778,
+      "weighted_f1": 0.517254
+    },
+    {
+      "seed": 42,
+      "task": "multiclass",
+      "model": "RandomForest",
+      "n_features": 31,
+      "train_seconds": 10.65,
+      "accuracy": 0.512015,
+      "precision": 0.654421,
+      "recall": 0.477299,
+      "f1": 0.473641,
+      "macro_f1": 0.473641,
+      "weighted_f1": 0.519526
+    },
+    {
+      "seed": 123,
+      "task": "binary",
+      "model": "LightGBM",
+      "n_features": 31,
+      "train_seconds": 5.57,
+      "accuracy": 0.715816,
+      "precision": 0.98085,
+      "recall": 0.67311,
+      "f1": 0.79835,
+      "macro_f1": 0.658629,
+      "weighted_f1": 0.752453
+    },
+    {
+      "seed": 123,
+      "task": "binary",
+      "model": "RandomForest",
+      "n_features": 31,
+      "train_seconds": 7.39,
+      "accuracy": 0.717405,
+      "precision": 0.980451,
+      "recall": 0.675334,
+      "f1": 0.79978,
+      "macro_f1": 0.659823,
+      "weighted_f1": 0.753806
+    },
+    {
+      "seed": 123,
+      "task": "multiclass",
+      "model": "LightGBM",
+      "n_features": 31,
+      "train_seconds": 84.92,
+      "accuracy": 0.437445,
+      "precision": 0.646381,
+      "recall": 0.493633,
+      "f1": 0.454625,
+      "macro_f1": 0.454625,
+      "weighted_f1": 0.444768
+    },
+    {
+      "seed": 123,
+      "task": "multiclass",
+      "model": "RandomForest",
+      "n_features": 31,
+      "train_seconds": 10.9,
+      "accuracy": 0.438763,
+      "precision": 0.650846,
+      "recall": 0.49478,
+      "f1": 0.456157,
+      "macro_f1": 0.456157,
+      "weighted_f1": 0.446448
+    },
+    {
+      "seed": 2024,
+      "task": "binary",
+      "model": "LightGBM",
+      "n_features": 31,
+      "train_seconds": 5.46,
+      "accuracy": 0.708053,
+      "precision": 0.980358,
+      "recall": 0.663984,
+      "f1": 0.791736,
+      "macro_f1": 0.651842,
+      "weighted_f1": 0.745784
+    },
+    {
+      "seed": 2024,
+      "task": "binary",
+      "model": "RandomForest",
+      "n_features": 31,
+      "train_seconds": 7.24,
+      "accuracy": 0.70981,
+      "precision": 0.978823,
+      "recall": 0.667219,
+      "f1": 0.793527,
+      "macro_f1": 0.652718,
+      "weighted_f1": 0.747274
+    },
+    {
+      "seed": 2024,
+      "task": "multiclass",
+      "model": "LightGBM",
+      "n_features": 31,
+      "train_seconds": 76.72,
+      "accuracy": 0.419452,
+      "precision": 0.598116,
+      "recall": 0.473548,
+      "f1": 0.430231,
+      "macro_f1": 0.430231,
+      "weighted_f1": 0.422186
+    },
+    {
+      "seed": 2024,
+      "task": "multiclass",
+      "model": "RandomForest",
+      "n_features": 31,
+      "train_seconds": 10.12,
+      "accuracy": 0.421378,
+      "precision": 0.605602,
+      "recall": 0.475125,
+      "f1": 0.432294,
+      "macro_f1": 0.432294,
+      "weighted_f1": 0.424593
+    }
+  ]
+}

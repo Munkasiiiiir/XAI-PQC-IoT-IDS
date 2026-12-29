@@ -1,0 +1,73 @@
+{
+ "session": 8,
+ "utc": "2026-12-28T04:35:26Z",
+ "cfg": "one pinned core, one thread",
+ "s": {
+  "ton_iot_multi": {
+   "n_alerts": 20,
+   "rf|slice_shap": 127.92668795009376,
+   "rf|infer_single": 9.088058798806742,
+   "rf|all_shap": 154.75607070038677,
+   "rf|infer_test": 0.010662350190139714,
+   "mlp|infer_test": 0.0002538058968481061,
+   "mlp|infer_single": 0.211414200020954,
+   "et|infer_single": 7.8701797989197075,
+   "et|infer_test": 0.007197006304087826
+  },
+  "ton_iot_binary": {
+   "mlp|infer_test": 0.00018864576067362972,
+   "mlp|infer_single": 0.200053199660033,
+   "n_alerts": 20,
+   "rf|infer_single": 6.3064925983780995,
+   "rf|all_shap": 31.36724275027518,
+   "rf|infer_test": 0.0059193533426245585,
+   "rf|slice_shap": 29.857627650198992,
+   "et|infer_test": 0.0038007328262408364,
+   "et|infer_single": 6.262167799286544
+  },
+  "edge_iiot_binary": {
+   "mlp|infer_single": 0.18404219881631434,
+   "mlp|infer_test": 0.0002089448052769221,
+   "n_alerts": 3,
+   "rf|slice_shap": 145.68316833659387,
+   "rf|infer_single": 6.471742800204083,
+   "rf|infer_test": 0.007788966247290848,
+   "rf|all_shap": 151.81785699678585,
+   "et|infer_single": 6.296398601261899,
+   "et|infer_test": 0.005670593749591048
+  },
+  "unsw_nb15_binary": {
+   "et|infer_test": 0.006136871815362369,
+   "et|infer_single": 6.268246201216243,
+   "mlp|infer_test": 0.00021197609388126448,
+   "mlp|infer_single": 0.1974310027435422,
+   "n_alerts": 3,
+   "rf|all_shap": 1406.04614399975,
+   "rf|slice_shap": 1394.3890590016963,
+   "rf|infer_test": 0.014847685010166102,
+   "rf|infer_single": 6.387748999986798
+  },
+  "edge_iiot_multi": {
+   "et|infer_single": 7.7792443975340575,
+   "et|infer_test": 0.01107610778568942,
+   "mlp|infer_test": 0.0003237556819883702,
+   "mlp|infer_single": 0.21186200028751045,
+   "n_alerts": 3,
+   "rf|all_shap": 1252.8783823314977,
+   "rf|slice_shap": 910.2058696686678,
+   "rf|infer_single": 8.197991401539184,
+   "rf|infer_test": 0.021006521712510797
+  },
+  "unsw_nb15_multi": {
+   "mlp|infer_single": 0.18113479891326278,
+   "mlp|infer_test": 0.00028866471339512677,
+   "et|infer_test": 0.01039127309591276,
+   "et|infer_single": 7.898506199126132,
+   "n_alerts": 3,
+   "rf|infer_single": 8.177357199019752,
+   "rf|infer_test": 0.029924166740935815,
+   "rf|all_shap": 3150.8946793328505,
+   "rf|slice_shap": 2760.4553520019786
+  }
+ }
+}

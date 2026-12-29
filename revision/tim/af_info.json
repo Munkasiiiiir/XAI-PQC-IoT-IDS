@@ -1,0 +1,1 @@
+{"binary": {"features": 31, "slice_check": {"lgb": 0.0, "xgb": 0.0}, "nodes": {"lgb": 31756, "xgb": 7666}, "macro": {"lgb": 0.6509, "xgb": 0.64878}}, "multi": {"features": 31, "slice_check": {"lgb": 0.0, "xgb": 0.0}, "nodes": {"lgb": 421786, "xgb": 105022}, "macro": {"lgb": 0.43806, "xgb": 0.43486}}}

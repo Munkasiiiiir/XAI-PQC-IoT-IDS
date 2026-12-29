@@ -1,0 +1,86 @@
+{
+  "added_after_frozen_plan": true,
+  "checks": [
+    "test_train_twin_fraction_zero_at_every_seed",
+    "per_class_inclusion_fraction_reported_against_0.20",
+    "largest_group_fraction_reported",
+    "near_duplicate_distances_under_coarse_split",
+    "expanded_sentinel"
+  ],
+  "created_utc": "2026-12-25T00:00:00Z",
+  "expected_probe_seed42": {
+    "edge_iiot": {
+      "largest_group_fraction": 0.0825,
+      "max_class_deviation": 0.1516,
+      "n_groups": 17824,
+      "test_fraction": 0.1885,
+      "worst_class": "ddos_udp"
+    },
+    "ton_iot": {
+      "largest_group_fraction": 0.0806,
+      "max_class_deviation": 0.1419,
+      "n_groups": 6077,
+      "test_fraction": 0.1932,
+      "worst_class": "scanning"
+    },
+    "unsw_nb15": {
+      "largest_group_fraction": 0.0076,
+      "max_class_deviation": 0.0011,
+      "n_groups": 140171,
+      "test_fraction": 0.2
+    }
+  },
+  "frozen_plan": "writing/preanalysis.json",
+  "method": {
+    "deviation_metric": "per-class test inclusion fraction = test rows of class c / all rows of class c; deviation is measured against the nominal 0.20 (n_folds = 5).",
+    "fold_assignment": "Class-weighted greedy K-fold (5 folds). Groups are visited largest first in a seeded permuted order and placed in the fold that minimises the sum over classes of (g_c^2 + 2 g_c (fold_c - target_c)) / total_c^2, i.e. the incremental weighted squared deviation from the equal class-share target, with target_c = total_c / 5 and weight 1 / total_c^2. Deterministic and label-performance blind.",
+    "fold_selection": "Test fold = the fold minimising the maximum absolute per-class inclusion-fraction deviation |fold_class / total_class - 1/5| among folds holding 15-25% of rows; tie-break is closeness of the row fraction to 0.20. The other four folds train.",
+    "group_key": "stable hash of a coarse quantised feature vector over the leakage-filtered, harness-coerced columns before imputation and encoding; numeric columns with <= 32 distinct values stay exact, higher-cardinality numeric columns map to at most 20 quantile bins fitted on the full column with missing values filled at the median (duplicate bin edges dropped), strings stay exact with missing values held as a distinct token; the key uses no label information",
+    "group_parameters": {
+      "group_max_card": 32,
+      "n_folds": 5,
+      "quantile_bins": 20
+    },
+    "population": "unchanged; all rows kept",
+    "split": "Whole coarse groups are assigned to one of five folds by class-weighted greedy assignment; the selected fold is the test set (~20% of rows, exact fraction disclosed per seed); no group straddles the boundary",
+    "why_quantised": "Exact hashing only removes identical vectors; coarse bins merge rows that differ only by small numeric jitter so near-duplicates fall in one indivisible group. Labels are never part of the key, so the grouping itself cannot leak class information.",
+    "why_shared_default": "One shared default (q20/c32) is used for every dataset rather than per-dataset selection: q10 makes Edge-IIoTset groups too large (largest group 20.8% of rows, two classes missing a fold); q20 keeps the largest ToN-IoT group at 8.06% and the largest Edge-IIoTset group at 8.25%; UNSW-NB15 is insensitive to the bin count in the probe. The q20/c32 default was fixed before the full rerun."
+  },
+  "no_overwrite": {
+    "existing": "results/, artifacts/ and figures/ moved to C:/Users/YourName/Documents/Papers/paper 6/_exact_split_archive/ before rerun",
+    "split_independent_reused": [
+      "pqc_benchmarks.csv",
+      "pqc_benchmarks_meta.json",
+      "native_pqc_benchmarks.csv",
+      "native_pqc_benchmarks_meta.json",
+      "pqc_backend_comparison.md",
+      "pqc_backend_path.json",
+      "pqc_backend_path.md",
+      "pqc_setup_diagnostic.json",
+      "pqc_setup_diagnostic.md",
+      "pqc_backend_profile.json",
+      "pqc_backend_profile.md",
+      "reference_c_pqc.json",
+      "reference_c_pqc.md",
+      "feature_ledger.json",
+      "official_unsw_split.json",
+      "split_validity.json",
+      "split_validity.md"
+    ]
+  },
+  "outputs": [
+    "results/",
+    "artifacts/",
+    "figures/",
+    "Neurocomputing_Manuscript_revised_jbw.docx"
+  ],
+  "plan_sha256": "52eacb09be749b35d9ee30425fd8bbfa6eb5334d8b3aa6d135024b673b95959a",
+  "reason": "Reviewer T-024: exact feature-hash grouping removes exact twins but near-duplicate rows still straddle the split (99.9% of sampled ToN-IoT and 97.2% of Edge-IIoTset test rows had a training neighbour within 0.1 in standardised feature space). Reviewer T-025: per-class test shares under the greedy exact-hash split were far from the nominal 20% (ToN-IoT xss 0.357, ransomware 0.234, scanning 0.058).",
+  "statistics": {
+    "intervals": "reported as split-to-split variability on the shared dataset, not population 95% confidence; the eight resamples reuse one dataset and are not independent",
+    "paired_differences": "per-seed paired difference, sign count, and range retained"
+  },
+  "supersedes": [
+    "writing/grouped_split_plan.json"
+  ]
+}

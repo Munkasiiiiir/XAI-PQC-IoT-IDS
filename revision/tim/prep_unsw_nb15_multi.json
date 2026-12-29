@@ -1,0 +1,1 @@
+{"check": {"lgb_slice_maxdiff": 0.0, "xgb_slice_maxdiff": 0.0, "lgb_native_vs_shap": 0.0, "xgb_native_vs_shap": 0.0, "rf_slice_maxdiff": 1.734723475976807e-18}, "rf_time": {"n_alerts": 3, "all_ms": 3261.6877400008284, "slice_ms": 2864.841989999453, "infer_ms": 0.037147101465008894}, "nodes": {"lgb": 499090, "xgb": 279872, "prf": 67402, "rf": 7850852}}
