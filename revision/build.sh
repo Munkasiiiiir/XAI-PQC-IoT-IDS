@@ -5,4 +5,5 @@ python3 agg_m.py >/dev/null; python3 absent.py >/dev/null; [ -n "$SKIP_T" ] || {
 (cd $P && soffice --headless --convert-to pdf main.docx si.docx >/dev/null 2>&1; pdfinfo main.pdf | grep Pages; pdfinfo si.pdf | grep Pages)
 python3 subfiles.py $P; [ ! -e letter.py ] || python3 letter.py $P; python3 gabs.py $P/graphical_abstract.png
 python3 verify.py $P/main.docx $P/si.docx
+python3 table4_check.py $P/main.docx $P/TABLE4_CELLS.csv > $P/table4_check.txt || { cat $P/table4_check.txt; exit 1; }; tail -1 $P/table4_check.txt
 [ ! -e changelog_iot.py ] || python3 changelog_iot.py $P/CHANGELOG_IoT_tasks.md

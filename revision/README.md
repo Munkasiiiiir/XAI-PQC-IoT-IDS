@@ -33,6 +33,7 @@ This reads the stored per-seed outputs in `res/`, `pred/` and `tim/` and writes 
 | `iot_*.py`, `paper.py`, `si.py` | Text of the manuscript and supplement; every number is filled in from the result files |
 | `TABLE_SOURCES.md` | For every table and figure, in the paper and the supplement: the raw files and the scripts behind it (`sources.py`) |
 | `verify.py` | Checks that the supplement is complete, that every reference resolves, and that Table 4 follows from the stored predictions |
+| `TABLE4_CELLS.csv` | Table 4, one line per row: means, difference, interval, raw and Holm-adjusted p, and the files behind it. `table4_check.py` recomputes them from the predictions, without the code the paper uses, and compares them with the manuscript |
 | `TABLE4_TRACE.csv` | Table 4, one line per fit: split file, prediction file, their SHA-256 and the macro-F1 (`table4_trace.py`) |
 | `refit_check.py` | Refits one seed of Table 4 from the raw files and compares split and predictions with the stored ones |
 | `compare.py` | Compares all tables and the abstract of two built manuscripts |
