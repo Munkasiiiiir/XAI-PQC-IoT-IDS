@@ -32,7 +32,8 @@ all_={('Table',i) for i in tab}|{('Fig.',i) for i in fig}|{('Note',i) for i in n
 for d in(main,si): assert '@@' not in text(d) and '[pending]' not in text(d)
 mt=text(main); T={int(a) for a in re.findall(r'^Table (\d+)\.',mt,re.M)}; F={int(a) for a in re.findall(r'^Fig\. (\d+)\.',mt,re.M)}; t2=re.sub(r'(Supplementary|Suppl\.) (Table|Fig\.)s? S\d+','',mt); assert {int(a) for a in re.findall(r'\bTables? (\d+)',t2)}<=T and {int(a) for a in re.findall(r'\bFig\. (\d+)',t2)}<=F
 bib={int(a) for a in re.findall(r'^\[(\d+)\] ',mt,re.M)}; assert bib==set(range(1,len(bib)+1))
-sc=[b.text for b in B if not isinstance(b,Table) and re.match(r'Supplementary (Table|Fig\.) S\d+\. ',b.text)]; bad=[t[:40] for t in sc if not re.search(r'training seed|model seeds|Seeds as in',t) and 'randomised splits' not in t]; assert len(sc)==58 and not bad,bad; print('seed count stated in all 58 captions of tables and figures')
+sc=[b.text for b in B if not isinstance(b,Table) and re.match(r'Supplementary (Table|Fig\.) S\d+\. ',b.text)]; _n=r'(?i)\b(no|one|three|four|eight|twenty|\d+) (training|model) seeds?\b'; from seedcap import SI as _SI; ev=[r[1] for r in json.load(open('claims_extra.json'))]; assert len(ev)==3 and '@@T.det@@' in ev[0] and '@@F.faith@@' in ev[1] and ev[2]==f"Suppl. Table S{_SI.index('ops')+1}",ev   # the evidence that the seed count in the claims caption describes
+cj=json.load(open('si_caps.json')); assert len(cj)==53 and all(re.search(_n,v) for v in cj.values()),[k for k,v in cj.items() if not re.search(_n,v)]; bad=[t[:40] for t in sc if not re.search(_n,t)]; assert len(sc)==58 and not bad,bad; print('seed count stated in all 58 captions of tables and figures')
 print(f'supplement: {len(tab)} tables, {len(fig)} figures, {len(note)} notes; all {len(all_)} are cited in the main text and every reference resolves')
 print(f'main text: {len(T)} tables, {len(F)} figures, {len(bib)} references')
 # Table 4 recomputed from the stored predictions and row labels
