@@ -40,7 +40,7 @@ bash revision/run_all.sh full                             # about 56 hours of tr
 bash revision/armsrc/build.sh                             # instruction counts: see revision/armsrc/README.md
 ```
 
-Put these files in place first. Their full SHA-256 hashes are in `datasets/registry.json`.
+The ToN-IoT file is in the repository. Download the other two datasets from their authors and put the files in place first. Addresses and full SHA-256 hashes are in `datasets/registry.json`.
 
 - `datasets/ToN_IoT/train_test_network.csv`
 - `datasets/UNSW_NB15/UNSW_NB15_training-set.csv` and `UNSW_NB15_testing-set.csv`
@@ -75,7 +75,7 @@ Put these files in place first. Their full SHA-256 hashes are in `datasets/regis
 
 | File | Why | How to get it |
 |---|---|---|
-| Raw datasets (`datasets/*/*.csv`) | They belong to their authors | Download from the authors; SHA-256 in `datasets/registry.json` |
+| Raw Edge-IIoTset and UNSW-NB15 files | They belong to their authors | Download from the authors (`source_url` in `datasets/registry.json`, with SHA-256). The raw ToN-IoT file is included; see `datasets/ToN_IoT/README_SOURCE.txt` |
 | Prepared data (`revision/*.pkl`) | Copies of the datasets | `prepare_data.py` |
 | Stored timing models (`revision/tim/m`, `tim/m11`, `tim/capm`) | Hold rows of the datasets; about 360 MB | `tprep.py`, `tprep11.py` |
 | All other trained models | Too large; an unconstrained forest alone can exceed 100 MB | Retrained by the job scripts from fixed seeds |

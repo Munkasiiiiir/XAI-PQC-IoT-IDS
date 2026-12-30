@@ -12,7 +12,7 @@ This reads the stored per-seed outputs in `res/`, `pred/` and `tim/` and writes 
 
 ## Full rerun
 
-1. Put the raw files in place: `datasets/ToN_IoT/train_test_network.csv`, `datasets/UNSW_NB15/UNSW_NB15_training-set.csv`, `datasets/UNSW_NB15/UNSW_NB15_testing-set.csv`, `datasets/Edge_IIoTset/ML-EdgeIIoT-dataset.csv`.
+1. `datasets/ToN_IoT/train_test_network.csv` is in the repository. Download the other raw files from their authors and put them in place: `datasets/UNSW_NB15/UNSW_NB15_training-set.csv`, `datasets/UNSW_NB15/UNSW_NB15_testing-set.csv`, `datasets/Edge_IIoTset/ML-EdgeIIoT-dataset.csv`.
 2. `bash revision/setup_pqc.sh ~/pq && export RXIDS_PQ=~/pq` builds OpenSSL 3.5.5 and the scalar PQClean libraries.
 3. `bash revision/run_all.sh full`. It first moves the published outputs to `stored/`. If it is interrupted, the same command resumes the training jobs. On the two-core machine we used, the training jobs add up to about 56 hours of computing, shared by two workers. Run the timing stage with nothing else running.
 
