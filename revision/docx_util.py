@@ -47,7 +47,7 @@ class Doc:
         if align: p.alignment=align
         return p
     def fig(s,f,cap,w=16.4): q=s.d.add_paragraph(); q.alignment=AL.CENTER; q.paragraph_format.keep_with_next=True; q.add_run().add_picture(f,width=Cm(w)); s.p(cap,9.5,10)
-    def table(s,cap,head,rows,widths=None,size=8,note=None):
+    def table(s,cap,head,rows,widths=None,size=8,note=None,indent=()):
         s.p(cap,9.5,3,keep=True); t=s.d.add_table(rows=1,cols=len(head)); t.alignment=WD_TABLE_ALIGNMENT.CENTER; t.autofit=widths is None
         W=s.d.sections[-1]; tot=(W.page_width-W.left_margin-W.right_margin)/360000
         if not widths:
@@ -60,6 +60,7 @@ class Doc:
         for i,w in enumerate(widths): t.columns[i].width=Cm(w)
         def cell(c,x,b=False,i=0):
             c.width=Cm(widths[i]); p=c.paragraphs[0]; p.paragraph_format.space_after=Pt(0); p.paragraph_format.line_spacing=1.0; s.rich(p,str(x),size)
+            if i in indent: p.paragraph_format.left_indent=Cm(.35)
             if b: 
                 for r in p.runs: r.bold=True
             v=str(x); 

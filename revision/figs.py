@@ -61,42 +61,42 @@ def fig5():
         a.set_xlabel(xl); a.grid(axis='y',visible=False)
     ax[0].set_yticks(range(6),[f"{N[d]} {'binary' if t=='binary' else 'multi-class'}" for d,t in K]); ax[0].invert_yaxis(); f.legend(*ax[0].get_legend_handles_labels(),loc='upper center',ncol=3,bbox_to_anchor=(.5,1.15),fontsize=7.4); f.tight_layout(); sv(f,'fig5')
 def s1():
-    f,ax=plt.subplots(1,6,figsize=(7.4,3.1)); A8=json.load(open('model_summary.json'))
+    f,ax=plt.subplots(2,3,figsize=(6.6,5.6)); ax=ax.T.ravel(); A8=json.load(open('model_summary.json'))
     import glob
     for a,(d,t) in zip(ax,[(d,t) for d in DS for t in('binary','multi')]):
         r=sorted(M['rand'][f'{d}|{t}']['diffs']); m=sorted([json.load(open(g))['out'] for g in glob.glob(f'res/A_{d}_*.json')],key=lambda o:0); m=sorted(o[f'{t}|lgb']['macro']-o[f'{t}|rf']['macro'] for o in m)
-        a.axvline(0,color='#999999',lw=.8); a.plot(m,range(len(m)),'o',color=B,ms=4,label='Eight reported splits' if a is ax[0] else None); a.plot(r,range(len(m)+1,len(m)+1+len(r)),'s',color=R,ms=3.6,label='Randomised-order splits' if a is ax[0] else None); a.set_yticks([]); a.set_title(f"{N[d]}\n{'binary' if t=='binary' else 'multi-class'}",fontsize=7); a.locator_params(axis='x',nbins=3); a.tick_params(labelsize=6.3); a.spines['left'].set_visible(False); a.grid(axis='y',visible=False)
-    f.supxlabel('LightGBM minus Random Forest, macro-F1',fontsize=8); f.legend(*ax[0].get_legend_handles_labels(),loc='upper center',ncol=2,bbox_to_anchor=(.5,1.05)); f.tight_layout(); sv(f,'figS1')
+        a.axvline(0,color='#999999',lw=.8); a.plot(m,range(len(m)),'o',color=B,ms=4,label='Eight reported splits' if a is ax[0] else None); a.plot(r,range(len(m)+1,len(m)+1+len(r)),'s',color=R,ms=3.6,label='Randomised-order splits' if a is ax[0] else None); a.set_yticks([]); a.set_title(f"{N[d]}, {'binary' if t=='binary' else 'multi-class'}",fontsize=8.5); a.locator_params(axis='x',nbins=4); a.tick_params(labelsize=7.5); a.spines['left'].set_visible(False); a.grid(axis='y',visible=False)
+    f.supxlabel('LightGBM minus Random Forest, macro-F1',fontsize=8); f.legend(*ax[0].get_legend_handles_labels(),loc='upper center',ncol=2,bbox_to_anchor=(.5,1.03)); f.tight_layout(); sv(f,'figS1')
 def s2():
-    pr=M['op']['ton_iot|lgb'].get('prc'); f,ax=plt.subplots(2 if pr else 1,3,figsize=(7.1,4.8 if pr else 2.6),squeeze=False)
+    pr=M['op']['ton_iot|lgb'].get('prc'); f,ax=plt.subplots(2 if pr else 1,3,figsize=(6.6,6 if pr else 2.4),squeeze=False)
     for j,d in enumerate(DS):
         a=ax[0,j]; a.plot([0,1],[0,1],color='#bbbbbb',lw=.9,ls=':')
         for k,c,mk in(('lgb',B,'o'),('xgb',A,'^')):
             q=[r for r in M['op'][f'{d}|{k}']['rel'] if r[0]]; a.plot([r[1] for r in q],[r[2] for r in q],color=c,marker=mk,ms=4.5,mec='white',mew=.6,lw=1.5,label=LN[k])
             if pr: ax[1,j].plot(np.linspace(0,1,101),M['op'][f'{d}|{k}']['prc'],color=c,lw=1.6,ls='-' if k=='lgb' else '--'); ax[1,j].set_ylim(.8,1.005); ax[1,j].set_xlabel('Recall')
-        a.set_title(N[d]); a.set_xlabel('Mean predicted attack probability')
+        a.set_title(N[d]); a.set_xlabel('Mean predicted probability')
     ax[0,0].set_ylabel('Observed attack share'); ax[0,0].legend(); 
     if pr: ax[1,0].set_ylabel('Precision (axis from 0.8)')
     f.tight_layout(); sv(f,'figS2')
 def s3():
     from matplotlib.colors import LinearSegmentedColormap; cm=LinearSegmentedColormap.from_list('b',['#ffffff','#cce3fd','#84b9f3','#257de0','#0e3d7e'])
-    f,ax=plt.subplots(2,2,figsize=(7.4,7.9)); ax=ax.ravel()
+    f=plt.figure(figsize=(6.6,8.6),layout='constrained'); g=f.add_gridspec(2,2,height_ratios=[1,1.45]); ax=[f.add_subplot(g[0,0]),f.add_subplot(g[0,1]),f.add_subplot(g[1,:])]
     for a,d in zip(ax,DS):
-        q=M['conf'][d]; m=np.array(q['m'])*100; n=len(m); im=a.imshow(m,cmap=cm,vmin=0,vmax=100); a.grid(False); c=[z.replace('_',' ') for z in q['classes']]; a.set_xticks(range(n),c,rotation=90,fontsize=5.8); a.set_yticks(range(n),c,fontsize=5.8); a.set_title(N[d]); a.set_xlabel('Predicted'); a.set_ylabel('True')
+        q=M['conf'][d]; m=np.array(q['m'])*100; n=len(m); im=a.imshow(m,cmap=cm,vmin=0,vmax=100); a.grid(False); c=[z.replace('_',' ') for z in q['classes']]; a.set_xticks(range(n),c,rotation=90,fontsize=7.5); a.set_yticks(range(n),c,fontsize=7.5); a.set_title(N[d]); a.set_xlabel('Predicted'); a.set_ylabel('True')
         for i in range(n):
             for j in range(n):
-                if m[i,j]>=1: a.text(j,i,f'{m[i,j]:.0f}',ha='center',va='center',fontsize=4.8,color='white' if m[i,j]>45 else INK)
-    ax[3].axis('off'); f.colorbar(im,ax=ax[3],shrink=.6,label='Share of the true class (%)',location='left'); f.tight_layout(); sv(f,'figS3')
+                if m[i,j]>=1: a.text(j,i,f'{m[i,j]:.0f}',ha='center',va='center',fontsize=7 if n<15 else 7.5,color='white' if m[i,j]>45 else INK)
+    f.colorbar(im,ax=ax[2],shrink=.6,label='Share of the true class (%)'); sv(f,'figS3')
 def s4():
     import os
     if not os.path.exists('cost23.json'): return
-    q=json.load(open('cost23.json')); f,ax=plt.subplots(1,2,figsize=(6.4,2.8))
+    q=json.load(open('cost23.json')); f,ax=plt.subplots(1,2,figsize=(6.6,3))
     for a,k,ti in zip(ax,('slice','all'),('Alerted class','All classes')):
         for d,c,mk in zip(DS,(B,R,A),('o','s','^')): p=[r for r in q['rows'] if r['ds']==d]; a.plot([r['x_'+k]/1e6 for r in p],[r['ms_'+k] for r in p],mk,color=c,ms=4.5,mec='white',mew=.5,label=N[d])
         a.set_title(f"{ti} (R² = {q['r2_'+k]:.2f})"); a.set_xlabel('Trees × leaves × depth² (millions)')
-    ax[0].set_ylabel('TreeSHAP ms per alert'); ax[1].legend(loc='lower right'); f.tight_layout(); sv(f,'figS4')
+    ax[0].set_ylabel('TreeSHAP ms per alert'); ax[1].legend(loc='lower right'); ax[0].legend(loc='center right',bbox_to_anchor=(1,.69)); f.tight_layout(); sv(f,'figS4')
 def s5():
-    P=json.load(open('tim/pqc_00.json'))['diag']; f,ax=plt.subplots(1,2,figsize=(6.4,2.4)); ax[0].hist(P['wrapper'],bins=np.linspace(5.2,5.5,40),color=R); ax[0].set_title('pqcrypto 1.0.0'); ax[1].hist(P['scalar_c'],bins=40,color=B); ax[1].set_title('Portable C (PQClean)')
+    P=json.load(open('tim/pqc_00.json'))['diag']; f,ax=plt.subplots(1,2,figsize=(6.6,2.5)); ax[0].hist(P['wrapper'],bins=np.linspace(5.2,5.5,40),color=R); ax[0].set_title('pqcrypto 1.0.0'); ax[1].hist(P['scalar_c'],bins=40,color=B); ax[1].set_title('Portable C (PQClean)')
     for a in ax: a.set_xlabel('ML-DSA-44 signing time (ms)')
     ax[0].set_ylabel('Calls (of 1,000)'); f.tight_layout(); sv(f,'figS5')
 def fig6():
